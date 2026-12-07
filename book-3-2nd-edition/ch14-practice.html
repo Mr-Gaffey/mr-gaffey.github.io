@@ -1445,6 +1445,7 @@ function updateCount(){
 }
 $("allBtn").addEventListener("click", () => { list.querySelectorAll("input").forEach(b => b.checked = true); updateCount(); });
 $("noneBtn").addEventListener("click", () => { list.querySelectorAll("input").forEach(b => b.checked = false); updateCount(); });
+try { const want = new URLSearchParams(location.search).get("s"); if (want && SECTIONS.some(s => s.startsWith(want + " "))) list.querySelectorAll("input").forEach(b => b.checked = b.value.startsWith(want + " ")); } catch (e) {}
 updateCount();
 function tryStart(){
   if(!pool().length){ $("pickError").hidden = false; return; }
