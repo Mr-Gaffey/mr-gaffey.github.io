@@ -1,0 +1,1189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 15 Practice: Statistics II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#1f1b0f; --muted:#5a5547; --band:#ffd84d; --bandInk:#1f1b0f;
+  --card:#fffbea; --line:#e6dfc4;
+  --opt:#ffffff; --optLine:#cfc6a3; --optHover:#fff3c4; --letter:#2f6fdb; --letterInk:#ffffff;
+  --good:#1d7a3e; --goodSoft:#e3f4e8; --bad:#b3261e; --badSoft:#fde7e5;
+  --focus:#1f55b8;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16150f; --ink:#f3efe2; --muted:#c4bda6; --band:#e8c02f;
+    --card:#222017; --line:#3a3726; --opt:#2a2719; --optLine:#4a4630; --optHover:#36321f;
+    --letter:#5b8ff0; --good:#7fd89b; --goodSoft:#17331f; --bad:#ff9a90; --badSoft:#3d1a18;
+    --focus:#9dbdff; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16150f; --ink:#f3efe2; --muted:#c4bda6; --band:#e8c02f;
+  --card:#222017; --line:#3a3726; --opt:#2a2719; --optLine:#4a4630; --optHover:#36321f;
+  --letter:#5b8ff0; --good:#7fd89b; --goodSoft:#17331f; --bad:#ff9a90; --badSoft:#3d1a18;
+  --focus:#9dbdff; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lexend','Segoe UI',Arial,sans-serif;font-size:18px;line-height:1.5}
+header{background:var(--band);color:var(--bandInk);padding:20px 20px 18px}
+.wrap{max-width:760px;margin:0 auto}
+.back{display:inline-block;margin-bottom:10px;color:var(--bandInk);font-size:16px;font-weight:500;text-decoration:none}
+.back:hover{text-decoration:underline}
+.backBtn{display:inline-block;margin:20px 0 0 12px;color:var(--ink);font-size:18px;font-weight:500}
+.nameError{margin:8px 0 0;color:var(--bad);font-weight:500}
+header h1{margin:0;font-size:clamp(24px,5vw,34px);font-weight:700;letter-spacing:-0.3px;line-height:1.2}
+.sub{margin:4px 0 0;font-size:16px;font-weight:500}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:500;font-size:16px}
+.bar{height:12px;background:rgba(31,27,15,.18);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar span{display:block;height:100%;width:0;background:var(--bandInk);border-radius:999px;transition:width .3s ease}
+main{padding:24px 20px 48px}
+[hidden]{display:none!important}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:28px 24px}
+.ask{margin:0;color:var(--muted);font-weight:500;font-size:16px}
+.question{margin:8px 0 0;font-size:clamp(22px,4.6vw,28px);font-weight:700;line-height:1.3}
+.hintBtn{margin-top:16px;background:none;border:2px solid var(--optLine);color:var(--ink);font:inherit;font-size:16px;font-weight:500;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.hint{margin:12px 0 0;font-size:17px;color:var(--muted)}
+.options{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:12px 16px;text-align:left;background:var(--opt);color:var(--ink);border:2px solid var(--optLine);border-radius:16px;font:inherit;font-size:19px;font-weight:500;cursor:pointer}
+.choice:hover:not(:disabled){background:var(--optHover)}
+.choice .letter{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--letter);color:var(--letterInk);font-weight:700;font-size:17px}
+.choice:disabled{cursor:default;opacity:.5}
+.choice.right{opacity:1;border:3px solid var(--good);background:var(--goodSoft)}
+.choice.right .letter{background:var(--good);color:var(--bg)}
+.choice.wrong{opacity:1;border:3px solid var(--bad);background:var(--badSoft)}
+.choice.wrong .letter{background:var(--bad);color:var(--bg)}
+.feedback{margin-top:18px;border-radius:16px;padding:16px 20px;font-size:18px}
+.feedback:empty{display:none}
+.feedback.good{background:var(--goodSoft);border:2px solid var(--good)}
+.feedback.bad{background:var(--badSoft);border:2px solid var(--bad)}
+.feedback b{display:block;font-size:20px;margin-bottom:4px}
+.primary{display:inline-block;margin-top:20px;background:var(--ink);color:var(--bg);border:none;border-radius:16px;font:inherit;font-size:20px;font-weight:700;padding:14px 28px;min-height:56px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.intro p{margin:0 0 12px}
+label{display:block;font-weight:500;margin:16px 0 6px}
+input[type=text]{width:100%;max-width:360px;font:inherit;padding:10px 14px;border:2px solid var(--optLine);border-radius:12px;background:var(--opt);color:var(--ink);min-height:48px}
+.who{margin:0;font-size:18px;font-weight:500}
+.score{font-size:clamp(48px,12vw,80px);font-weight:700;line-height:1;margin:8px 0}
+.missed{list-style:none;padding:0;margin:16px 0 0}
+.missed li{border-top:2px solid var(--line);padding:12px 0}
+.missed li span{display:block;font-size:16px;color:var(--muted)}
+@media (max-width:520px){.panel{padding:22px 18px}.choice{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.home{float:right}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.15}
+.fr>span{display:block;padding:0 .15em}.fr>span:first-child{border-bottom:2px solid currentColor}
+sup{font-size:.68em;line-height:0}sup:has(.fr){vertical-align:.75em}sup .fr{vertical-align:middle;font-size:.95em}sup .fr>span:first-child{border-bottom-width:1.5px}
+
+/* design v2 quiz */
+header{position:relative;overflow:hidden;background-color:#7a3fd1;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+header::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221040%22 height=%22180%22 viewBox=%220 0 1040 180%22%3E%3Ctext x=%2240%22 y=%2250%22 font-size=%2234%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%CF%80%3C/text%3E%3Ctext x=%22150%22 y=%22120%22 font-size=%2226%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%88%9Ax%3C/text%3E%3Ctext x=%22260%22 y=%2240%22 font-size=%2230%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3Ex%C2%B2%3C/text%3E%3Ctext x=%22330%22 y=%22150%22 font-size=%2240%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%88%91%3C/text%3E%3Ctext x=%22430%22 y=%2270%22 font-size=%2228%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%C3%B7%3C/text%3E%3Ctext x=%22520%22 y=%22140%22 font-size=%2232%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%CE%B8%3C/text%3E%3Ctext x=%22600%22 y=%2245%22 font-size=%2236%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%88%9E%3C/text%3E%3Ctext x=%22700%22 y=%22125%22 font-size=%2226%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%C2%BD%3C/text%3E%3Ctext x=%22780%22 y=%2260%22 font-size=%2230%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%89%A0%3C/text%3E%3Ctext x=%22860%22 y=%22140%22 font-size=%2222%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3Ey=mx%2Bc%3C/text%3E%3Ctext x=%22930%22 y=%2255%22 font-size=%2230%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%25%3C/text%3E%3Ctext x=%22990%22 y=%22135%22 font-size=%2228%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%CE%94%3C/text%3E%3C/svg%3E") right center/auto 100% no-repeat;opacity:.14;pointer-events:none}
+header .wrap{position:relative;z-index:1}
+header .back{color:#fff}
+.bar{background:rgba(255,255,255,.3)}.bar span{background:#fff}
+.top::after,header::after{-webkit-mask:linear-gradient(90deg,transparent 35%,#000 75%);mask:linear-gradient(90deg,transparent 35%,#000 75%)}
+@media (max-width:640px){.top::after,header::after{opacity:.07}}
+
+.pick{border:2px solid var(--line);border-radius:16px;padding:12px 16px 14px;margin:8px 0 0;background:var(--opt)}
+.pick legend{font-weight:700;padding:0 6px}
+.pickBtns{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.pickBtns button{background:none;border:2px solid var(--optLine);color:var(--ink);font:inherit;font-size:15px;font-weight:500;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.pick label{display:flex;align-items:center;gap:12px;margin:0;padding:8px 4px;font-weight:500;font-size:17px;cursor:pointer;border-top:1px solid var(--line)}
+.pick label:first-of-type{border-top:none}
+.pick input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--letter)}
+.pick small{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
+.pickCount{margin:10px 0 0;font-weight:500}
+.optional{font-weight:400;color:var(--muted)}
+.ghost{display:inline-block;margin:20px 0 0 12px;background:none;border:2px solid var(--optLine);color:var(--ink);border-radius:16px;font:inherit;font-size:18px;font-weight:500;padding:12px 20px;min-height:52px;cursor:pointer}
+</style>
+</head>
+<body style="--accent:var(--y6)">
+<header>
+  <div class="wrap">
+    <a class="back" href="ch15.html">← Chapter 15</a>
+    <a class="back home" href="../index.html">🏠 Home</a>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <div class="meta" id="meta" hidden>
+      <span id="count"></span>
+      <span id="tally"></span>
+    </div>
+    <div class="bar" id="barWrap" hidden><span id="bar"></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro" id="startScreen">
+    <div class="panel">
+      <p id="introText"></p>
+      <p>Pick the sections you want to practise, then press <strong>Start</strong>. If you’re stuck on a question, press <strong>Show a hint</strong>.</p>
+      <fieldset class="pick">
+        <legend>Choose sections</legend>
+        <div class="pickBtns"><button type="button" id="allBtn">Select all</button><button type="button" id="noneBtn">Clear all</button></div>
+        <div id="sectionList"></div>
+      </fieldset>
+      <p class="pickCount" id="pickCount" aria-live="polite"></p>
+      <p class="nameError" id="pickError" role="alert" hidden>Tick at least one section to start.</p>
+      <label for="nameInput">Your name <span class="optional">(optional)</span></label>
+      <input type="text" id="nameInput" autocomplete="off">
+      <br>
+      <button class="primary" id="startBtn">Start</button>
+    </div>
+  </section>
+
+  <section id="quizScreen" hidden>
+    <div class="panel">
+      <p class="ask" id="topic"></p>
+      <p class="question" id="question"></p>
+      <button class="hintBtn" id="hintBtn">Show a hint</button>
+      <p class="hint" id="hint" hidden></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <button class="primary" id="nextBtn" hidden>Next question</button>
+    </div>
+  </section>
+
+  <section id="endScreen" hidden>
+    <div class="panel">
+      <p class="who" id="who"></p>
+      <p class="ask">Your score</p>
+      <p class="score" id="finalScore"></p>
+      <p id="finalMsg"></p>
+      <div id="missedWrap">
+        <p><strong>Have another look at these:</strong></p>
+        <ul class="missed" id="missedList"></ul>
+      </div>
+      <button class="primary" id="againBtn">Try again</button>
+      <button class="ghost" id="changeBtn">Change sections</button>
+      <a class="backBtn" href="ch15.html">Back to Chapter 15</a>
+    </div>
+  </section>
+</main>
+
+<script>
+const QUIZ = {
+ "title": "Chapter 15 Practice: Statistics II",
+ "subtitle": "Active Maths 3, Chapter 15",
+ "intro": "63 questions based on the exercises in Chapter 15, across 7 sections. Do them all, or pick the sections you’re working on.",
+ "questions": [
+  {
+   "topic": "15.1 Mean, mode and median",
+   "q": "Find the mean of {3, 4, 8, 9, 9}.",
+   "options": [
+    "6.6",
+    "8",
+    "9",
+    "33"
+   ],
+   "answer": 0,
+   "hint": "Add them up, then divide by 5.",
+   "why": "3 + 4 + 8 + 9 + 9 = 33, and 33 ÷ 5 = 6.6."
+  },
+  {
+   "topic": "15.1 Mean, mode and median",
+   "q": "Find the mean of {8.2, 7.9, 8.1, 7.8}.",
+   "options": [
+    "8",
+    "8.05",
+    "7.95",
+    "32"
+   ],
+   "answer": 0,
+   "hint": "The total is 32.",
+   "why": "32 ÷ 4 = 8."
+  },
+  {
+   "topic": "15.1 Mean, mode and median",
+   "q": "Find the mean of {−1, −2, −3, −8, −8}.",
+   "options": [
+    "−4.4",
+    "4.4",
+    "−8",
+    "−3"
+   ],
+   "answer": 0,
+   "hint": "Add the negatives: the total is −22.",
+   "why": "−22 ÷ 5 = −4.4. A mean of negative numbers is negative."
+  },
+  {
+   "topic": "15.1 Mean, mode and median",
+   "q": "Find the median and mode of {6, 7, 7, 4, 5, 6, 7}.",
+   "options": [
+    "Median 6, mode 7",
+    "Median 7, mode 6",
+    "Median 6, mode 6",
+    "Median 5, mode 7"
+   ],
+   "answer": 0,
+   "hint": "Rank first: {4, 5, 6, 6, 7, 7, 7}.",
+   "why": "The 4th of 7 values is 6 (median). 7 appears three times (mode)."
+  },
+  {
+   "topic": "15.1 Mean, mode and median",
+   "q": "Find the median of {3, 5, 7, 3, 4, 9, 10}.",
+   "options": [
+    "5",
+    "3",
+    "4",
+    "7"
+   ],
+   "answer": 0,
+   "hint": "Rank first: {3, 3, 4, 5, 7, 9, 10}.",
+   "why": "The middle (4th) value of the ranked list is 5. Forgetting to rank gives 3, the middle of the unranked list."
+  },
+  {
+   "topic": "15.1 Mean, mode and median",
+   "q": "Find the median of {1, −2, −3, −3, 4, 2}.",
+   "options": [
+    "−0.5",
+    "−3",
+    "0.5",
+    "−2"
+   ],
+   "answer": 0,
+   "hint": "Ranked: {−3, −3, −2, 1, 2, 4}. Two middle values.",
+   "why": "Median = (−2 + 1) ÷ 2 = −0.5."
+  },
+  {
+   "topic": "15.1 Mean, mode and median",
+   "q": "{18, 7, 10, 7, 15, 10, 27, 12}: find the median.",
+   "options": [
+    "11",
+    "10",
+    "13.25",
+    "12"
+   ],
+   "answer": 0,
+   "hint": "Ranked: {7, 7, 10, 10, 12, 15, 18, 27}.",
+   "why": "8 values, so the median is the mean of the 4th and 5th: (10 + 12) ÷ 2 = 11."
+  },
+  {
+   "topic": "15.1 Mean, mode and median",
+   "q": "{17, 28, 8, 11, 9, 14, 8} has a median of 11. One more value is added and the new median is 10.5. What was added?",
+   "options": [
+    "10",
+    "10.5",
+    "12",
+    "9"
+   ],
+   "answer": 0,
+   "hint": "With 8 values, the median is the mean of the 4th and 5th values.",
+   "why": "Ranked {8, 8, 9, 10, 11, 14, 17, 28}: (10 + 11) ÷ 2 = 10.5. So 10 was added."
+  },
+  {
+   "topic": "15.1 Mean, mode and median",
+   "q": "The mean of {11, 7, 5, x, 20} is 11. Find x.",
+   "options": [
+    "12",
+    "11",
+    "8",
+    "55"
+   ],
+   "answer": 0,
+   "hint": "5 numbers with mean 11 must add to 55.",
+   "why": "11 + 7 + 5 + 20 = 43, so x = 55 − 43 = 12."
+  },
+  {
+   "topic": "15.1 Mean, mode and median",
+   "q": "The sum of {2, 8, 17, x, 60, 35} is 144. Find the median.",
+   "options": [
+    "19.5",
+    "22",
+    "17",
+    "24"
+   ],
+   "answer": 0,
+   "hint": "First find x = 144 − 122. Then rank all six.",
+   "why": "x = 22. Ranked: {2, 8, 17, 22, 35, 60}, so median = (17 + 22) ÷ 2 = 19.5."
+  },
+  {
+   "topic": "15.1 Mean, mode and median",
+   "q": "Phone calls: 0–2 min: 3, 2–4: 5, 4–6: 6, 6–8: 4, 8–10: 2 (20 calls). Using mid-interval values, the estimated mean is…",
+   "options": [
+    "4.7 minutes",
+    "5 minutes",
+    "4 minutes",
+    "9.4 minutes"
+   ],
+   "answer": 0,
+   "hint": "Mid-interval values are 1, 3, 5, 7, 9.",
+   "why": "(1×3 + 3×5 + 5×6 + 7×4 + 9×2) ÷ 20 = 94 ÷ 20 = 4.7 minutes."
+  },
+  {
+   "topic": "15.1 Mean, mode and median",
+   "q": "Why is the mean from a grouped frequency table only an estimate?",
+   "options": [
+    "We don’t know the exact values, so we use mid-interval values",
+    "Grouped tables always contain mistakes",
+    "The mode is more accurate",
+    "We leave out the biggest group"
+   ],
+   "answer": 0,
+   "hint": "Does the table tell you each person’s exact value?",
+   "why": "We only know which group each value is in, so we assume each one is at the middle of its group."
+  },
+  {
+   "topic": "15.1 Mean, mode and median",
+   "q": "A run time table for 74 people has frequencies 13, 13, 24, ?, 4. Find the missing frequency.",
+   "options": [
+    "20",
+    "54",
+    "24",
+    "16"
+   ],
+   "answer": 0,
+   "hint": "All frequencies must add to 74.",
+   "why": "13 + 13 + 24 + 4 = 54, and 74 − 54 = 20."
+  },
+  {
+   "topic": "15.1 Mean, mode and median",
+   "q": "June rainfall at Valentia (mm): 72, 133, 155, 101, 94, 47, 149, 134, 94, 84. Find the median.",
+   "options": [
+    "97.5",
+    "101",
+    "94",
+    "106.3"
+   ],
+   "answer": 0,
+   "hint": "Rank the ten values, then take the mean of the 5th and 6th.",
+   "why": "Ranked: 47, 72, 84, 94, 94, 101, 133, 134, 149, 155. (94 + 101) ÷ 2 = 97.5."
+  },
+  {
+   "topic": "15.2 Which average to use",
+   "q": "Which average is best for the average eye colour of teachers in the school?",
+   "options": [
+    "Mode",
+    "Mean",
+    "Median",
+    "Range"
+   ],
+   "answer": 0,
+   "hint": "Is eye colour numerical or categorical?",
+   "why": "Eye colour is categorical data, so only the mode makes sense."
+  },
+  {
+   "topic": "15.2 Which average to use",
+   "q": "90 workers earn €30,000 to €40,000, five earn €60,000 to €80,000, and five earn over €600,000. Which average is best?",
+   "options": [
+    "Median",
+    "Mean",
+    "Mode",
+    "Range"
+   ],
+   "answer": 0,
+   "hint": "Those five huge salaries are extreme values.",
+   "why": "The extreme values would drag the mean up. The median isn’t affected by outliers."
+  },
+  {
+   "topic": "15.2 Which average to use",
+   "q": "Which average is best for the heights of students in your class (no skew or extreme values)?",
+   "options": [
+    "Mean",
+    "Mode",
+    "Median",
+    "None of them"
+   ],
+   "answer": 0,
+   "hint": "With no outliers or skew, use the one that uses all the data.",
+   "why": "If there are no outliers and the data isn’t skewed, the mean is best because it uses every value."
+  },
+  {
+   "topic": "15.2 Which average to use",
+   "q": "Rex wants to know if his test mark is in the top half or the bottom half of the class. Which average tells him?",
+   "options": [
+    "Median",
+    "Mean",
+    "Mode",
+    "Range"
+   ],
+   "answer": 0,
+   "hint": "Which average divides the data into two equal parts?",
+   "why": "Half the class scored above the median and half below."
+  },
+  {
+   "topic": "15.2 Which average to use",
+   "q": "Match the description: “This average is useful with data that contains extreme values.”",
+   "options": [
+    "Median",
+    "Mean",
+    "Mode",
+    "Range"
+   ],
+   "answer": 0,
+   "hint": "Which average is not affected by outliers or skew?",
+   "why": "The median is not affected by outliers or skew."
+  },
+  {
+   "topic": "15.2 Which average to use",
+   "q": "Transfer fees (£ million): 3, 80, 5.8, 18.25, 3.5, 3.7, 8, 7. The mean is £16.16m and the median is £6.4m. Which is more typical?",
+   "options": [
+    "The median, because the £80m outlier drags the mean up",
+    "The mean, because it uses all the data",
+    "The mean, because it is bigger",
+    "Neither, use the mode"
+   ],
+   "answer": 0,
+   "hint": "How many of the fees are actually above £16.16m?",
+   "why": "Six of the eight fees are below the mean. The £80m outlier makes the mean unrepresentative."
+  },
+  {
+   "topic": "15.2 Which average to use",
+   "q": "Hours on the phone over 30 days include 0.33, 0.5, 0.8, 0.7, 0.9 and 0.2. How many days go in the 0–1 group?",
+   "options": [
+    "6",
+    "5",
+    "7",
+    "10"
+   ],
+   "answer": 0,
+   "hint": "0–1 means 0 or more but less than 1.",
+   "why": "All six of those values are less than 1, so the 0–1 group has 6 days."
+  },
+  {
+   "topic": "15.3 Range, IQR and standard deviation",
+   "q": "Find the range of {8, 8, 9, 11, 14}.",
+   "options": [
+    "6",
+    "14",
+    "10",
+    "50"
+   ],
+   "answer": 0,
+   "hint": "Maximum − minimum.",
+   "why": "Range = 14 − 8 = 6."
+  },
+  {
+   "topic": "15.3 Range, IQR and standard deviation",
+   "q": "Find the interquartile range of {7, 5, 1, 27, 2, 6, 19, 9, 12, 18, 15}.",
+   "options": [
+    "13",
+    "26",
+    "9",
+    "18"
+   ],
+   "answer": 0,
+   "hint": "Rank, find the median (9), then the median of each half.",
+   "why": "Lower half {1, 2, 5, 6, 7}: Q₁ = 5. Upper half {12, 15, 18, 19, 27}: Q₃ = 18. IQR = 18 − 5 = 13."
+  },
+  {
+   "topic": "15.3 Range, IQR and standard deviation",
+   "q": "{2, 5, 7, 3, 3, 2, 8}: find the IQR.",
+   "options": [
+    "5",
+    "6",
+    "3",
+    "4"
+   ],
+   "answer": 0,
+   "hint": "Ranked: {2, 2, 3, 3, 5, 7, 8}. The median is 3.",
+   "why": "Lower half {2, 2, 3}: Q₁ = 2. Upper half {5, 7, 8}: Q₃ = 7. IQR = 7 − 2 = 5."
+  },
+  {
+   "topic": "15.3 Range, IQR and standard deviation",
+   "q": "{8, 7, 6, 5, 4, 3, 2, 1}: find the lower quartile, Q₁.",
+   "options": [
+    "2.5",
+    "2",
+    "3",
+    "4.5"
+   ],
+   "answer": 0,
+   "hint": "Even number of values: Q₁ is the median of the lower 50%, {1, 2, 3, 4}.",
+   "why": "Median of {1, 2, 3, 4} = (2 + 3) ÷ 2 = 2.5."
+  },
+  {
+   "topic": "15.3 Range, IQR and standard deviation",
+   "q": "Ages at a fancy dress party range from 11 to 62. What is the range?",
+   "options": [
+    "51 years",
+    "62 years",
+    "73 years",
+    "36.5 years"
+   ],
+   "answer": 0,
+   "hint": "Maximum − minimum.",
+   "why": "62 − 11 = 51 years."
+  },
+  {
+   "topic": "15.3 Range, IQR and standard deviation",
+   "q": "Use your calculator: the standard deviation of {5, 8, 9, 10}, to one decimal place, is…",
+   "options": [
+    "1.9",
+    "2.2",
+    "5",
+    "8"
+   ],
+   "answer": 0,
+   "hint": "The mean is 8. Make sure you use σ (sigma x), not s.",
+   "why": "σ = √(14 ÷ 4) ≈ 1.87, which is 1.9. (If you got 2.2 you used the sample version, s.)"
+  },
+  {
+   "topic": "15.3 Range, IQR and standard deviation",
+   "q": "Data set A = {8, 8, 9, 11, 14} and B = {1, 5, 9, 14, 21} both have a mean of 10. Which is more spread out?",
+   "options": [
+    "B, since its standard deviation (about 6.99) is bigger",
+    "A, since its standard deviation (about 2.28) is smaller",
+    "They have the same spread because the means are equal",
+    "You can’t tell without the mode"
+   ],
+   "answer": 0,
+   "hint": "The bigger the standard deviation, the bigger the spread.",
+   "why": "σ for A ≈ 2.28 and σ for B ≈ 6.99. Same mean, but B’s values are much further from it."
+  },
+  {
+   "topic": "15.3 Range, IQR and standard deviation",
+   "q": "A = {0, 1, 3, 4, 7, 15}. Its mean is 5 and its standard deviation is…",
+   "options": [
+    "5",
+    "4",
+    "15",
+    "2.5"
+   ],
+   "answer": 0,
+   "hint": "The question in the book says “verify that”…",
+   "why": "Using the calculator, σ = 5. Both the mean and the standard deviation are 5."
+  },
+  {
+   "topic": "15.3 Range, IQR and standard deviation",
+   "q": "Arm spans (cm): 155, 174, 144, 160, 160, 148. The standard deviation to one decimal place is…",
+   "options": [
+    "9.7",
+    "10.6",
+    "30",
+    "156.8"
+   ],
+   "answer": 0,
+   "hint": "Enter all six values into STAT mode, then find σ.",
+   "why": "σ ≈ 9.67, which is 9.7 cm. (30 is the range and 156.8 is the mean.)"
+  },
+  {
+   "topic": "15.3 Range, IQR and standard deviation",
+   "q": "When is the interquartile range a better measure of spread than the standard deviation?",
+   "options": [
+    "When the data has outliers or is skewed",
+    "When the data is symmetrical",
+    "When there are no outliers",
+    "When you want to use every value"
+   ],
+   "answer": 0,
+   "hint": "Which measure ignores the extreme quarters of the data?",
+   "why": "If there are extreme values, the IQR is better because it isn’t affected by them."
+  },
+  {
+   "topic": "15.4 The normal distribution",
+   "q": "μ = 200 and σ = 25. Find the range within which 68% of the distribution lies.",
+   "options": [
+    "[175, 225]",
+    "[150, 250]",
+    "[125, 275]",
+    "[190, 210]"
+   ],
+   "answer": 0,
+   "hint": "68% lies within 1 standard deviation: [μ − σ, μ + σ].",
+   "why": "[200 − 25, 200 + 25] = [175, 225]."
+  },
+  {
+   "topic": "15.4 The normal distribution",
+   "q": "μ = 100 and σ = 20. Find the range within which 95% of the distribution lies.",
+   "options": [
+    "[60, 140]",
+    "[80, 120]",
+    "[40, 160]",
+    "[95, 105]"
+   ],
+   "answer": 0,
+   "hint": "95% lies within 2 standard deviations.",
+   "why": "[100 − 2(20), 100 + 2(20)] = [60, 140]."
+  },
+  {
+   "topic": "15.4 The normal distribution",
+   "q": "Reading test scores: mean 100, σ = 20. What percentage scored greater than 140?",
+   "options": [
+    "2.5%",
+    "5%",
+    "95%",
+    "16%"
+   ],
+   "answer": 0,
+   "hint": "140 is 2σ above the mean. 95% is inside, so 5% is outside, split between both tails.",
+   "why": "5% is outside [60, 140], and half of that is above 140: 2.5%."
+  },
+  {
+   "topic": "15.4 The normal distribution",
+   "q": "IQ scores: mean 100, σ = 15. What percentage lie between 85 and 115?",
+   "options": [
+    "68%",
+    "95%",
+    "99.7%",
+    "50%"
+   ],
+   "answer": 0,
+   "hint": "How many standard deviations from the mean are 85 and 115?",
+   "why": "85 and 115 are 1σ either side of 100, so 68%."
+  },
+  {
+   "topic": "15.4 The normal distribution",
+   "q": "Men’s heights: mean 172.5 cm, σ = 7 cm. Séamus’s doorway lets all but the tallest 2.5% through. How high is it?",
+   "options": [
+    "186.5 cm",
+    "179.5 cm",
+    "193.5 cm",
+    "175 cm"
+   ],
+   "answer": 0,
+   "hint": "The tallest 2.5% are above μ + 2σ.",
+   "why": "172.5 + 2(7) = 186.5 cm."
+  },
+  {
+   "topic": "15.4 The normal distribution",
+   "q": "Tube light lifetimes: mean 300 hours, σ = 50. Out of 1,000 tube lights, how many should last between 250 and 350 hours?",
+   "options": [
+    "680",
+    "950",
+    "500",
+    "997"
+   ],
+   "answer": 0,
+   "hint": "250 to 350 is 1σ either side of the mean.",
+   "why": "68% of 1,000 = 680."
+  },
+  {
+   "topic": "15.4 The normal distribution",
+   "q": "6,500 candidates, mean 480, σ = 90. Estimate how many scored within one standard deviation of the mean.",
+   "options": [
+    "4,420",
+    "6,175",
+    "3,250",
+    "2,080"
+   ],
+   "answer": 0,
+   "hint": "68% of 6,500.",
+   "why": "0.68 × 6,500 = 4,420."
+  },
+  {
+   "topic": "15.4 The normal distribution",
+   "q": "95% of heights fall in [144.2, 180.4]. Find the mean.",
+   "options": [
+    "162.3",
+    "36.2",
+    "9.05",
+    "180.4"
+   ],
+   "answer": 0,
+   "hint": "The mean is exactly in the middle of the interval.",
+   "why": "(144.2 + 180.4) ÷ 2 = 162.3."
+  },
+  {
+   "topic": "15.4 The normal distribution",
+   "q": "95% of heights fall in [144.2, 180.4]. Find the standard deviation.",
+   "options": [
+    "9.05",
+    "18.1",
+    "36.2",
+    "4.5"
+   ],
+   "answer": 0,
+   "hint": "The interval is 4 standard deviations wide (2 each side).",
+   "why": "Width = 180.4 − 144.2 = 36.2, and 36.2 ÷ 4 = 9.05."
+  },
+  {
+   "topic": "15.4 The normal distribution",
+   "q": "200 students, waiting time mean 15 min, σ = 3.5 min. How many would you expect to wait more than 18.5 minutes?",
+   "options": [
+    "32",
+    "64",
+    "136",
+    "5"
+   ],
+   "answer": 0,
+   "hint": "68% is between 11.5 and 18.5. The other 32% is split between two tails.",
+   "why": "16% are above 18.5, and 16% of 200 = 32 students."
+  },
+  {
+   "topic": "15.4 The normal distribution",
+   "q": "68% of birth weights lie in [2.92 kg, 3.92 kg], so μ = 3.42 and σ = 0.5. What percentage lie in [2.42, 4.42]?",
+   "options": [
+    "95%",
+    "68%",
+    "99.7%",
+    "47.5%"
+   ],
+   "answer": 0,
+   "hint": "How many σ either side of 3.42 are 2.42 and 4.42?",
+   "why": "2.42 and 4.42 are 2σ either side of the mean, so 95%."
+  },
+  {
+   "topic": "15.5 Sampling variability",
+   "q": "Different random samples from the same population give slightly different means. This is called…",
+   "options": [
+    "sampling variability",
+    "sampling error",
+    "response bias",
+    "an outlier"
+   ],
+   "answer": 0,
+   "hint": "It’s about the difference between one sample and another.",
+   "why": "Sampling variability is the difference between statistics from different samples."
+  },
+  {
+   "topic": "15.5 Sampling variability",
+   "q": "Sampling error is the difference between…",
+   "options": [
+    "a sample statistic and the true population value",
+    "two different samples",
+    "the mean and the median",
+    "the largest and smallest values"
+   ],
+   "answer": 0,
+   "hint": "Compare a sample to the whole population.",
+   "why": "Sampling error compares a sample statistic (like a sample mean) with the population parameter."
+  },
+  {
+   "topic": "15.5 Sampling variability",
+   "q": "Why do we rarely know the sampling error in practice?",
+   "options": [
+    "It’s hard to get data for the entire population",
+    "Calculators can’t work it out",
+    "Samples are always exact",
+    "It is always zero"
+   ],
+   "answer": 0,
+   "hint": "To know the error you’d need the true population value.",
+   "why": "If we could measure the whole population, we wouldn’t need a sample in the first place."
+  },
+  {
+   "topic": "15.5 Sampling variability",
+   "q": "Which sample is most likely to have a mean close to the population mean?",
+   "options": [
+    "A random sample of 1,000",
+    "A random sample of 10",
+    "A random sample of 50",
+    "Your 5 closest friends"
+   ],
+   "answer": 0,
+   "hint": "The larger the sample…",
+   "why": "Larger random samples are more likely to reflect the population accurately."
+  },
+  {
+   "topic": "15.6 Hypothesis testing",
+   "q": "Calculate the margin of error for a sample of 400.",
+   "options": [
+    "0.05",
+    "0.0025",
+    "20",
+    "0.5"
+   ],
+   "answer": 0,
+   "hint": "E = 1/√n.",
+   "why": "√400 = 20, so E = 1/20 = 0.05."
+  },
+  {
+   "topic": "15.6 Hypothesis testing",
+   "q": "Calculate the margin of error for a sample of 1,000, as a percentage correct to one decimal place.",
+   "options": [
+    "3.2%",
+    "0.1%",
+    "31.6%",
+    "1.0%"
+   ],
+   "answer": 0,
+   "hint": "E = 1/√1000, then multiply by 100.",
+   "why": "1/√1000 = 0.0316…, which is 3.2%."
+  },
+  {
+   "topic": "15.6 Hypothesis testing",
+   "q": "A random sample of 625 patients: find the margin of error.",
+   "options": [
+    "0.04",
+    "0.0016",
+    "25",
+    "0.025"
+   ],
+   "answer": 0,
+   "hint": "√625 = 25.",
+   "why": "E = 1/25 = 0.04."
+  },
+  {
+   "topic": "15.6 Hypothesis testing",
+   "q": "250 out of 400 smokers had a serious ailment. Find the 95% confidence interval for p.",
+   "options": [
+    "0.575 < p < 0.675",
+    "0.6 < p < 0.65",
+    "0.525 < p < 0.725",
+    "0.62 < p < 0.63"
+   ],
+   "answer": 0,
+   "hint": "p̂ = 0.625 and E = 0.05.",
+   "why": "0.625 − 0.05 < p < 0.625 + 0.05, so 0.575 < p < 0.675."
+  },
+  {
+   "topic": "15.6 Hypothesis testing",
+   "q": "A CEO claims 80% of customers are satisfied. A survey gives the interval 62.9% < p < 77.1%. Conclusion at the 5% level?",
+   "options": [
+    "Reject H₀: 80% is outside the interval",
+    "Fail to reject H₀: 80% is inside the interval",
+    "Accept H₀",
+    "Reject H₁"
+   ],
+   "answer": 0,
+   "hint": "Is 80% inside 62.9% to 77.1%?",
+   "why": "80% is not in the confidence interval, so we reject the null hypothesis. The CEO’s claim is not supported."
+  },
+  {
+   "topic": "15.6 Hypothesis testing",
+   "q": "A new drug: 450 of 625 patients got relief, so 0.68 < p < 0.76. The old drug worked for 70%. Conclusion?",
+   "options": [
+    "Fail to reject H₀: 70% is inside the interval, so it’s as effective",
+    "Reject H₀: the new drug is better",
+    "Reject H₀: the new drug is worse",
+    "Accept H₀"
+   ],
+   "answer": 0,
+   "hint": "Is 0.70 between 0.68 and 0.76?",
+   "why": "0.70 is inside the interval, so we fail to reject H₀. No evidence the new drug is any different."
+  },
+  {
+   "topic": "15.6 Hypothesis testing",
+   "q": "5,550 of 10,000 car crashes happened within 10 km of home. Experts claim 50%. The interval is 0.545 < p < 0.565. Conclusion?",
+   "options": [
+    "Reject H₀: 50% is outside the interval",
+    "Fail to reject H₀: 50% is inside the interval",
+    "Accept H₀",
+    "Not enough information"
+   ],
+   "answer": 0,
+   "hint": "p̂ = 0.555 and E = 0.01.",
+   "why": "0.5 is outside 0.545 to 0.565, so reject the experts’ claim."
+  },
+  {
+   "topic": "15.6 Hypothesis testing",
+   "q": "540 people surveyed: 372 have Netflix. The margin of error is 4.3%. What is the 95% confidence interval?",
+   "options": [
+    "64.6% < p < 73.2%",
+    "60.7% < p < 69.3%",
+    "68.9% < p < 73.2%",
+    "65% < p < 69.3%"
+   ],
+   "answer": 0,
+   "hint": "p̂ = 372/540 ≈ 68.9%.",
+   "why": "68.9% − 4.3% = 64.6% and 68.9% + 4.3% = 73.2%."
+  },
+  {
+   "topic": "15.6 Hypothesis testing",
+   "q": "Netflix had 65% before the pandemic. With 64.6% < p < 73.2%, what do you conclude?",
+   "options": [
+    "Fail to reject H₀: no evidence the share has changed",
+    "Reject H₀: the share has changed",
+    "Accept H₀: the share is exactly 65%",
+    "Reject H₀: the share went down"
+   ],
+   "answer": 0,
+   "hint": "Is 65% inside the interval?",
+   "why": "65% is inside the interval, so we fail to reject H₀. Aiden’s theory isn’t supported."
+  },
+  {
+   "topic": "15.6 Hypothesis testing",
+   "q": "Why do we say “fail to reject the null hypothesis” rather than “accept” it?",
+   "options": [
+    "The sample doesn’t prove H₀ is true, it just doesn’t give evidence against it",
+    "Because H₀ is always false",
+    "Because the margin of error is too big",
+    "It’s just a spelling rule"
+   ],
+   "answer": 0,
+   "hint": "Does one sample prove a claim is true?",
+   "why": "A sample can give evidence against a claim, but it can never prove the claim is definitely true."
+  },
+  {
+   "topic": "15.7 Misuses of statistics",
+   "q": "A bar chart’s vertical axis starts at 75 instead of 0. What’s the problem?",
+   "options": [
+    "It exaggerates the differences between the bars",
+    "It hides the largest bar",
+    "It makes the total wrong",
+    "There is no problem"
+   ],
+   "answer": 0,
+   "hint": "Look at the scale on the vertical axis.",
+   "why": "Not starting at zero makes small differences look huge."
+  },
+  {
+   "topic": "15.7 Misuses of statistics",
+   "q": "A radio show asks listeners to phone in with their opinion. Why might the results be misleading?",
+   "options": [
+    "Response bias: people choose whether to take part",
+    "The sample is too small",
+    "Arithmetic errors",
+    "Radio listeners can’t vote"
+   ],
+   "answer": 0,
+   "hint": "Who decides to ring in?",
+   "why": "Only people who feel strongly and choose to call are counted, so they’re over-represented."
+  },
+  {
+   "topic": "15.7 Misuses of statistics",
+   "q": "“Four out of five owners said their cats preferred KAT food.” What should you ask first?",
+   "options": [
+    "How many owners were surveyed?",
+    "What colour are the cats?",
+    "What is the mode?",
+    "Is the mean bigger than the median?"
+   ],
+   "answer": 0,
+   "hint": "4 out of 5 could mean just 4 people.",
+   "why": "If only 5 or 10 owners were surveyed, the sample is too small to represent all cat owners."
+  },
+  {
+   "topic": "15.7 Misuses of statistics",
+   "q": "“There are twice as many unemployed now as in the 1980s.” Why is this misleading?",
+   "options": [
+    "The workforce is bigger now, so it should be given as a percentage",
+    "The 1980s data is too old",
+    "The sample size is too small",
+    "Unemployment can’t be measured"
+   ],
+   "answer": 0,
+   "hint": "Has the size of the workforce changed?",
+   "why": "This is a misleading comparison. Unemployment should be given as a percentage of the workforce."
+  },
+  {
+   "topic": "15.7 Misuses of statistics",
+   "q": "John gives honey to 10 students with colds, and all recover in two weeks. What other data should he have considered?",
+   "options": [
+    "Students with colds who didn’t take honey",
+    "Students without colds who took honey",
+    "Teachers’ favourite foods",
+    "The median age of the students"
+   ],
+   "answer": 0,
+   "hint": "Colds usually go away on their own.",
+   "why": "He needs a comparison group who didn’t take honey. Without it, he can’t tell if the honey made any difference."
+  },
+  {
+   "topic": "15.7 Misuses of statistics",
+   "q": "A student studies only basketball players’ heights and concludes basketball makes you taller. What’s wrong?",
+   "options": [
+    "Tall people may be more likely to play basketball, and he didn’t compare non-players",
+    "The sample is too big",
+    "He should have used the mode",
+    "Basketball players are all the same height"
+   ],
+   "answer": 0,
+   "hint": "Which came first: being tall, or playing basketball?",
+   "why": "He should compare with teenagers who don’t play. Tall people are probably just more likely to take up basketball."
+  },
+  {
+   "topic": "15.7 Misuses of statistics",
+   "q": "A survey saying a product is brilliant was paid for by the company that makes it. Which misuse is this?",
+   "options": [
+    "Sources",
+    "Sample size",
+    "Arithmetic errors",
+    "Misleading graphs"
+   ],
+   "answer": 0,
+   "hint": "Who paid for the survey?",
+   "why": "Always check the source. A sponsor may gain financially from the results."
+  }
+ ]
+};
+
+function fmt(raw){
+  const S1="\u0001",S2="\u0002",S3="\u0003",P1="\u0004",P2="\u0005";
+  let s=String(raw).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  s=s.replace(/\bm\/s\b/g,"m∕s").replace(/AND\/OR/g,"AND∕OR");
+  const RUN=/[A-Za-z0-9√π.,²³⁴⁵⁶⁷⁸⁹⁰¹ˣᵗⁿ⁻∛]/;
+  const OPEN={"(":")","[":"]"}, CLOSE={")":"(","]":"["};
+  function fwdGroup(t,i){let d=0;for(let k=i;k<t.length;k++){if(OPEN[t[k]])d++;else if(CLOSE[t[k]]){d--;if(!d)return k;}}return -1;}
+  function backGroup(t,i){let d=0;for(let k=i;k>=0;k--){if(CLOSE[t[k]])d++;else if(OPEN[t[k]]){d--;if(!d)return k;}}return -1;}
+  // powers: ^(group) or ^token
+  let out="";
+  for(let i=0;i<s.length;i++){
+    if(s[i]==="^"){
+      if(s[i+1]==="("){const e=fwdGroup(s,i+1);if(e>0){out+=P1+s.slice(i+2,e)+P2;i=e;continue;}}
+      let j=i+1;while(j<s.length&&/[A-Za-z0-9−]/.test(s[j]))j++;
+      if(j>i+1){out+=P1+s.slice(i+1,j)+P2;i=j-1;continue;}
+    }
+    out+=s[i];
+  }
+  s=out;
+  function strip(t){if(OPEN[t[0]]&&fwdGroup(t,0)===t.length-1)return t.slice(1,-1);return t;}
+  // fractions
+  for(let guard=0;guard<50;guard++){
+    let idx=-1;
+    for(let i=0;i<s.length;i++){if(s[i]==="/"){idx=i;break;}}
+    if(idx<0)break;
+    // numerator
+    let a=idx-1;
+    while(a>=0&&/[²³⁴⁵⁶⁷⁸⁹⁰¹]/.test(s[a]))a--;
+    if(a>=0&&s[a]===P2){a=s.lastIndexOf(P1,a)-1;}
+    if(a>=0&&CLOSE[s[a]]){a=backGroup(s,a)-1;}
+    while(a>=0&&RUN.test(s[a]))a--;
+    a++;
+    // denominator
+    let b=idx+1;
+    if(s[b]==="√"&&OPEN[s[b+1]])b++;
+    if(OPEN[s[b]]){const e=fwdGroup(s,b);b=e>0?e+1:b;}
+    else{while(b<s.length&&RUN.test(s[b]))b++;while(b>idx+1&&/[.,]/.test(s[b-1]))b--;}
+    while(b<s.length&&/[²³⁴⁵⁶⁷⁸⁹⁰¹]/.test(s[b]))b++;
+    if(s[b]===P1){b=s.indexOf(P2,b)+1;}
+    const num=s.slice(a,idx),den=s.slice(idx+1,b);
+    if(!num||!den||a<0){s=s.slice(0,idx)+"∕"+s.slice(idx+1);continue;}
+    s=s.slice(0,a)+S1+strip(num)+S2+strip(den)+S3+s.slice(b);
+  }
+  return s.replace(/∕/g,"/").split(S1).join('<span class="fr"><span>').split(S2).join('</span><span>').split(S3).join('</span></span>')
+          .split(P1).join("<sup>").split(P2).join("</sup>");
+}
+const $ = id => document.getElementById(id);
+const LETTERS = ["A","B","C","D","E","F"];
+let round = [], i = 0, score = 0, missed = [], answered = false;
+
+function shuffle(arr){
+  for(let k = arr.length - 1; k > 0; k--){
+    const j = Math.floor(Math.random() * (k + 1));
+    [arr[k], arr[j]] = [arr[j], arr[k]];
+  }
+  return arr;
+}
+function show(id){
+  ["startScreen","quizScreen","endScreen"].forEach(s => $(s).hidden = (s !== id));
+  const inQuiz = id === "quizScreen";
+  $("meta").hidden = !inQuiz;
+  $("barWrap").hidden = !inQuiz;
+}
+function prepare(q){
+  const opts = q.options.map((text, idx) => ({text, correct: idx === q.answer}));
+  return Object.assign({}, q, {opts: q.keepOrder ? opts : shuffle(opts)});
+}
+function start(){
+  round = shuffle(pool()).map(prepare);
+  i = 0; score = 0; missed = [];
+  show("quizScreen");
+  render();
+}
+function render(){
+  answered = false;
+  const q = round[i];
+  $("topic").innerHTML = fmt(q.topic || "Question");
+  $("question").innerHTML = fmt(q.q);
+  $("count").textContent = "Question " + (i + 1) + " of " + round.length;
+  $("tally").textContent = "Score: " + score;
+  $("bar").style.width = (i / round.length * 100) + "%";
+  $("hint").innerHTML = fmt(q.hint || "");
+  $("hint").hidden = true;
+  $("hintBtn").hidden = !q.hint;
+  const fb = $("feedback"); fb.className = "feedback"; fb.textContent = "";
+  $("nextBtn").hidden = true;
+  const box = $("options"); box.textContent = "";
+  q.opts.forEach((o, idx) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    const l = document.createElement("span"); l.className = "letter"; l.textContent = LETTERS[idx];
+    const t = document.createElement("span"); t.innerHTML = fmt(o.text);
+    b.appendChild(l); b.appendChild(t);
+    b.addEventListener("click", () => choose(idx));
+    box.appendChild(b);
+  });
+  window.scrollTo({top:0});
+}
+function choose(idx){
+  if(answered) return;
+  answered = true;
+  const q = round[i];
+  const buttons = Array.from($("options").children);
+  const correct = q.opts[idx].correct;
+  const rightText = q.opts.find(o => o.correct).text;
+  buttons.forEach((b, k) => {
+    b.disabled = true;
+    if(q.opts[k].correct) b.classList.add("right");
+    else if(k === idx) b.classList.add("wrong");
+  });
+  const fb = $("feedback");
+  const head = document.createElement("b");
+  const body = document.createElement("span");
+  if(correct){ score++; fb.className = "feedback good"; head.textContent = "Correct!"; }
+  else { missed.push({q: q.q, a: rightText, why: q.why}); fb.className = "feedback bad"; head.innerHTML = "Not quite. The answer is: " + fmt(rightText); }
+  body.innerHTML = fmt(q.why || "");
+  fb.appendChild(head); fb.appendChild(body);
+  $("tally").textContent = "Score: " + score;
+  $("bar").style.width = ((i + 1) / round.length * 100) + "%";
+  $("hintBtn").hidden = true;
+  const next = $("nextBtn");
+  next.textContent = (i === round.length - 1) ? "See my score" : "Next question";
+  next.hidden = false;
+  next.focus();
+}
+function finish(){
+  show("endScreen");
+  const name = $("nameInput").value.trim();
+  const d = new Date();
+  $("who").textContent = (name ? name + " · " : "") + d.toLocaleDateString("en-IE", {day:"numeric", month:"long", year:"numeric"});
+  $("finalScore").textContent = score + " / " + round.length;
+  const pct = score / round.length;
+  $("finalMsg").textContent =
+    pct === 1 ? "Perfect score. Take a bow." :
+    pct >= 0.75 ? "Great work. You know this well." :
+    pct >= 0.5 ? "Good effort. Check the ones below, then try again." :
+    "Keep going. Read over the pages again, then try again.";
+  const list = $("missedList"); list.textContent = "";
+  missed.forEach(m => {
+    const li = document.createElement("li");
+    const s = document.createElement("strong"); s.innerHTML = fmt(m.q);
+    const a = document.createElement("span"); a.innerHTML = fmt("Answer: " + m.a + (m.why ? ". " + m.why : ""));
+    li.appendChild(s); li.appendChild(a); list.appendChild(li);
+  });
+  $("missedWrap").hidden = missed.length === 0;
+  $("againBtn").focus();
+}
+
+$("title").textContent = QUIZ.title;
+document.title = QUIZ.title;
+$("subtitle").textContent = QUIZ.subtitle || "";
+$("subtitle").hidden = !QUIZ.subtitle;
+$("introText").textContent = QUIZ.intro;
+const SECTIONS = [];
+QUIZ.questions.forEach(q => { if(!SECTIONS.includes(q.topic)) SECTIONS.push(q.topic); });
+const list = $("sectionList");
+SECTIONS.forEach((s, k) => {
+  const lab = document.createElement("label");
+  const box = document.createElement("input");
+  box.type = "checkbox"; box.checked = true; box.value = s; box.id = "sec" + k;
+  box.addEventListener("change", updateCount);
+  const txt = document.createElement("span"); txt.textContent = s;
+  const n = QUIZ.questions.filter(q => q.topic === s).length;
+  const sm = document.createElement("small"); sm.textContent = n + (n === 1 ? " question" : " questions");
+  lab.appendChild(box); lab.appendChild(txt); lab.appendChild(sm);
+  list.appendChild(lab);
+});
+function chosen(){ return Array.from(list.querySelectorAll("input:checked")).map(b => b.value); }
+function pool(){ const c = chosen(); return QUIZ.questions.filter(q => c.includes(q.topic)); }
+function updateCount(){
+  const n = pool().length;
+  $("pickCount").textContent = n ? n + " questions selected" : "No sections selected";
+  if(n) $("pickError").hidden = true;
+}
+$("allBtn").addEventListener("click", () => { list.querySelectorAll("input").forEach(b => b.checked = true); updateCount(); });
+$("noneBtn").addEventListener("click", () => { list.querySelectorAll("input").forEach(b => b.checked = false); updateCount(); });
+updateCount();
+function tryStart(){
+  if(!pool().length){ $("pickError").hidden = false; return; }
+  start();
+}
+$("startBtn").addEventListener("click", tryStart);
+$("nameInput").addEventListener("keydown", e => { if(e.key === "Enter") tryStart(); });
+$("againBtn").addEventListener("click", start);
+$("changeBtn").addEventListener("click", () => { show("startScreen"); window.scrollTo({top:0}); });
+$("nextBtn").addEventListener("click", () => { i++; if(i < round.length) render(); else finish(); });
+$("hintBtn").addEventListener("click", () => { $("hint").hidden = false; $("hintBtn").hidden = true; });
+</script>
+<script data-goatcounter="https://mrgaffeymaths.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
