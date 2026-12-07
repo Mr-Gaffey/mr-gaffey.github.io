@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 14 Practice: Statistics II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#1f1b0f; --muted:#5a5547; --band:#ffd84d; --bandInk:#1f1b0f;
+  --card:#fffbea; --line:#e6dfc4;
+  --opt:#ffffff; --optLine:#cfc6a3; --optHover:#fff3c4; --letter:#2f6fdb; --letterInk:#ffffff;
+  --good:#1d7a3e; --goodSoft:#e3f4e8; --bad:#b3261e; --badSoft:#fde7e5;
+  --focus:#1f55b8;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16150f; --ink:#f3efe2; --muted:#c4bda6; --band:#e8c02f;
+    --card:#222017; --line:#3a3726; --opt:#2a2719; --optLine:#4a4630; --optHover:#36321f;
+    --letter:#5b8ff0; --good:#7fd89b; --goodSoft:#17331f; --bad:#ff9a90; --badSoft:#3d1a18;
+    --focus:#9dbdff; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16150f; --ink:#f3efe2; --muted:#c4bda6; --band:#e8c02f;
+  --card:#222017; --line:#3a3726; --opt:#2a2719; --optLine:#4a4630; --optHover:#36321f;
+  --letter:#5b8ff0; --good:#7fd89b; --goodSoft:#17331f; --bad:#ff9a90; --badSoft:#3d1a18;
+  --focus:#9dbdff; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lexend','Segoe UI',Arial,sans-serif;font-size:18px;line-height:1.5}
+header{background:var(--band);color:var(--bandInk);padding:20px 20px 18px}
+.wrap{max-width:760px;margin:0 auto}
+.back{display:inline-block;margin-bottom:10px;color:var(--bandInk);font-size:16px;font-weight:500;text-decoration:none}
+.back:hover{text-decoration:underline}
+.backBtn{display:inline-block;margin:20px 0 0 12px;color:var(--ink);font-size:18px;font-weight:500}
+.nameError{margin:8px 0 0;color:var(--bad);font-weight:500}
+header h1{margin:0;font-size:clamp(24px,5vw,34px);font-weight:700;letter-spacing:-0.3px;line-height:1.2}
+.sub{margin:4px 0 0;font-size:16px;font-weight:500}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:500;font-size:16px}
+.bar{height:12px;background:rgba(31,27,15,.18);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar span{display:block;height:100%;width:0;background:var(--bandInk);border-radius:999px;transition:width .3s ease}
+main{padding:24px 20px 48px}
+[hidden]{display:none!important}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:28px 24px}
+.ask{margin:0;color:var(--muted);font-weight:500;font-size:16px}
+.question{margin:8px 0 0;font-size:clamp(22px,4.6vw,28px);font-weight:700;line-height:1.3}
+.hintBtn{margin-top:16px;background:none;border:2px solid var(--optLine);color:var(--ink);font:inherit;font-size:16px;font-weight:500;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.hint{margin:12px 0 0;font-size:17px;color:var(--muted)}
+.options{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:12px 16px;text-align:left;background:var(--opt);color:var(--ink);border:2px solid var(--optLine);border-radius:16px;font:inherit;font-size:19px;font-weight:500;cursor:pointer}
+.choice:hover:not(:disabled){background:var(--optHover)}
+.choice .letter{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--letter);color:var(--letterInk);font-weight:700;font-size:17px}
+.choice:disabled{cursor:default;opacity:.5}
+.choice.right{opacity:1;border:3px solid var(--good);background:var(--goodSoft)}
+.choice.right .letter{background:var(--good);color:var(--bg)}
+.choice.wrong{opacity:1;border:3px solid var(--bad);background:var(--badSoft)}
+.choice.wrong .letter{background:var(--bad);color:var(--bg)}
+.feedback{margin-top:18px;border-radius:16px;padding:16px 20px;font-size:18px}
+.feedback:empty{display:none}
+.feedback.good{background:var(--goodSoft);border:2px solid var(--good)}
+.feedback.bad{background:var(--badSoft);border:2px solid var(--bad)}
+.feedback b{display:block;font-size:20px;margin-bottom:4px}
+.primary{display:inline-block;margin-top:20px;background:var(--ink);color:var(--bg);border:none;border-radius:16px;font:inherit;font-size:20px;font-weight:700;padding:14px 28px;min-height:56px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.intro p{margin:0 0 12px}
+label{display:block;font-weight:500;margin:16px 0 6px}
+input[type=text]{width:100%;max-width:360px;font:inherit;padding:10px 14px;border:2px solid var(--optLine);border-radius:12px;background:var(--opt);color:var(--ink);min-height:48px}
+.who{margin:0;font-size:18px;font-weight:500}
+.score{font-size:clamp(48px,12vw,80px);font-weight:700;line-height:1;margin:8px 0}
+.missed{list-style:none;padding:0;margin:16px 0 0}
+.missed li{border-top:2px solid var(--line);padding:12px 0}
+.missed li span{display:block;font-size:16px;color:var(--muted)}
+@media (max-width:520px){.panel{padding:22px 18px}.choice{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.home{float:right}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.15}
+.fr>span{display:block;padding:0 .15em}.fr>span:first-child{border-bottom:2px solid currentColor}
+sup{font-size:.68em;line-height:0}sup:has(.fr){vertical-align:.75em}sup .fr{vertical-align:middle;font-size:.95em}sup .fr>span:first-child{border-bottom-width:1.5px}
+
+/* design v2 quiz */
+header{position:relative;overflow:hidden;background-color:#7a3fd1;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+header::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221040%22 height=%22180%22 viewBox=%220 0 1040 180%22%3E%3Ctext x=%2240%22 y=%2250%22 font-size=%2234%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%CF%80%3C/text%3E%3Ctext x=%22150%22 y=%22120%22 font-size=%2226%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%88%9Ax%3C/text%3E%3Ctext x=%22260%22 y=%2240%22 font-size=%2230%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3Ex%C2%B2%3C/text%3E%3Ctext x=%22330%22 y=%22150%22 font-size=%2240%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%88%91%3C/text%3E%3Ctext x=%22430%22 y=%2270%22 font-size=%2228%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%C3%B7%3C/text%3E%3Ctext x=%22520%22 y=%22140%22 font-size=%2232%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%CE%B8%3C/text%3E%3Ctext x=%22600%22 y=%2245%22 font-size=%2236%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%88%9E%3C/text%3E%3Ctext x=%22700%22 y=%22125%22 font-size=%2226%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%C2%BD%3C/text%3E%3Ctext x=%22780%22 y=%2260%22 font-size=%2230%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%89%A0%3C/text%3E%3Ctext x=%22860%22 y=%22140%22 font-size=%2222%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3Ey=mx%2Bc%3C/text%3E%3Ctext x=%22930%22 y=%2255%22 font-size=%2230%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%25%3C/text%3E%3Ctext x=%22990%22 y=%22135%22 font-size=%2228%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%CE%94%3C/text%3E%3C/svg%3E") right center/auto 100% no-repeat;opacity:.14;pointer-events:none}
+header .wrap{position:relative;z-index:1}
+header .back{color:#fff}
+.bar{background:rgba(255,255,255,.3)}.bar span{background:#fff}
+.top::after,header::after{-webkit-mask:linear-gradient(90deg,transparent 35%,#000 75%);mask:linear-gradient(90deg,transparent 35%,#000 75%)}
+@media (max-width:640px){.top::after,header::after{opacity:.07}}
+
+.pick{border:2px solid var(--line);border-radius:16px;padding:12px 16px 14px;margin:8px 0 0;background:var(--opt)}
+.pick legend{font-weight:700;padding:0 6px}
+.pickBtns{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.pickBtns button{background:none;border:2px solid var(--optLine);color:var(--ink);font:inherit;font-size:15px;font-weight:500;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.pick label{display:flex;align-items:center;gap:12px;margin:0;padding:8px 4px;font-weight:500;font-size:17px;cursor:pointer;border-top:1px solid var(--line)}
+.pick label:first-of-type{border-top:none}
+.pick input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--letter)}
+.pick small{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
+.pickCount{margin:10px 0 0;font-weight:500}
+.optional{font-weight:400;color:var(--muted)}
+.ghost{display:inline-block;margin:20px 0 0 12px;background:none;border:2px solid var(--optLine);color:var(--ink);border-radius:16px;font:inherit;font-size:18px;font-weight:500;padding:12px 20px;min-height:52px;cursor:pointer}
+</style>
+</head>
+<body style="--accent:var(--y6)">
+<header>
+  <div class="wrap">
+    <a class="back" href="ch14.html">← Chapter 14</a>
+    <a class="back home" href="../index.html">🏠 Home</a>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <div class="meta" id="meta" hidden>
+      <span id="count"></span>
+      <span id="tally"></span>
+    </div>
+    <div class="bar" id="barWrap" hidden><span id="bar"></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro" id="startScreen">
+    <div class="panel">
+      <p id="introText"></p>
+      <p>Pick the sections you want to practise, then press <strong>Start</strong>. If you’re stuck on a question, press <strong>Show a hint</strong>.</p>
+      <fieldset class="pick">
+        <legend>Choose sections</legend>
+        <div class="pickBtns"><button type="button" id="allBtn">Select all</button><button type="button" id="noneBtn">Clear all</button></div>
+        <div id="sectionList"></div>
+      </fieldset>
+      <p class="pickCount" id="pickCount" aria-live="polite"></p>
+      <p class="nameError" id="pickError" role="alert" hidden>Tick at least one section to start.</p>
+      <label for="nameInput">Your name <span class="optional">(optional)</span></label>
+      <input type="text" id="nameInput" autocomplete="off">
+      <br>
+      <button class="primary" id="startBtn">Start</button>
+    </div>
+  </section>
+
+  <section id="quizScreen" hidden>
+    <div class="panel">
+      <p class="ask" id="topic"></p>
+      <p class="question" id="question"></p>
+      <button class="hintBtn" id="hintBtn">Show a hint</button>
+      <p class="hint" id="hint" hidden></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <button class="primary" id="nextBtn" hidden>Next question</button>
+    </div>
+  </section>
+
+  <section id="endScreen" hidden>
+    <div class="panel">
+      <p class="who" id="who"></p>
+      <p class="ask">Your score</p>
+      <p class="score" id="finalScore"></p>
+      <p id="finalMsg"></p>
+      <div id="missedWrap">
+        <p><strong>Have another look at these:</strong></p>
+        <ul class="missed" id="missedList"></ul>
+      </div>
+      <button class="primary" id="againBtn">Try again</button>
+      <button class="ghost" id="changeBtn">Change sections</button>
+      <a class="backBtn" href="ch14.html">Back to Chapter 14</a>
+    </div>
+  </section>
+</main>
+
+<script>
+const QUIZ = {
+ "title": "Chapter 14 Practice: Statistics II",
+ "subtitle": "Active Maths 3, Chapter 14",
+ "intro": "84 questions based on the exercises in Chapter 14, across 8 sections. Do them all, or pick the sections you’re working on.",
+ "questions": [
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "Find the mean of {3, 4, 8, 9, 9}.",
+   "options": [
+    "6.6",
+    "8",
+    "9",
+    "33"
+   ],
+   "answer": 0,
+   "hint": "Add them up, then divide by 5.",
+   "why": "3 + 4 + 8 + 9 + 9 = 33, and 33 ÷ 5 = 6.6."
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "Find the mean of {0, 1, 0, 1, 0, 1, 0, 1, 0, 1}.",
+   "options": [
+    "0.5",
+    "1",
+    "0",
+    "5"
+   ],
+   "answer": 0,
+   "hint": "Total ÷ how many values. Don’t forget the zeros count.",
+   "why": "The total is 5 and there are 10 values, so the mean is 0.5."
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "Find the mean of {−1, −2, −3, −8, −8}.",
+   "options": [
+    "−4.4",
+    "4.4",
+    "−8",
+    "−3"
+   ],
+   "answer": 0,
+   "hint": "The total is −22.",
+   "why": "−22 ÷ 5 = −4.4."
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "Find the median and mode of {6, 7, 7, 4, 5, 6, 7}.",
+   "options": [
+    "Median 6, mode 7",
+    "Median 7, mode 6",
+    "Median 6, mode 6",
+    "Median 5, mode 7"
+   ],
+   "answer": 0,
+   "hint": "Rank first: {4, 5, 6, 6, 7, 7, 7}.",
+   "why": "The 4th of 7 values is 6 (median). 7 appears three times (mode)."
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "Find the median of {3, 5, 7, 3, 4, 9, 10}.",
+   "options": [
+    "5",
+    "3",
+    "4",
+    "7"
+   ],
+   "answer": 0,
+   "hint": "Rank first: {3, 3, 4, 5, 7, 9, 10}.",
+   "why": "The middle (4th) value of the ranked list is 5. Forgetting to rank gives 3."
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "A golfer’s 20 scores give a total of 1,540. What is his mean score?",
+   "options": [
+    "77",
+    "78",
+    "75",
+    "154"
+   ],
+   "answer": 0,
+   "hint": "Mean = total ÷ number of competitions.",
+   "why": "1,540 ÷ 20 = 77."
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "Test marks for 20 students (ranked): 6, 13, 21, 36, 37, 43, 43, 43, 45, 45, 53, 58, 59, 63, 67, 77, 78, 82, 85, 99. Find the median.",
+   "options": [
+    "49%",
+    "45%",
+    "53%",
+    "43%"
+   ],
+   "answer": 0,
+   "hint": "20 values: take the mean of the 10th and 11th.",
+   "why": "(45 + 53) ÷ 2 = 49%."
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "In that same test, how many students scored higher than the median of 49%?",
+   "options": [
+    "10",
+    "9",
+    "11",
+    "20"
+   ],
+   "answer": 0,
+   "hint": "The median divides the data into two equal parts.",
+   "why": "Half of the 20 students scored above the median: 10."
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "Foot lengths (cm): 20, 22, 23, 25, 26, 25, 22, 25, 24, 25, 25, 24, 22, 24, 23, 25. Find the mode.",
+   "options": [
+    "25 cm",
+    "24 cm",
+    "22 cm",
+    "23.75 cm"
+   ],
+   "answer": 0,
+   "hint": "Which length appears most often?",
+   "why": "25 appears six times, more than any other length."
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "For the same foot lengths, the mean is…",
+   "options": [
+    "23.75 cm",
+    "24 cm",
+    "25 cm",
+    "23.5 cm"
+   ],
+   "answer": 0,
+   "hint": "The total is 380 and there are 16 students.",
+   "why": "380 ÷ 16 = 23.75 cm. (24 cm is the median.)"
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "Phone calls: 0–2 min: 3, 2–4: 5, 4–6: 6, 6–8: 4, 8–10: 2. Using mid-interval values, estimate the mean.",
+   "options": [
+    "4.7 minutes",
+    "5 minutes",
+    "4 minutes",
+    "9.4 minutes"
+   ],
+   "answer": 0,
+   "hint": "Mid-interval values are 1, 3, 5, 7, 9.",
+   "why": "(1×3 + 3×5 + 5×6 + 7×4 + 9×2) ÷ 20 = 94 ÷ 20 = 4.7 minutes."
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "Using that same table, what is the maximum number of calls that could have been longer than 6.2 minutes?",
+   "options": [
+    "6",
+    "4",
+    "2",
+    "12"
+   ],
+   "answer": 0,
+   "hint": "Any call in the 6–8 group could be over 6.2 minutes.",
+   "why": "All of the 6–8 group (4) and the 8–10 group (2) could be over 6.2: 6 calls."
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "A run time table for 74 people has frequencies 13, 13, 24, ?, 4. Find the missing frequency.",
+   "options": [
+    "20",
+    "54",
+    "24",
+    "16"
+   ],
+   "answer": 0,
+   "hint": "All the frequencies must add to 74.",
+   "why": "13 + 13 + 24 + 4 = 54, and 74 − 54 = 20."
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "Ages in a street: 0–20: 24, 20–30: 16, 30–50: 41, 50–80: 15. What percentage are under 20?",
+   "options": [
+    "25%",
+    "24%",
+    "20%",
+    "40%"
+   ],
+   "answer": 0,
+   "hint": "First find the total number of people.",
+   "why": "Total = 96, and 24 ÷ 96 = 0.25 = 25%."
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "Grades O1: 3, O2: 8, O3: 7, O4: 2, O5: 1. Why can’t you find the mean?",
+   "options": [
+    "The grades are categories, not numbers you can add",
+    "There are too few students",
+    "The mode is O2",
+    "The table has no total"
+   ],
+   "answer": 0,
+   "hint": "Can you add O2 and O3?",
+   "why": "Grades are ordinal categorical data. The mode (O2) works, but you can’t add grades to get a mean."
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "Four girls got a mean of 42 texts and six boys got a mean of 40. What is the mean for the whole group?",
+   "options": [
+    "40.8",
+    "41",
+    "82",
+    "40"
+   ],
+   "answer": 0,
+   "hint": "Find each total first: 4 × 42 and 6 × 40.",
+   "why": "168 + 240 = 408 messages, and 408 ÷ 10 = 40.8. (Just averaging 42 and 40 gives 41, which is wrong.)"
+  },
+  {
+   "topic": "14.1 Mean, mode and median",
+   "q": "Alice’s six cards include four 3s. One hidden card is less than 3, the other more than 3 (cards 2 to 10). What is the smallest possible mean?",
+   "options": [
+    "3",
+    "2.5",
+    "4",
+    "3.5"
+   ],
+   "answer": 0,
+   "hint": "Choose the smallest possible hidden cards: 2 and 4.",
+   "why": "3 + 3 + 3 + 3 + 2 + 4 = 18, and 18 ÷ 6 = 3."
+  },
+  {
+   "topic": "14.2 Which average to use",
+   "q": "Which average is best for the average colour of cars in the school car park?",
+   "options": [
+    "Mode",
+    "Mean",
+    "Median",
+    "Range"
+   ],
+   "answer": 0,
+   "hint": "Is colour numerical or categorical?",
+   "why": "Colour is categorical, so only the mode makes sense."
+  },
+  {
+   "topic": "14.2 Which average to use",
+   "q": "90 workers earn €30,000 to €40,000, five earn €60,000 to €80,000, and five earn over €600,000. Which average is best?",
+   "options": [
+    "Median",
+    "Mean",
+    "Mode",
+    "Range"
+   ],
+   "answer": 0,
+   "hint": "Those five huge salaries are extreme values.",
+   "why": "The extreme values would drag the mean up. The median isn’t affected by outliers."
+  },
+  {
+   "topic": "14.2 Which average to use",
+   "q": "Rex wants to know if his test mark is in the top half or the bottom half of the class. Which average tells him?",
+   "options": [
+    "Median",
+    "Mean",
+    "Mode",
+    "Range"
+   ],
+   "answer": 0,
+   "hint": "Which average divides the data into two equal parts?",
+   "why": "Half the class scored above the median and half below."
+  },
+  {
+   "topic": "14.2 Which average to use",
+   "q": "Transport to school: walk, bus, car, rail… What average are you using when you name the most popular way?",
+   "options": [
+    "The mode",
+    "The mean",
+    "The median",
+    "The range"
+   ],
+   "answer": 0,
+   "hint": "‘Most popular’ means most common.",
+   "why": "The most common value is the mode. This is categorical data."
+  },
+  {
+   "topic": "14.2 Which average to use",
+   "q": "{1, 2, 12, 12, 18, 19, 20, 24, 188}: the mean is 32.89, the median is 18 and the mode is 12. Which average best describes the numbers?",
+   "options": [
+    "The median, because 188 is an outlier",
+    "The mean, because it uses all the data",
+    "The mode, because it appears twice",
+    "The mean, because it is the biggest"
+   ],
+   "answer": 0,
+   "hint": "Look at 188. How many of the values are above 32.89?",
+   "why": "188 is an outlier that drags the mean up. Only one value is above the mean, so the median is more typical."
+  },
+  {
+   "topic": "14.2 Which average to use",
+   "q": "Transfer fees (£ million): 3, 80, 5.8, 18.25, 3.5, 3.7, 8, 7. What is the median?",
+   "options": [
+    "£6.4 million",
+    "£16.16 million",
+    "£5.8 million",
+    "£7 million"
+   ],
+   "answer": 0,
+   "hint": "Rank them and take the mean of the 4th and 5th.",
+   "why": "Ranked: 3, 3.5, 3.7, 5.8, 7, 8, 18.25, 80. (5.8 + 7) ÷ 2 = £6.4 million."
+  },
+  {
+   "topic": "14.2 Which average to use",
+   "q": "Hours on the phone over 30 days: how many days go in the 0–1 group? (The values under 1 are 0.33, 0.5, 0.8, 0.7, 0.9 and 0.2.)",
+   "options": [
+    "6",
+    "5",
+    "7",
+    "10"
+   ],
+   "answer": 0,
+   "hint": "0–1 means 0 or more but less than 1.",
+   "why": "All six of those values are less than 1."
+  },
+  {
+   "topic": "14.2 Which average to use",
+   "q": "The Dubai June maximum temperatures (29.2, 34.1, 36.5…) are what type of data?",
+   "options": [
+    "Continuous numerical",
+    "Discrete numerical",
+    "Nominal categorical",
+    "Ordinal categorical"
+   ],
+   "answer": 0,
+   "hint": "Is temperature counted or measured?",
+   "why": "Temperature is measured and can take any value in a range, so it is continuous."
+  },
+  {
+   "topic": "14.3 Range and interquartile range",
+   "q": "Find the range of {1, 3, 8, 17, 21}.",
+   "options": [
+    "20",
+    "21",
+    "8",
+    "50"
+   ],
+   "answer": 0,
+   "hint": "Maximum − minimum.",
+   "why": "21 − 1 = 20."
+  },
+  {
+   "topic": "14.3 Range and interquartile range",
+   "q": "Find the interquartile range of {7, 5, 1, 27, 2, 6, 19, 9, 12, 18, 15}.",
+   "options": [
+    "13",
+    "26",
+    "9",
+    "18"
+   ],
+   "answer": 0,
+   "hint": "Rank first. Q₁ = 5 and Q₃ = 18.",
+   "why": "IQR = 18 − 5 = 13. Both methods in the book give this."
+  },
+  {
+   "topic": "14.3 Range and interquartile range",
+   "q": "{2, 5, 7, 3, 3, 2, 8}: find the IQR.",
+   "options": [
+    "5",
+    "6",
+    "3",
+    "4"
+   ],
+   "answer": 0,
+   "hint": "Ranked: {2, 2, 3, 3, 5, 7, 8}.",
+   "why": "Q₁ = 2 and Q₃ = 7, so IQR = 5."
+  },
+  {
+   "topic": "14.3 Range and interquartile range",
+   "q": "{−3, −2, −1, 0, 1, 2, 3}: find the IQR.",
+   "options": [
+    "4",
+    "6",
+    "2",
+    "0"
+   ],
+   "answer": 0,
+   "hint": "Q₁ is the 2nd value and Q₃ is the 6th.",
+   "why": "Q₁ = −2 and Q₃ = 2, so IQR = 2 − (−2) = 4."
+  },
+  {
+   "topic": "14.3 Range and interquartile range",
+   "q": "{1, 2, −3, 8, 7, −5, −2}: find the IQR.",
+   "options": [
+    "10",
+    "13",
+    "4",
+    "7"
+   ],
+   "answer": 0,
+   "hint": "Rank first: {−5, −3, −2, 1, 2, 7, 8}.",
+   "why": "Q₁ = −3 and Q₃ = 7, so IQR = 7 − (−3) = 10."
+  },
+  {
+   "topic": "14.3 Range and interquartile range",
+   "q": "Ages at a fancy dress party range from 11 to 62. What is the range?",
+   "options": [
+    "51 years",
+    "62 years",
+    "73 years",
+    "36.5 years"
+   ],
+   "answer": 0,
+   "hint": "Maximum − minimum.",
+   "why": "62 − 11 = 51 years."
+  },
+  {
+   "topic": "14.3 Range and interquartile range",
+   "q": "Quiz answer times (15 contestants) give Q₁ = 3.2 s and Q₃ = 4.7 s. What is the IQR?",
+   "options": [
+    "1.5 seconds",
+    "7.9 seconds",
+    "4.7 seconds",
+    "3.2 seconds"
+   ],
+   "answer": 0,
+   "hint": "Q₃ − Q₁.",
+   "why": "4.7 − 3.2 = 1.5 seconds."
+  },
+  {
+   "topic": "14.3 Range and interquartile range",
+   "q": "The girls’ maths marks have Q₁ = 42% and Q₃ = 79%. Interpret the IQR in context.",
+   "options": [
+    "The middle 50% of girls scored between 42% and 79%, a spread of 37%",
+    "Half the girls scored 37%",
+    "37% of girls passed",
+    "The best girl scored 79%"
+   ],
+   "answer": 0,
+   "hint": "The IQR is about the middle half of the data.",
+   "why": "IQR = 79 − 42 = 37. About 50% of the girls scored between 42% and 79%."
+  },
+  {
+   "topic": "14.3 Range and interquartile range",
+   "q": "Thirty IQ scores have Q₁ = 103 and Q₃ = 121. What is the interquartile range?",
+   "options": [
+    "18",
+    "224",
+    "45",
+    "9"
+   ],
+   "answer": 0,
+   "hint": "Subtract the lower quartile from the upper.",
+   "why": "121 − 103 = 18."
+  },
+  {
+   "topic": "14.3 Range and interquartile range",
+   "q": "Bed-and-breakfast costs: the mean is greater than the median. Why?",
+   "options": [
+    "A few expensive B&Bs (up to €79) pull the mean up",
+    "The median uses all the data",
+    "There are no outliers",
+    "The mean is always bigger"
+   ],
+   "answer": 0,
+   "hint": "Which average is affected by high values at the top?",
+   "why": "The data is skewed: a few high prices pull the mean above the median."
+  },
+  {
+   "topic": "14.4 Standard deviation",
+   "q": "Use your calculator: the standard deviation of {5, 8, 9, 10}, to one decimal place, is…",
+   "options": [
+    "1.9",
+    "2.2",
+    "5",
+    "8"
+   ],
+   "answer": 0,
+   "hint": "The mean is 8. Use σ, not s.",
+   "why": "σ ≈ 1.87, which is 1.9. (If you got 2.2, you used the sample version, s.)"
+  },
+  {
+   "topic": "14.4 Standard deviation",
+   "q": "Find the standard deviation of {9, 13, 14, 4, 7}, correct to one decimal place.",
+   "options": [
+    "3.7",
+    "4.2",
+    "9.4",
+    "10"
+   ],
+   "answer": 0,
+   "hint": "Enter all five values in STAT mode, then find σ.",
+   "why": "σ ≈ 3.72, which is 3.7. (9.4 is the mean.)"
+  },
+  {
+   "topic": "14.4 Standard deviation",
+   "q": "A = {0, 1, 3, 4, 7, 15} has a mean of 5. Its standard deviation is…",
+   "options": [
+    "5",
+    "4",
+    "15",
+    "2.5"
+   ],
+   "answer": 0,
+   "hint": "The book asks you to verify it.",
+   "why": "Using the calculator, σ = 5."
+  },
+  {
+   "topic": "14.4 Standard deviation",
+   "q": "A = {4, 5, 5, 6, 10} and B = {1, 2, 7, 9, 11} both have mean 6. Which is true?",
+   "options": [
+    "B has the larger standard deviation (3.9 compared with 2.1)",
+    "A has the larger standard deviation",
+    "They have the same standard deviation",
+    "Neither has a standard deviation"
+   ],
+   "answer": 0,
+   "hint": "Which set is more spread out from 6?",
+   "why": "σ for A ≈ 2.1 and σ for B ≈ 3.9. B’s values are further from the mean."
+  },
+  {
+   "topic": "14.4 Standard deviation",
+   "q": "Crèche ages: 1 (×1), 3 (×2), 4 (×2), 5 (×5). The mean is 4. The standard deviation to two decimal places is…",
+   "options": [
+    "1.26",
+    "1.33",
+    "1.60",
+    "4"
+   ],
+   "answer": 0,
+   "hint": "Enter values with frequencies in STAT mode.",
+   "why": "σ ≈ 1.26."
+  },
+  {
+   "topic": "14.4 Standard deviation",
+   "q": "Pets: 0 (×2), 1 (×4), 2 (×8), 3 (×4), 4 (×2). Find σ to two significant figures.",
+   "options": [
+    "1.1",
+    "1.0",
+    "2.0",
+    "1.2"
+   ],
+   "answer": 0,
+   "hint": "The data is symmetrical about 2, so the mean is 2.",
+   "why": "σ ≈ 1.095, which is 1.1 to two significant figures."
+  },
+  {
+   "topic": "14.4 Standard deviation",
+   "q": "Time to solve a problem: 2–4: 2, 4–8: 7, 8–10: 8, 10–16: 3. Using mid-interval values, estimate the mean.",
+   "options": [
+    "7.95 minutes",
+    "8 minutes",
+    "7.5 minutes",
+    "9 minutes"
+   ],
+   "answer": 0,
+   "hint": "Careful: the groups are different widths. Mid-interval values are 3, 6, 9 and 13.",
+   "why": "(3×2 + 6×7 + 9×8 + 13×3) ÷ 20 = 159 ÷ 20 = 7.95 minutes."
+  },
+  {
+   "topic": "14.4 Standard deviation",
+   "q": "Pocket money: €0–1: 4, €1–2: 23, €2–5: 42, €5–10: 31. Estimate the mean.",
+   "options": [
+    "€4.16",
+    "€3.50",
+    "€4.50",
+    "€2.60"
+   ],
+   "answer": 0,
+   "hint": "Mid-interval values are 0.5, 1.5, 3.5 and 7.5.",
+   "why": "(0.5×4 + 1.5×23 + 3.5×42 + 7.5×31) ÷ 100 = 416 ÷ 100 = €4.16."
+  },
+  {
+   "topic": "14.4 Standard deviation",
+   "q": "TV time: 0–40: 2, 40–60: 6, 60–80: 5, 80–100: 3, 100–120: 4. The estimated mean is 70 minutes. Estimate σ to the nearest minute.",
+   "options": [
+    "27 minutes",
+    "70 minutes",
+    "30 minutes",
+    "20 minutes"
+   ],
+   "answer": 0,
+   "hint": "Use mid-interval values 20, 50, 70, 90, 110 with the frequencies.",
+   "why": "σ ≈ 27.4, which is 27 minutes."
+  },
+  {
+   "topic": "14.4 Standard deviation",
+   "q": "Set A is symmetrical and set B is skewed. Why use standard deviation for A but the IQR for B?",
+   "options": [
+    "Skewed data has extreme values that affect σ but not the IQR",
+    "The IQR only works for symmetrical data",
+    "Standard deviation can’t be found for skewed data",
+    "Set B is too small"
+   ],
+   "answer": 0,
+   "hint": "Which measure ignores extreme values?",
+   "why": "Standard deviation uses every value, so it suits symmetrical data. The IQR isn’t affected by the extreme values in skewed data."
+  },
+  {
+   "topic": "14.5 The normal distribution",
+   "q": "μ = 200 and σ = 25. Find the range within which 68% of the distribution lies.",
+   "options": [
+    "[175, 225]",
+    "[150, 250]",
+    "[125, 275]",
+    "[190, 210]"
+   ],
+   "answer": 0,
+   "hint": "68% lies within 1 standard deviation.",
+   "why": "[200 − 25, 200 + 25] = [175, 225]."
+  },
+  {
+   "topic": "14.5 The normal distribution",
+   "q": "μ = 280 and σ = 35. Find the range within which 95% of the distribution lies.",
+   "options": [
+    "[210, 350]",
+    "[245, 315]",
+    "[175, 385]",
+    "[270, 290]"
+   ],
+   "answer": 0,
+   "hint": "95% lies within 2 standard deviations.",
+   "why": "[280 − 70, 280 + 70] = [210, 350]."
+  },
+  {
+   "topic": "14.5 The normal distribution",
+   "q": "μ = 150 and σ = 25. Find the range within which 99.7% of the distribution lies.",
+   "options": [
+    "[75, 225]",
+    "[100, 200]",
+    "[125, 175]",
+    "[50, 250]"
+   ],
+   "answer": 0,
+   "hint": "99.7% lies within 3 standard deviations.",
+   "why": "[150 − 75, 150 + 75] = [75, 225]."
+  },
+  {
+   "topic": "14.5 The normal distribution",
+   "q": "Pupils absent: 12, 19, 17, 25, 20. μ = 18.6 and σ ≈ 4.2. Find [μ − σ, μ + σ].",
+   "options": [
+    "[14.4, 22.8]",
+    "[12, 25]",
+    "[10.2, 27]",
+    "[16.5, 20.7]"
+   ],
+   "answer": 0,
+   "hint": "Subtract and add one standard deviation.",
+   "why": "18.6 − 4.2 = 14.4 and 18.6 + 4.2 = 22.8."
+  },
+  {
+   "topic": "14.5 The normal distribution",
+   "q": "IQ: mean 100, σ = 15. Isaac scored 132. Is he in the top 2.5%?",
+   "options": [
+    "Yes: 132 is above 130 (2σ above), and only 2.5% score above 130",
+    "No: he is only in the top 5%",
+    "No: 132 is within 1σ",
+    "Yes: he is in the top 0.15%"
+   ],
+   "answer": 0,
+   "hint": "What is μ + 2σ? Half of the 5% outside 2σ is at the top.",
+   "why": "100 + 2(15) = 130. Only 2.5% score above 130, so 132 is in the top 2.5%. (That is also inside the top 5%, so Eoin isn’t wrong either.)"
+  },
+  {
+   "topic": "14.5 The normal distribution",
+   "q": "Men’s heights: mean 172.5 cm, σ = 7 cm. Séamus’s doorway lets all but the tallest 2.5% through. How high is it?",
+   "options": [
+    "186.5 cm",
+    "179.5 cm",
+    "193.5 cm",
+    "175 cm"
+   ],
+   "answer": 0,
+   "hint": "The tallest 2.5% are above μ + 2σ.",
+   "why": "172.5 + 2(7) = 186.5 cm."
+  },
+  {
+   "topic": "14.5 The normal distribution",
+   "q": "Body temperature: mean 36.8 °C, σ = 0.4 °C. Rita is at 38.8 °C. Should she be concerned?",
+   "options": [
+    "Yes: she is 5 standard deviations above the mean",
+    "No: she is within 2 standard deviations",
+    "No: 38.8 is close to 36.8",
+    "You can’t tell without the median"
+   ],
+   "answer": 0,
+   "hint": "How many 0.4s fit into 38.8 − 36.8?",
+   "why": "2 ÷ 0.4 = 5, so she is 5σ above the mean. Almost nobody (far less than 0.3%) is that far out."
+  },
+  {
+   "topic": "14.5 The normal distribution",
+   "q": "Birth weights: mean 3.42 kg, σ = 0.5 kg. What percentage weigh between 2.92 kg and 3.92 kg?",
+   "options": [
+    "68%",
+    "95%",
+    "99.7%",
+    "50%"
+   ],
+   "answer": 0,
+   "hint": "How far from 3.42 are 2.92 and 3.92?",
+   "why": "Both are 1σ from the mean, so about 68%."
+  },
+  {
+   "topic": "14.5 The normal distribution",
+   "q": "Tube lights: mean 300 hours, σ = 50. Out of 1,000, how many should last between 250 and 350 hours?",
+   "options": [
+    "680",
+    "950",
+    "500",
+    "997"
+   ],
+   "answer": 0,
+   "hint": "250 to 350 is 1σ either side of the mean.",
+   "why": "68% of 1,000 = 680."
+  },
+  {
+   "topic": "14.5 The normal distribution",
+   "q": "Dutch men: mean 186.5 cm, σ = 6.3 cm. How tall is a man just in the top 2.5%?",
+   "options": [
+    "199.1 cm",
+    "192.8 cm",
+    "205.4 cm",
+    "193.4 cm"
+   ],
+   "answer": 0,
+   "hint": "The top 2.5% start at μ + 2σ.",
+   "why": "186.5 + 2(6.3) = 186.5 + 12.6 = 199.1 cm."
+  },
+  {
+   "topic": "14.5 The normal distribution",
+   "q": "Canteen wait: mean 15 min, σ = 3.5 min, 200 students. How many wait more than 18.5 minutes?",
+   "options": [
+    "32",
+    "64",
+    "136",
+    "5"
+   ],
+   "answer": 0,
+   "hint": "68% is between 11.5 and 18.5. The other 32% is split between two tails.",
+   "why": "16% are above 18.5, and 16% of 200 = 32 students."
+  },
+  {
+   "topic": "14.6 Sampling variability",
+   "q": "Different random samples from the same population give slightly different means. This is called…",
+   "options": [
+    "sampling variability",
+    "sampling error",
+    "response bias",
+    "an outlier"
+   ],
+   "answer": 0,
+   "hint": "It’s about one sample compared with another.",
+   "why": "Sampling variability is the difference between statistics from different samples."
+  },
+  {
+   "topic": "14.6 Sampling variability",
+   "q": "Sampling error is the difference between…",
+   "options": [
+    "a sample statistic and the true population value",
+    "two different samples",
+    "the mean and the median",
+    "the largest and smallest values"
+   ],
+   "answer": 0,
+   "hint": "Compare a sample with the whole population.",
+   "why": "Sampling error compares, for example, a sample mean with the true population mean."
+  },
+  {
+   "topic": "14.6 Sampling variability",
+   "q": "Five girls’ estimates of 80 seconds: 68, 75, 78, 82, 87. The mean of all 10 sample means (samples of 3) is…",
+   "options": [
+    "78",
+    "80",
+    "75",
+    "77.5"
+   ],
+   "answer": 0,
+   "hint": "The book’s worked example shows what you’ll notice.",
+   "why": "The mean of the sample means equals the population mean: 78 seconds."
+  },
+  {
+   "topic": "14.6 Sampling variability",
+   "q": "Of those 10 sample means, only 76.67 is more than 1 but less than 2 seconds from 78. What is the probability of picking such a sample?",
+   "options": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.01"
+   ],
+   "answer": 0,
+   "hint": "One sample out of ten.",
+   "why": "1 ÷ 10 = 0.1."
+  },
+  {
+   "topic": "14.6 Sampling variability",
+   "q": "The number of pairs of shoes sold by a shop is…",
+   "options": [
+    "discrete numerical data",
+    "continuous numerical data",
+    "nominal categorical data",
+    "ordinal categorical data"
+   ],
+   "answer": 0,
+   "hint": "Is it counted or measured?",
+   "why": "Pairs of shoes are counted, so the data is discrete numerical."
+  },
+  {
+   "topic": "14.6 Sampling variability",
+   "q": "The weight of the shoes is…",
+   "options": [
+    "continuous numerical data",
+    "discrete numerical data",
+    "nominal categorical data",
+    "a sample"
+   ],
+   "answer": 0,
+   "hint": "Is weight counted or measured?",
+   "why": "Weight is measured and can take any value, so it is continuous."
+  },
+  {
+   "topic": "14.6 Sampling variability",
+   "q": "A survey is given to the first 30 workers to arrive one morning. Will the sample be representative?",
+   "options": [
+    "No: early arrivers may differ from other workers, so it is biased",
+    "Yes: 30 is a big sample",
+    "Yes: it is a random sample",
+    "No: it should be 31 workers"
+   ],
+   "answer": 0,
+   "hint": "Do the first 30 in represent everyone, such as part-time or late-shift workers?",
+   "why": "It is a convenience sample. Early arrivers might share views that other workers don’t."
+  },
+  {
+   "topic": "14.6 Sampling variability",
+   "q": "Eoin picks 4 names from a bag of boys and 4 from a bag of girls. Why is this not a simple random sample?",
+   "options": [
+    "Not every group of 8 is possible, such as 8 boys",
+    "The names are not chosen at random",
+    "The sample is too small",
+    "Boys and girls are in the same bag"
+   ],
+   "answer": 0,
+   "hint": "In a simple random sample, every possible group of 8 is equally likely.",
+   "why": "It is random, but a group of, say, 6 girls and 2 boys can never be chosen."
+  },
+  {
+   "topic": "14.6 Sampling variability",
+   "q": "Bob asks some First Year boys their favourite game and decides it’s the school’s favourite. What’s wrong?",
+   "options": [
+    "The sample isn’t representative of the whole school",
+    "The sample is too big",
+    "He should have used the mean",
+    "PlayStation games can’t be surveyed"
+   ],
+   "answer": 0,
+   "hint": "Who is missing from his sample?",
+   "why": "Girls and older students weren’t asked, so his results don’t represent the school."
+  },
+  {
+   "topic": "14.6 Sampling variability",
+   "q": "Bulb testing: Method 3 tests only bulbs made between 12:59 and 13:00. Why is it likely to be biased?",
+   "options": [
+    "One minute may not represent the whole day’s production",
+    "It tests too many bulbs",
+    "It uses random numbers",
+    "It is a simple random sample"
+   ],
+   "answer": 0,
+   "hint": "What if the machine has a fault at that time?",
+   "why": "All the bulbs come from one short time, so the sample may not represent the full day."
+  },
+  {
+   "topic": "14.7 Margin of error and hypothesis testing",
+   "q": "Calculate the margin of error for a sample of 400.",
+   "options": [
+    "0.05",
+    "0.0025",
+    "20",
+    "0.5"
+   ],
+   "answer": 0,
+   "hint": "E = 1/√n.",
+   "why": "√400 = 20, so E = 1/20 = 0.05."
+  },
+  {
+   "topic": "14.7 Margin of error and hypothesis testing",
+   "q": "9 of a random sample of 20 employees went on sick leave. What is the 95% confidence interval?",
+   "options": [
+    "0.2264 < p < 0.6736",
+    "0.4 < p < 0.5",
+    "0.45 < p < 0.6736",
+    "0.2236 < p < 0.45"
+   ],
+   "answer": 0,
+   "hint": "p̂ = 0.45 and E = 1/√20 ≈ 0.2236.",
+   "why": "0.45 − 0.2236 < p < 0.45 + 0.2236, so 0.2264 < p < 0.6736."
+  },
+  {
+   "topic": "14.7 Margin of error and hypothesis testing",
+   "q": "What size sample is needed for a margin of error of 0.04?",
+   "options": [
+    "625",
+    "25",
+    "400",
+    "2,500"
+   ],
+   "answer": 0,
+   "hint": "Solve 1/√n = 0.04, so √n = 25.",
+   "why": "n = 25² = 625."
+  },
+  {
+   "topic": "14.7 Margin of error and hypothesis testing",
+   "q": "What size sample is needed for a maximum margin of error of 5%?",
+   "options": [
+    "400",
+    "20",
+    "100",
+    "2,000"
+   ],
+   "answer": 0,
+   "hint": "1/√n = 0.05, so √n = 20.",
+   "why": "n = 20² = 400."
+  },
+  {
+   "topic": "14.7 Margin of error and hypothesis testing",
+   "q": "90 of 120 bank customers also have cheque accounts. Find the 95% confidence interval.",
+   "options": [
+    "0.6587 < p < 0.8413",
+    "0.75 < p < 0.8413",
+    "0.7 < p < 0.8",
+    "0.6587 < p < 0.75"
+   ],
+   "answer": 0,
+   "hint": "p̂ = 0.75 and E = 1/√120 ≈ 0.0913.",
+   "why": "0.75 ± 0.0913 gives 0.6587 < p < 0.8413."
+  },
+  {
+   "topic": "14.7 Margin of error and hypothesis testing",
+   "q": "740 of 1,000 people said they voted. Records show 71% voted. Are the results consistent?",
+   "options": [
+    "Yes: 0.71 is inside 0.7084 < p < 0.7716",
+    "No: 0.71 is outside 0.7084 < p < 0.7716",
+    "No: 74% is not 71%",
+    "You can’t tell without the population size"
+   ],
+   "answer": 0,
+   "hint": "Find p̂ ± E: 0.74 ± 0.0316.",
+   "why": "The interval is 0.7084 < p < 0.7716. 0.71 is inside, so the results are consistent with the records."
+  },
+  {
+   "topic": "14.7 Margin of error and hypothesis testing",
+   "q": "A CEO claims 80%. 146 of 200 customers are satisfied, giving 0.6593 < p < 0.8007. Conclusion?",
+   "options": [
+    "Fail to reject H₀: 0.8 is inside the interval",
+    "Reject H₀: 73% is less than 80%",
+    "Accept H₀: the CEO is right",
+    "Reject H₀: 0.8 is outside the interval"
+   ],
+   "answer": 0,
+   "hint": "Is 0.8 between 0.6593 and 0.8007? Only just!",
+   "why": "0.8 is inside the interval, so we fail to reject H₀. We are not rejecting the CEO’s claim."
+  },
+  {
+   "topic": "14.7 Margin of error and hypothesis testing",
+   "q": "600 of 1,000 households had two or more cars, so 0.56838 < p < 0.63162. A report says 80%. Conclusion?",
+   "options": [
+    "Reject H₀: 0.8 is outside the interval",
+    "Fail to reject H₀: 0.8 is inside",
+    "Accept H₀",
+    "Reject H₁"
+   ],
+   "answer": 0,
+   "hint": "Is 0.8 between 0.568 and 0.632?",
+   "why": "0.8 is not in the interval, so we reject the null hypothesis that 80% have two or more cars."
+  },
+  {
+   "topic": "14.7 Margin of error and hypothesis testing",
+   "q": "5,550 of 10,000 crashes happened within 10 km of home. Experts claim 50%. The interval is 0.545 < p < 0.565. Conclusion?",
+   "options": [
+    "Reject H₀: 0.5 is outside the interval",
+    "Fail to reject H₀: 0.5 is inside",
+    "Accept H₀",
+    "Not enough information"
+   ],
+   "answer": 0,
+   "hint": "p̂ = 0.555 and E = 0.01.",
+   "why": "0.5 is outside 0.545 to 0.565, so reject the experts’ claim."
+  },
+  {
+   "topic": "14.7 Margin of error and hypothesis testing",
+   "q": "A coin is tossed 100 times and gives 57 heads. Is it fair?",
+   "options": [
+    "Fail to reject H₀: 0.5 is inside 0.47 < p < 0.67",
+    "Reject H₀: 57 is not 50",
+    "Reject H₀: 0.5 is outside the interval",
+    "Accept H₀: the coin is definitely fair"
+   ],
+   "answer": 0,
+   "hint": "p̂ = 0.57 and E = 1/√100 = 0.1.",
+   "why": "0.47 < p < 0.67 contains 0.5, so we fail to reject the hypothesis that the coin is fair."
+  },
+  {
+   "topic": "14.7 Margin of error and hypothesis testing",
+   "q": "A die thrown 180 times gives 40 sixes. p̂ ≈ 0.2222 and E ≈ 0.0745. Is the die biased?",
+   "options": [
+    "Fail to reject H₀: 1/6 ≈ 0.1667 is inside 0.1477 < p < 0.2967",
+    "Reject H₀: 40 is more than 30",
+    "Reject H₀: 1/6 is outside the interval",
+    "Accept H₀: the die is fair"
+   ],
+   "answer": 0,
+   "hint": "Under H₀ (fair die), p = 1/6 ≈ 0.1667.",
+   "why": "0.1667 is inside the interval, so we fail to reject H₀. There isn’t enough evidence that the die is biased."
+  },
+  {
+   "topic": "14.7 Margin of error and hypothesis testing",
+   "q": "450 of 625 patients got relief from a new drug, so 0.68 < p < 0.76. The old drug worked for 70%. Conclusion?",
+   "options": [
+    "Fail to reject H₀: 0.70 is inside, so it’s as effective",
+    "Reject H₀: the new drug is better",
+    "Reject H₀: the new drug is worse",
+    "Accept H₀"
+   ],
+   "answer": 0,
+   "hint": "Is 0.70 between 0.68 and 0.76?",
+   "why": "0.70 is inside the interval, so we fail to reject H₀. There’s no evidence the new drug is any different."
+  },
+  {
+   "topic": "14.8 Misuses of statistics",
+   "q": "A bar chart’s vertical axis starts at 75 instead of 0. What’s the problem?",
+   "options": [
+    "It exaggerates the differences between the bars",
+    "It hides the largest bar",
+    "It makes the total wrong",
+    "There is no problem"
+   ],
+   "answer": 0,
+   "hint": "Look at the scale on the vertical axis.",
+   "why": "Not starting at zero makes small differences look huge."
+  },
+  {
+   "topic": "14.8 Misuses of statistics",
+   "q": "A TV show asks viewers to phone in and vote. Why might the results be misleading?",
+   "options": [
+    "Response bias: people choose whether to take part",
+    "The sample is too small",
+    "Arithmetic errors",
+    "TV viewers can’t vote"
+   ],
+   "answer": 0,
+   "hint": "Who decides to ring in?",
+   "why": "Self-selection means people with strong views are over-represented."
+  },
+  {
+   "topic": "14.8 Misuses of statistics",
+   "q": "“Four out of five owners said their cats preferred KAT food.” What should you ask first?",
+   "options": [
+    "How many owners were surveyed?",
+    "What colour are the cats?",
+    "What is the mode?",
+    "Is the mean bigger than the median?"
+   ],
+   "answer": 0,
+   "hint": "4 out of 5 could mean just 4 people.",
+   "why": "If only 10 owners were surveyed, the sample is too small to represent all cat owners."
+  },
+  {
+   "topic": "14.8 Misuses of statistics",
+   "q": "“There are twice as many unemployed now as in the 1980s.” Why is this misleading?",
+   "options": [
+    "The workforce is bigger now, so it should be given as a percentage",
+    "The 1980s data is too old",
+    "The sample size is too small",
+    "Unemployment can’t be measured"
+   ],
+   "answer": 0,
+   "hint": "Has the size of the workforce changed?",
+   "why": "This is a misleading comparison. Unemployment should be given as a percentage of the workforce."
+  },
+  {
+   "topic": "14.8 Misuses of statistics",
+   "q": "To find the mean height of 16-year-olds, you sample only girls. Which misuse is this?",
+   "options": [
+    "Non-representative sample",
+    "Response bias",
+    "Arithmetic error",
+    "Misleading graph"
+   ],
+   "answer": 0,
+   "hint": "Who has been left out?",
+   "why": "Boys were deliberately left out, so the sample doesn’t represent the population."
+  },
+  {
+   "topic": "14.8 Misuses of statistics",
+   "q": "A survey praising a product was paid for by the company that makes it. Which misuse is this?",
+   "options": [
+    "Sources",
+    "Sample size",
+    "Arithmetic errors",
+    "Misleading graphs"
+   ],
+   "answer": 0,
+   "hint": "Who paid for the survey?",
+   "why": "Always check the source. The sponsor may gain financially from the results."
+  }
+ ]
+};
+
+function fmt(raw){
+  const S1="\u0001",S2="\u0002",S3="\u0003",P1="\u0004",P2="\u0005";
+  let s=String(raw).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  s=s.replace(/\bm\/s\b/g,"m∕s").replace(/AND\/OR/g,"AND∕OR");
+  const RUN=/[A-Za-z0-9√π.,²³⁴⁵⁶⁷⁸⁹⁰¹ˣᵗⁿ⁻∛]/;
+  const OPEN={"(":")","[":"]"}, CLOSE={")":"(","]":"["};
+  function fwdGroup(t,i){let d=0;for(let k=i;k<t.length;k++){if(OPEN[t[k]])d++;else if(CLOSE[t[k]]){d--;if(!d)return k;}}return -1;}
+  function backGroup(t,i){let d=0;for(let k=i;k>=0;k--){if(CLOSE[t[k]])d++;else if(OPEN[t[k]]){d--;if(!d)return k;}}return -1;}
+  // powers: ^(group) or ^token
+  let out="";
+  for(let i=0;i<s.length;i++){
+    if(s[i]==="^"){
+      if(s[i+1]==="("){const e=fwdGroup(s,i+1);if(e>0){out+=P1+s.slice(i+2,e)+P2;i=e;continue;}}
+      let j=i+1;while(j<s.length&&/[A-Za-z0-9−]/.test(s[j]))j++;
+      if(j>i+1){out+=P1+s.slice(i+1,j)+P2;i=j-1;continue;}
+    }
+    out+=s[i];
+  }
+  s=out;
+  function strip(t){if(OPEN[t[0]]&&fwdGroup(t,0)===t.length-1)return t.slice(1,-1);return t;}
+  // fractions
+  for(let guard=0;guard<50;guard++){
+    let idx=-1;
+    for(let i=0;i<s.length;i++){if(s[i]==="/"){idx=i;break;}}
+    if(idx<0)break;
+    // numerator
+    let a=idx-1;
+    while(a>=0&&/[²³⁴⁵⁶⁷⁸⁹⁰¹]/.test(s[a]))a--;
+    if(a>=0&&s[a]===P2){a=s.lastIndexOf(P1,a)-1;}
+    if(a>=0&&CLOSE[s[a]]){a=backGroup(s,a)-1;}
+    while(a>=0&&RUN.test(s[a]))a--;
+    a++;
+    // denominator
+    let b=idx+1;
+    if(s[b]==="√"&&OPEN[s[b+1]])b++;
+    if(OPEN[s[b]]){const e=fwdGroup(s,b);b=e>0?e+1:b;}
+    else{while(b<s.length&&RUN.test(s[b]))b++;while(b>idx+1&&/[.,]/.test(s[b-1]))b--;}
+    while(b<s.length&&/[²³⁴⁵⁶⁷⁸⁹⁰¹]/.test(s[b]))b++;
+    if(s[b]===P1){b=s.indexOf(P2,b)+1;}
+    const num=s.slice(a,idx),den=s.slice(idx+1,b);
+    if(!num||!den||a<0){s=s.slice(0,idx)+"∕"+s.slice(idx+1);continue;}
+    s=s.slice(0,a)+S1+strip(num)+S2+strip(den)+S3+s.slice(b);
+  }
+  return s.replace(/∕/g,"/").split(S1).join('<span class="fr"><span>').split(S2).join('</span><span>').split(S3).join('</span></span>')
+          .split(P1).join("<sup>").split(P2).join("</sup>");
+}
+const $ = id => document.getElementById(id);
+const LETTERS = ["A","B","C","D","E","F"];
+let round = [], i = 0, score = 0, missed = [], answered = false;
+
+function shuffle(arr){
+  for(let k = arr.length - 1; k > 0; k--){
+    const j = Math.floor(Math.random() * (k + 1));
+    [arr[k], arr[j]] = [arr[j], arr[k]];
+  }
+  return arr;
+}
+function show(id){
+  ["startScreen","quizScreen","endScreen"].forEach(s => $(s).hidden = (s !== id));
+  const inQuiz = id === "quizScreen";
+  $("meta").hidden = !inQuiz;
+  $("barWrap").hidden = !inQuiz;
+}
+function prepare(q){
+  const opts = q.options.map((text, idx) => ({text, correct: idx === q.answer}));
+  return Object.assign({}, q, {opts: q.keepOrder ? opts : shuffle(opts)});
+}
+function start(){
+  round = shuffle(pool()).map(prepare);
+  i = 0; score = 0; missed = [];
+  show("quizScreen");
+  render();
+}
+function render(){
+  answered = false;
+  const q = round[i];
+  $("topic").innerHTML = fmt(q.topic || "Question");
+  $("question").innerHTML = fmt(q.q);
+  $("count").textContent = "Question " + (i + 1) + " of " + round.length;
+  $("tally").textContent = "Score: " + score;
+  $("bar").style.width = (i / round.length * 100) + "%";
+  $("hint").innerHTML = fmt(q.hint || "");
+  $("hint").hidden = true;
+  $("hintBtn").hidden = !q.hint;
+  const fb = $("feedback"); fb.className = "feedback"; fb.textContent = "";
+  $("nextBtn").hidden = true;
+  const box = $("options"); box.textContent = "";
+  q.opts.forEach((o, idx) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    const l = document.createElement("span"); l.className = "letter"; l.textContent = LETTERS[idx];
+    const t = document.createElement("span"); t.innerHTML = fmt(o.text);
+    b.appendChild(l); b.appendChild(t);
+    b.addEventListener("click", () => choose(idx));
+    box.appendChild(b);
+  });
+  window.scrollTo({top:0});
+}
+function choose(idx){
+  if(answered) return;
+  answered = true;
+  const q = round[i];
+  const buttons = Array.from($("options").children);
+  const correct = q.opts[idx].correct;
+  const rightText = q.opts.find(o => o.correct).text;
+  buttons.forEach((b, k) => {
+    b.disabled = true;
+    if(q.opts[k].correct) b.classList.add("right");
+    else if(k === idx) b.classList.add("wrong");
+  });
+  const fb = $("feedback");
+  const head = document.createElement("b");
+  const body = document.createElement("span");
+  if(correct){ score++; fb.className = "feedback good"; head.textContent = "Correct!"; }
+  else { missed.push({q: q.q, a: rightText, why: q.why}); fb.className = "feedback bad"; head.innerHTML = "Not quite. The answer is: " + fmt(rightText); }
+  body.innerHTML = fmt(q.why || "");
+  fb.appendChild(head); fb.appendChild(body);
+  $("tally").textContent = "Score: " + score;
+  $("bar").style.width = ((i + 1) / round.length * 100) + "%";
+  $("hintBtn").hidden = true;
+  const next = $("nextBtn");
+  next.textContent = (i === round.length - 1) ? "See my score" : "Next question";
+  next.hidden = false;
+  next.focus();
+}
+function finish(){
+  show("endScreen");
+  const name = $("nameInput").value.trim();
+  const d = new Date();
+  $("who").textContent = (name ? name + " · " : "") + d.toLocaleDateString("en-IE", {day:"numeric", month:"long", year:"numeric"});
+  $("finalScore").textContent = score + " / " + round.length;
+  const pct = score / round.length;
+  $("finalMsg").textContent =
+    pct === 1 ? "Perfect score. Take a bow." :
+    pct >= 0.75 ? "Great work. You know this well." :
+    pct >= 0.5 ? "Good effort. Check the ones below, then try again." :
+    "Keep going. Read over the pages again, then try again.";
+  const list = $("missedList"); list.textContent = "";
+  missed.forEach(m => {
+    const li = document.createElement("li");
+    const s = document.createElement("strong"); s.innerHTML = fmt(m.q);
+    const a = document.createElement("span"); a.innerHTML = fmt("Answer: " + m.a + (m.why ? ". " + m.why : ""));
+    li.appendChild(s); li.appendChild(a); list.appendChild(li);
+  });
+  $("missedWrap").hidden = missed.length === 0;
+  $("againBtn").focus();
+}
+
+$("title").textContent = QUIZ.title;
+document.title = QUIZ.title;
+$("subtitle").textContent = QUIZ.subtitle || "";
+$("subtitle").hidden = !QUIZ.subtitle;
+$("introText").textContent = QUIZ.intro;
+const SECTIONS = [];
+QUIZ.questions.forEach(q => { if(!SECTIONS.includes(q.topic)) SECTIONS.push(q.topic); });
+const list = $("sectionList");
+SECTIONS.forEach((s, k) => {
+  const lab = document.createElement("label");
+  const box = document.createElement("input");
+  box.type = "checkbox"; box.checked = true; box.value = s; box.id = "sec" + k;
+  box.addEventListener("change", updateCount);
+  const txt = document.createElement("span"); txt.textContent = s;
+  const n = QUIZ.questions.filter(q => q.topic === s).length;
+  const sm = document.createElement("small"); sm.textContent = n + (n === 1 ? " question" : " questions");
+  lab.appendChild(box); lab.appendChild(txt); lab.appendChild(sm);
+  list.appendChild(lab);
+});
+function chosen(){ return Array.from(list.querySelectorAll("input:checked")).map(b => b.value); }
+function pool(){ const c = chosen(); return QUIZ.questions.filter(q => c.includes(q.topic)); }
+function updateCount(){
+  const n = pool().length;
+  $("pickCount").textContent = n ? n + " questions selected" : "No sections selected";
+  if(n) $("pickError").hidden = true;
+}
+$("allBtn").addEventListener("click", () => { list.querySelectorAll("input").forEach(b => b.checked = true); updateCount(); });
+$("noneBtn").addEventListener("click", () => { list.querySelectorAll("input").forEach(b => b.checked = false); updateCount(); });
+updateCount();
+function tryStart(){
+  if(!pool().length){ $("pickError").hidden = false; return; }
+  start();
+}
+$("startBtn").addEventListener("click", tryStart);
+$("nameInput").addEventListener("keydown", e => { if(e.key === "Enter") tryStart(); });
+$("againBtn").addEventListener("click", start);
+$("changeBtn").addEventListener("click", () => { show("startScreen"); window.scrollTo({top:0}); });
+$("nextBtn").addEventListener("click", () => { i++; if(i < round.length) render(); else finish(); });
+$("hintBtn").addEventListener("click", () => { $("hint").hidden = false; $("hintBtn").hidden = true; });
+</script>
+<script data-goatcounter="https://mrgaffeymaths.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

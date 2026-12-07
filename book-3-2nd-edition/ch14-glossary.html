@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 15 Key Words: Statistics II</title>
+<title>Chapter 14 Key Words: Statistics II</title>
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f5f0;--ink:#1d2731;--muted:#5d6872;--card:#fff;--line:#e4dfd4;--hero:#1d2731;--y2:#117a63;--y3:#2f5fd0;--y5:#7a3fd1;--y6:#7a3fd1}
+:root{--bg:#f7f5f0;--ink:#1d2731;--muted:#5d6872;--card:#fff;--line:#e4dfd4;--hero:#1d2731;--y2:#117a63;--y3:#2f5fd0;--y5:#b9531a;--y6:#7a3fd1}
 @media (prefers-color-scheme:dark){:root{--bg:#13171c;--ink:#eef1f4;--muted:#a3adb7;--card:#1d232a;--line:#2d353e;--hero:#0b0e11}}
 *{box-sizing:border-box}
 body{margin:0;font-family:Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -69,34 +69,30 @@ h2::before{content:"";display:inline-block;width:6px;height:1.05em;border-radius
 <body style="--accent:var(--y6)">
 <header class="top">
   <div class="wrap">
-    <a class="back" href="ch15.html">← Chapter 15</a>
+    <a class="back" href="ch14.html">← Chapter 14</a>
     <a class="back home" href="../index.html">🏠 Home</a>
-    <h1>Chapter 15 Key Words</h1>
+    <h1>Chapter 14 Key Words</h1>
     <p>Statistics II · Active Maths 3</p>
   </div>
 </header>
 <main class="wrap">
-  <p class="lead">16 key words from this chapter, each with what it means and an example. Read them, then try the quiz.</p>
-  <a class="quizbtn" href="ch15-quiz.html"><div><b>Take the terms quiz</b><span>19 questions with hints. Screenshot your score when you finish.</span></div><i aria-hidden="true">→</i></a>
+  <p class="lead">12 key words from this chapter, each with what it means and an example. Read them, then try the quiz.</p>
+  <a class="quizbtn" href="ch14-quiz.html"><div><b>Take the terms quiz</b><span>18 questions with hints. Screenshot your score when you finish.</span></div><i aria-hidden="true">→</i></a>
   <div class="terms">
-    <article class="term"><h3>Mean</h3><p>The sum of all the values divided by the number of values. It uses every value in the data set.</p><div class="ex"><small>Example</small>Mean of {2, 2, 3, 5, 9, 9} = 30 ÷ 6 = 5</div></article>
-    <article class="term"><h3>Mode</h3><p>The value that occurs most often. It can be used with numerical or categorical data.</p><div class="ex"><small>Example</small>Mode of {2, 2, 2, 3, 3, 3, 3, 5, 5} is 3. Mode of {red, red, green} is red.</div></article>
-    <article class="term"><h3>Median</h3><p>The middle value when the data is arranged in order. It divides the data set into two equal parts.</p><div class="ex"><small>Example</small>{1, 2, 3, 4}: two middle values, so median = (2 + 3) ÷ 2 = 2.5</div></article>
-    <article class="term"><h3>Outlier</h3><p>A value that lies an abnormal distance from the other values in a data set.</p><div class="ex"><small>Example</small>In transfer fees of £3m, £5.8m, £7m and £80m, the £80m is an outlier.</div></article>
+    <article class="term"><h3>Mean, median and mode</h3><p>Three averages. Mean: add all the values and divide by how many there are. Median: the middle value when the data is in order. Mode: the value that occurs most often.</p><div class="ex"><small>Example</small>{2, 2, 3, 5, 9, 9}: mean = 30 ÷ 6 = 5, median = (3 + 5) ÷ 2 = 4, modes are 2 and 9.</div></article>
     <article class="term"><h3>Range</h3><p>The difference between the maximum value and the minimum value. Range = Maximum − Minimum.</p><div class="ex"><small>Example</small>{8, 8, 9, 11, 14}: range = 14 − 8 = 6</div></article>
-    <article class="term"><h3>Interquartile range</h3><p>The upper quartile minus the lower quartile (Q₃ − Q₁). It tells us how spread out the middle 50% of the data is.</p><div class="ex"><small>Example</small>Q₁ = 5 and Q₃ = 18, so IQR = 18 − 5 = 13</div></article>
-    <article class="term"><h3>Standard deviation</h3><p>A measure of the average spread of the data from the mean. It uses every value. Written σ (sigma).</p><div class="ex"><small>Example</small>{8, 8, 9, 11, 14} has σ ≈ 2.28, but {1, 5, 9, 14, 21} has σ ≈ 6.99, so it is more spread out.</div></article>
+    <article class="term"><h3>Quartiles</h3><p>Three values that divide ranked data into four parts: the lower quartile (Q₁), the median (Q₂) and the upper quartile (Q₃).</p><div class="ex"><small>Example</small>In {1, 2, 5, 6, 7, 9, 12, 15, 18, 19, 27}, Q₁ = 5, Q₂ = 9 and Q₃ = 18.</div></article>
+    <article class="term"><h3>Interquartile range</h3><p>Q₃ − Q₁. It tells us how spread out the middle 50% of the data is, and it is not affected by outliers.</p><div class="ex"><small>Example</small>Q₁ = 59 years and Q₃ = 72 years, so IQR = 13 years.</div></article>
+    <article class="term"><h3>Standard deviation</h3><p>A measure of the average spread of the data from the mean. It uses every value. Written σ.</p><div class="ex"><small>Example</small>{8, 8, 9, 11, 14} has σ ≈ 2.28, but {1, 5, 9, 14, 21} has σ ≈ 6.99, so it is more spread out.</div></article>
+    <article class="term"><h3>Mid-interval values</h3><p>The middle of each group in a grouped frequency table. We use them to estimate the mean when we don’t know the exact values.</p><div class="ex"><small>Example</small>For the group 60–70, the mid-interval value is (60 + 70) ÷ 2 = 65.</div></article>
     <article class="term"><h3>The normal distribution</h3><p>A smooth, symmetrical, bell-shaped curve. Most values are close to the mean, and fewer appear further away.</p><div class="ex"><small>Example</small>The heights of all adult males in Ireland follow a normal distribution.</div></article>
-    <article class="term"><h3>The empirical rule</h3><p>In a normal distribution, about 68% of values lie within 1 standard deviation of the mean, 95% within 2 and 99.7% within 3. Also called the 68–95–99.7 rule.</p><div class="ex"><small>Example</small>Mean 158 cm, σ = 10 cm: 95% of heights lie between 138 cm and 178 cm.</div></article>
-    <article class="term"><h3>Sampling variability</h3><p>The difference between sample statistics from different samples, such as one sample mean and another sample mean.</p><div class="ex"><small>Example</small>Three random samples of 16-year-old boys give mean heights of 175 cm, 177 cm and 176.5 cm.</div></article>
-    <article class="term"><h3>Sampling error</h3><p>The difference between a sample statistic and the true population value. A larger sample usually means a smaller sampling error.</p><div class="ex"><small>Example</small>The population mean is 176 cm but your sample mean is 174 cm: the sampling error is 2 cm.</div></article>
-    <article class="term"><h3>Hypothesis</h3><p>A claim or statement about a property of a population.</p><div class="ex"><small>Example</small>“65% of all heavy smokers will get a serious lung or heart ailment by age 60.”</div></article>
-    <article class="term"><h3>Population proportion</h3><p>The fraction (or percentage) of the whole population with a certain property. Written p. We estimate it using the sample proportion, p̂.</p><div class="ex"><small>Example</small>250 out of 400 smokers sampled: p̂ = 250/400 = 0.625, used to estimate p.</div></article>
-    <article class="term"><h3>Confidence interval</h3><p>A range of values used to estimate the true value of a population property. For a proportion: p̂ − E &lt; p &lt; p̂ + E.</p><div class="ex"><small>Example</small>0.575 &lt; p &lt; 0.675</div></article>
-    <article class="term"><h3>Margin of error</h3><p>How far either side of the sample proportion the confidence interval goes. E = 1/√n, where n is the sample size.</p><div class="ex"><small>Example</small>n = 400: E = 1/√400 = 1/20 = 0.05</div></article>
-    <article class="term"><h3>Null hypothesis</h3><p>H₀: the statement about the population proportion that we test. We either reject it or fail to reject it (never “accept” it).</p><div class="ex"><small>Example</small>H₀: p = 80%. If 80% is outside the confidence interval, reject H₀.</div></article>
+    <article class="term"><h3>The empirical rule</h3><p>In a normal distribution, about 68% of values lie within 1 standard deviation of the mean, 95% within 2 and 99.7% within 3. Also called the 68–95–99.7 rule.</p><div class="ex"><small>Example</small>Mean 158 cm, σ = 10 cm: 68% of heights lie between 148 cm and 168 cm.</div></article>
+    <article class="term"><h3>Margin of error</h3><p>The maximum likely difference between the sample proportion (p̂) and the population proportion (p). E = 1/√n.</p><div class="ex"><small>Example</small>n = 400: E = 1/√400 = 1/20 = 0.05</div></article>
+    <article class="term"><h3>Population proportion</h3><p>The proportion of the whole population with a certain property, written p. We estimate it using the sample proportion, p̂.</p><div class="ex"><small>Example</small>15 out of 50 girls sampled like rock music: p̂ = 15/50 = 0.3, used to estimate p.</div></article>
+    <article class="term"><h3>Hypothesis testing</h3><p>A procedure for testing a claim (hypothesis) about a population. We reject the null hypothesis H₀ if its value is outside the confidence interval, and fail to reject it if it is inside.</p><div class="ex"><small>Example</small>H₀: p = 0.8. The interval is 0.6593 &lt; p &lt; 0.8007. 0.8 is inside, so we fail to reject H₀.</div></article>
+    <article class="term"><h3>Sampling variability</h3><p>The difference between sample statistics from different samples, such as one sample mean and another.</p><div class="ex"><small>Example</small>Samples of three boys’ heights give means of 173.67 cm, 175 cm, 177.67 cm and so on.</div></article>
   </div>
-  <a class="quizbtn" href="ch15-quiz.html"><div><b>Take the terms quiz</b><span>19 questions with hints. Screenshot your score when you finish.</span></div><i aria-hidden="true">→</i></a>
+  <a class="quizbtn" href="ch14-quiz.html"><div><b>Take the terms quiz</b><span>18 questions with hints. Screenshot your score when you finish.</span></div><i aria-hidden="true">→</i></a>
 </main>
 <footer>Mr Gaffey's Maths</footer>
 <script data-goatcounter="https://mrgaffeymaths.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
