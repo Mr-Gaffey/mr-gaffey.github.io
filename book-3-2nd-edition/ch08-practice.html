@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 8 Practice: Complex Numbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#1f1b0f; --muted:#5a5547; --band:#ffd84d; --bandInk:#1f1b0f;
+  --card:#fffbea; --line:#e6dfc4;
+  --opt:#ffffff; --optLine:#cfc6a3; --optHover:#fff3c4; --letter:#2f6fdb; --letterInk:#ffffff;
+  --good:#1d7a3e; --goodSoft:#e3f4e8; --bad:#b3261e; --badSoft:#fde7e5;
+  --focus:#1f55b8;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16150f; --ink:#f3efe2; --muted:#c4bda6; --band:#e8c02f;
+    --card:#222017; --line:#3a3726; --opt:#2a2719; --optLine:#4a4630; --optHover:#36321f;
+    --letter:#5b8ff0; --good:#7fd89b; --goodSoft:#17331f; --bad:#ff9a90; --badSoft:#3d1a18;
+    --focus:#9dbdff; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16150f; --ink:#f3efe2; --muted:#c4bda6; --band:#e8c02f;
+  --card:#222017; --line:#3a3726; --opt:#2a2719; --optLine:#4a4630; --optHover:#36321f;
+  --letter:#5b8ff0; --good:#7fd89b; --goodSoft:#17331f; --bad:#ff9a90; --badSoft:#3d1a18;
+  --focus:#9dbdff; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lexend','Segoe UI',Arial,sans-serif;font-size:18px;line-height:1.5}
+header{background:var(--band);color:var(--bandInk);padding:20px 20px 18px}
+.wrap{max-width:760px;margin:0 auto}
+.back{display:inline-block;margin-bottom:10px;color:var(--bandInk);font-size:16px;font-weight:500;text-decoration:none}
+.back:hover{text-decoration:underline}
+.backBtn{display:inline-block;margin:20px 0 0 12px;color:var(--ink);font-size:18px;font-weight:500}
+.nameError{margin:8px 0 0;color:var(--bad);font-weight:500}
+header h1{margin:0;font-size:clamp(24px,5vw,34px);font-weight:700;letter-spacing:-0.3px;line-height:1.2}
+.sub{margin:4px 0 0;font-size:16px;font-weight:500}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:500;font-size:16px}
+.bar{height:12px;background:rgba(31,27,15,.18);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar span{display:block;height:100%;width:0;background:var(--bandInk);border-radius:999px;transition:width .3s ease}
+main{padding:24px 20px 48px}
+[hidden]{display:none!important}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:28px 24px}
+.ask{margin:0;color:var(--muted);font-weight:500;font-size:16px}
+.question{margin:8px 0 0;font-size:clamp(22px,4.6vw,28px);font-weight:700;line-height:1.3}
+.hintBtn{margin-top:16px;background:none;border:2px solid var(--optLine);color:var(--ink);font:inherit;font-size:16px;font-weight:500;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.hint{margin:12px 0 0;font-size:17px;color:var(--muted)}
+.options{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:12px 16px;text-align:left;background:var(--opt);color:var(--ink);border:2px solid var(--optLine);border-radius:16px;font:inherit;font-size:19px;font-weight:500;cursor:pointer}
+.choice:hover:not(:disabled){background:var(--optHover)}
+.choice .letter{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--letter);color:var(--letterInk);font-weight:700;font-size:17px}
+.choice:disabled{cursor:default;opacity:.5}
+.choice.right{opacity:1;border:3px solid var(--good);background:var(--goodSoft)}
+.choice.right .letter{background:var(--good);color:var(--bg)}
+.choice.wrong{opacity:1;border:3px solid var(--bad);background:var(--badSoft)}
+.choice.wrong .letter{background:var(--bad);color:var(--bg)}
+.feedback{margin-top:18px;border-radius:16px;padding:16px 20px;font-size:18px}
+.feedback:empty{display:none}
+.feedback.good{background:var(--goodSoft);border:2px solid var(--good)}
+.feedback.bad{background:var(--badSoft);border:2px solid var(--bad)}
+.feedback b{display:block;font-size:20px;margin-bottom:4px}
+.primary{display:inline-block;margin-top:20px;background:var(--ink);color:var(--bg);border:none;border-radius:16px;font:inherit;font-size:20px;font-weight:700;padding:14px 28px;min-height:56px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.intro p{margin:0 0 12px}
+label{display:block;font-weight:500;margin:16px 0 6px}
+input[type=text]{width:100%;max-width:360px;font:inherit;padding:10px 14px;border:2px solid var(--optLine);border-radius:12px;background:var(--opt);color:var(--ink);min-height:48px}
+.who{margin:0;font-size:18px;font-weight:500}
+.score{font-size:clamp(48px,12vw,80px);font-weight:700;line-height:1;margin:8px 0}
+.missed{list-style:none;padding:0;margin:16px 0 0}
+.missed li{border-top:2px solid var(--line);padding:12px 0}
+.missed li span{display:block;font-size:16px;color:var(--muted)}
+@media (max-width:520px){.panel{padding:22px 18px}.choice{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.home{float:right}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.15}
+.fr>span{display:block;padding:0 .15em}.fr>span:first-child{border-bottom:2px solid currentColor}
+sup{font-size:.68em;line-height:0}sup:has(.fr){vertical-align:.75em}sup .fr{vertical-align:middle;font-size:.95em}sup .fr>span:first-child{border-bottom-width:1.5px}
+
+/* design v2 quiz */
+header{position:relative;overflow:hidden;background-color:#7a3fd1;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+header::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221040%22 height=%22180%22 viewBox=%220 0 1040 180%22%3E%3Ctext x=%2240%22 y=%2250%22 font-size=%2234%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%CF%80%3C/text%3E%3Ctext x=%22150%22 y=%22120%22 font-size=%2226%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%88%9Ax%3C/text%3E%3Ctext x=%22260%22 y=%2240%22 font-size=%2230%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3Ex%C2%B2%3C/text%3E%3Ctext x=%22330%22 y=%22150%22 font-size=%2240%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%88%91%3C/text%3E%3Ctext x=%22430%22 y=%2270%22 font-size=%2228%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%C3%B7%3C/text%3E%3Ctext x=%22520%22 y=%22140%22 font-size=%2232%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%CE%B8%3C/text%3E%3Ctext x=%22600%22 y=%2245%22 font-size=%2236%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%88%9E%3C/text%3E%3Ctext x=%22700%22 y=%22125%22 font-size=%2226%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%C2%BD%3C/text%3E%3Ctext x=%22780%22 y=%2260%22 font-size=%2230%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%89%A0%3C/text%3E%3Ctext x=%22860%22 y=%22140%22 font-size=%2222%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3Ey=mx%2Bc%3C/text%3E%3Ctext x=%22930%22 y=%2255%22 font-size=%2230%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%25%3C/text%3E%3Ctext x=%22990%22 y=%22135%22 font-size=%2228%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%CE%94%3C/text%3E%3C/svg%3E") right center/auto 100% no-repeat;opacity:.14;pointer-events:none}
+header .wrap{position:relative;z-index:1}
+header .back{color:#fff}
+.bar{background:rgba(255,255,255,.3)}.bar span{background:#fff}
+.top::after,header::after{-webkit-mask:linear-gradient(90deg,transparent 35%,#000 75%);mask:linear-gradient(90deg,transparent 35%,#000 75%)}
+@media (max-width:640px){.top::after,header::after{opacity:.07}}
+
+.pick{border:2px solid var(--line);border-radius:16px;padding:12px 16px 14px;margin:8px 0 0;background:var(--opt)}
+.pick legend{font-weight:700;padding:0 6px}
+.pickBtns{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.pickBtns button{background:none;border:2px solid var(--optLine);color:var(--ink);font:inherit;font-size:15px;font-weight:500;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.pick label{display:flex;align-items:center;gap:12px;margin:0;padding:8px 4px;font-weight:500;font-size:17px;cursor:pointer;border-top:1px solid var(--line)}
+.pick label:first-of-type{border-top:none}
+.pick input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--letter)}
+.pick small{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
+.pickCount{margin:10px 0 0;font-weight:500}
+.optional{font-weight:400;color:var(--muted)}
+.ghost{display:inline-block;margin:20px 0 0 12px;background:none;border:2px solid var(--optLine);color:var(--ink);border-radius:16px;font:inherit;font-size:18px;font-weight:500;padding:12px 20px;min-height:52px;cursor:pointer}
+</style>
+</head>
+<body style="--accent:var(--y6)">
+<header>
+  <div class="wrap">
+    <a class="back" href="ch08.html">← Chapter 8</a>
+    <a class="back home" href="../index.html">🏠 Home</a>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <div class="meta" id="meta" hidden>
+      <span id="count"></span>
+      <span id="tally"></span>
+    </div>
+    <div class="bar" id="barWrap" hidden><span id="bar"></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro" id="startScreen">
+    <div class="panel">
+      <p id="introText"></p>
+      <p>Pick the sections you want to practise, then press <strong>Start</strong>. If you’re stuck on a question, press <strong>Show a hint</strong>.</p>
+      <fieldset class="pick">
+        <legend>Choose sections</legend>
+        <div class="pickBtns"><button type="button" id="allBtn">Select all</button><button type="button" id="noneBtn">Clear all</button></div>
+        <div id="sectionList"></div>
+      </fieldset>
+      <p class="pickCount" id="pickCount" aria-live="polite"></p>
+      <p class="nameError" id="pickError" role="alert" hidden>Tick at least one section to start.</p>
+      <label for="nameInput">Your name <span class="optional">(optional)</span></label>
+      <input type="text" id="nameInput" autocomplete="off">
+      <br>
+      <button class="primary" id="startBtn">Start</button>
+    </div>
+  </section>
+
+  <section id="quizScreen" hidden>
+    <div class="panel">
+      <p class="ask" id="topic"></p>
+      <p class="question" id="question"></p>
+      <button class="hintBtn" id="hintBtn">Show a hint</button>
+      <p class="hint" id="hint" hidden></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <button class="primary" id="nextBtn" hidden>Next question</button>
+    </div>
+  </section>
+
+  <section id="endScreen" hidden>
+    <div class="panel">
+      <p class="who" id="who"></p>
+      <p class="ask">Your score</p>
+      <p class="score" id="finalScore"></p>
+      <p id="finalMsg"></p>
+      <div id="missedWrap">
+        <p><strong>Have another look at these:</strong></p>
+        <ul class="missed" id="missedList"></ul>
+      </div>
+      <button class="primary" id="againBtn">Try again</button>
+      <button class="ghost" id="changeBtn">Change sections</button>
+      <a class="backBtn" href="ch08.html">Back to Chapter 8</a>
+    </div>
+  </section>
+</main>
+
+<script>
+const QUIZ = {
+ "title": "Chapter 8 Practice: Complex Numbers",
+ "subtitle": "Active Maths 3, Chapter 8",
+ "intro": "47 questions based on the exercises in Chapter 8, across 7 sections. Do them all, or pick the sections you’re working on.",
+ "questions": [
+  {
+   "topic": "8.1 Imaginary numbers and powers of i",
+   "q": "i² = ?",
+   "options": [
+    "−1",
+    "1",
+    "i",
+    "−i"
+   ],
+   "answer": 0,
+   "hint": "i was invented as the number whose square is…",
+   "why": "i² = −1, which is why i = √−1."
+  },
+  {
+   "topic": "8.1 Imaginary numbers and powers of i",
+   "q": "Write √−4 in terms of i.",
+   "options": [
+    "2i",
+    "−2",
+    "4i",
+    "−2i"
+   ],
+   "answer": 0,
+   "hint": "√4 × √−1.",
+   "why": "√−4 = √4 √−1 = 2i."
+  },
+  {
+   "topic": "8.1 Imaginary numbers and powers of i",
+   "q": "Write √−72 in its simplest form.",
+   "options": [
+    "6√2 i",
+    "36√2 i",
+    "8.5i",
+    "2√6 i"
+   ],
+   "answer": 0,
+   "hint": "72 = 36 × 2.",
+   "why": "√72 = √36 √2 = 6√2, so √−72 = 6√2 i."
+  },
+  {
+   "topic": "8.1 Imaginary numbers and powers of i",
+   "q": "Simplify √−48 + √−27.",
+   "options": [
+    "7√3 i",
+    "√75 i",
+    "5√3 i",
+    "7√6 i"
+   ],
+   "answer": 0,
+   "hint": "√48 = 4√3 and √27 = 3√3.",
+   "why": "4√3 i + 3√3 i = 7√3 i."
+  },
+  {
+   "topic": "8.1 Imaginary numbers and powers of i",
+   "q": "Simplify i³.",
+   "options": [
+    "−i",
+    "i",
+    "−1",
+    "1"
+   ],
+   "answer": 0,
+   "hint": "i³ = i² × i.",
+   "why": "(−1)(i) = −i."
+  },
+  {
+   "topic": "8.1 Imaginary numbers and powers of i",
+   "q": "Simplify i⁴.",
+   "options": [
+    "1",
+    "−1",
+    "i",
+    "4i"
+   ],
+   "answer": 0,
+   "hint": "(i²)².",
+   "why": "(−1)² = 1."
+  },
+  {
+   "topic": "8.1 Imaginary numbers and powers of i",
+   "q": "Simplify i⁴⁹.",
+   "options": [
+    "i",
+    "−i",
+    "1",
+    "−1"
+   ],
+   "answer": 0,
+   "hint": "48 is a multiple of 4, so i⁴⁸ = 1.",
+   "why": "i⁴⁹ = i⁴⁸ × i = 1 × i = i."
+  },
+  {
+   "topic": "8.1 Imaginary numbers and powers of i",
+   "q": "Simplify i⁶.",
+   "options": [
+    "−1",
+    "1",
+    "i",
+    "−i"
+   ],
+   "answer": 0,
+   "hint": "6 = 4 + 2.",
+   "why": "i⁶ = i⁴ × i² = 1 × (−1) = −1."
+  },
+  {
+   "topic": "8.1 Imaginary numbers and powers of i",
+   "q": "Simplify (2i)⁷.",
+   "options": [
+    "−128i",
+    "128i",
+    "−14i",
+    "128"
+   ],
+   "answer": 0,
+   "hint": "2⁷ × i⁷.",
+   "why": "2⁷ = 128 and i⁷ = −i, so (2i)⁷ = −128i."
+  },
+  {
+   "topic": "8.2 The Argand diagram",
+   "q": "z = 7 − 8i. What is Im(z)?",
+   "options": [
+    "−8",
+    "−8i",
+    "8",
+    "7"
+   ],
+   "answer": 0,
+   "hint": "Don’t include the i.",
+   "why": "The imaginary part is −8. Im(z) never includes i."
+  },
+  {
+   "topic": "8.2 The Argand diagram",
+   "q": "On an Argand diagram, the horizontal axis is the…",
+   "options": [
+    "real axis",
+    "imaginary axis",
+    "modulus axis",
+    "conjugate axis"
+   ],
+   "answer": 0,
+   "hint": "Re goes across, Im goes up.",
+   "why": "Horizontal is real, vertical is imaginary."
+  },
+  {
+   "topic": "8.2 The Argand diagram",
+   "q": "Where is −3 − 2i on the Argand diagram?",
+   "options": [
+    "3 left, 2 down",
+    "3 right, 2 down",
+    "2 left, 3 down",
+    "3 left, 2 up"
+   ],
+   "answer": 0,
+   "hint": "The real part moves you left or right.",
+   "why": "Real part −3: 3 left. Imaginary part −2: 2 down."
+  },
+  {
+   "topic": "8.2 The Argand diagram",
+   "q": "Is the number 7 a complex number?",
+   "options": [
+    "Yes: it is 7 + 0i",
+    "No: it has no i",
+    "Only if it’s negative",
+    "No: it’s a natural number"
+   ],
+   "answer": 0,
+   "hint": "Every real number…",
+   "why": "7 = 7 + 0i. All real numbers are complex."
+  },
+  {
+   "topic": "8.2 The Argand diagram",
+   "q": "i² lies on which axis?",
+   "options": [
+    "The real axis",
+    "The imaginary axis",
+    "Neither",
+    "Both"
+   ],
+   "answer": 0,
+   "hint": "What is i²?",
+   "why": "i² = −1, which is a real number."
+  },
+  {
+   "topic": "8.3 Adding, subtracting and translations",
+   "q": "z₁ = 7 + 5i and z₂ = 2 + i. Find z₁ + z₂.",
+   "options": [
+    "9 + 6i",
+    "9 + 5i",
+    "14 + 5i",
+    "5 + 4i"
+   ],
+   "answer": 0,
+   "hint": "Add real to real, imaginary to imaginary.",
+   "why": "(7 + 2) + (5 + 1)i = 9 + 6i."
+  },
+  {
+   "topic": "8.3 Adding, subtracting and translations",
+   "q": "z₁ = 7 + 5i and z₂ = 2 + i. Find 2z₁ − 3z₂.",
+   "options": [
+    "8 + 7i",
+    "20 + 13i",
+    "8 + 13i",
+    "5 + 4i"
+   ],
+   "answer": 0,
+   "hint": "2z₁ = 14 + 10i and 3z₂ = 6 + 3i.",
+   "why": "(14 − 6) + (10 − 3)i = 8 + 7i."
+  },
+  {
+   "topic": "8.3 Adding, subtracting and translations",
+   "q": "z₁ = −1 + 2i and z₂ = 2 + 3i. Find 2z₂ − 3z₁.",
+   "options": [
+    "7",
+    "7 + 12i",
+    "1 + 0i",
+    "−1 + 12i"
+   ],
+   "answer": 0,
+   "hint": "4 + 6i minus (−3 + 6i).",
+   "why": "(4 + 3) + (6 − 6)i = 7."
+  },
+  {
+   "topic": "8.3 Adding, subtracting and translations",
+   "q": "Adding w = 1 + i to a set of complex numbers is the same as…",
+   "options": [
+    "a translation",
+    "a dilation",
+    "a rotation",
+    "a reflection"
+   ],
+   "answer": 0,
+   "hint": "Every point moves the same distance in the same direction.",
+   "why": "Addition moves every point 1 right and 1 up: a translation."
+  },
+  {
+   "topic": "8.3 Adding, subtracting and translations",
+   "q": "Multiplying a complex number by the real number 2 is…",
+   "options": [
+    "a dilation by a factor of 2",
+    "a translation",
+    "a rotation of 90°",
+    "a reflection in the real axis"
+   ],
+   "answer": 0,
+   "hint": "Each point moves twice as far from the origin.",
+   "why": "Multiplying by a real number is a dilation."
+  },
+  {
+   "topic": "8.3 Adding, subtracting and translations",
+   "q": "If z = 2 + i, find 2z + 3 − 3i.",
+   "options": [
+    "7 − i",
+    "7 + 5i",
+    "4 + 2i",
+    "5 − 2i"
+   ],
+   "answer": 0,
+   "hint": "2z = 4 + 2i first.",
+   "why": "4 + 2i + 3 − 3i = 7 − i."
+  },
+  {
+   "topic": "8.4 Modulus",
+   "q": "The modulus |a + bi| is…",
+   "options": [
+    "√(a² + b²)",
+    "a + b",
+    "a² + b²",
+    "√(a + b)"
+   ],
+   "answer": 0,
+   "hint": "It’s the distance from the origin: Pythagoras.",
+   "why": "|a + bi| = √(a² + b²)."
+  },
+  {
+   "topic": "8.4 Modulus",
+   "q": "|12 + 16i| = ?",
+   "options": [
+    "20",
+    "28",
+    "400",
+    "4"
+   ],
+   "answer": 0,
+   "hint": "√(144 + 256).",
+   "why": "√400 = 20."
+  },
+  {
+   "topic": "8.4 Modulus",
+   "q": "|5 − 12i| = ?",
+   "options": [
+    "13",
+    "7",
+    "17",
+    "169"
+   ],
+   "answer": 0,
+   "hint": "√(25 + 144).",
+   "why": "√169 = 13. The minus sign doesn’t matter once it’s squared."
+  },
+  {
+   "topic": "8.4 Modulus",
+   "q": "|2 + 2i| in simplest surd form is…",
+   "options": [
+    "2√2",
+    "√8i",
+    "4",
+    "2"
+   ],
+   "answer": 0,
+   "hint": "√(4 + 4) = √8.",
+   "why": "√8 = √4 √2 = 2√2."
+  },
+  {
+   "topic": "8.4 Modulus",
+   "q": "|8 − i| = |7 + ki|. Find k.",
+   "options": [
+    "±4",
+    "±1",
+    "±16",
+    "±8"
+   ],
+   "answer": 0,
+   "hint": "65 = 49 + k².",
+   "why": "k² = 16, so k = ±4."
+  },
+  {
+   "topic": "8.4 Modulus",
+   "q": "|8 + ki| = 10. Find k.",
+   "options": [
+    "±6",
+    "±2",
+    "±10",
+    "±36"
+   ],
+   "answer": 0,
+   "hint": "64 + k² = 100.",
+   "why": "k² = 36, so k = ±6."
+  },
+  {
+   "topic": "8.4 Modulus",
+   "q": "Don’t do this: in |3 + 4i| = √(3² + (4i)²), what’s wrong?",
+   "options": [
+    "The i shouldn’t go inside the root",
+    "Nothing",
+    "It should be minus",
+    "It should be 3 + 4"
+   ],
+   "answer": 0,
+   "hint": "The book says: do not use i in the square root.",
+   "why": "Use b, not bi: √(9 + 16) = 5."
+  },
+  {
+   "topic": "8.5 Multiplying and rotations",
+   "q": "If z = 4 + i, find iz.",
+   "options": [
+    "−1 + 4i",
+    "4i + 1",
+    "4 − i",
+    "1 + 4i"
+   ],
+   "answer": 0,
+   "hint": "4i + i².",
+   "why": "4i + i² = 4i − 1 = −1 + 4i."
+  },
+  {
+   "topic": "8.5 Multiplying and rotations",
+   "q": "Multiplying a complex number by i rotates it…",
+   "options": [
+    "90° anti-clockwise about the origin",
+    "90° clockwise",
+    "180°",
+    "by a factor of i"
+   ],
+   "answer": 0,
+   "hint": "Try it with 2 + i → −1 + 2i.",
+   "why": "× i: 90° anti-clockwise. × (−i): 90° clockwise."
+  },
+  {
+   "topic": "8.5 Multiplying and rotations",
+   "q": "(2 − 7i)(3 + 7i) = ?",
+   "options": [
+    "55 − 7i",
+    "6 − 49i",
+    "−43 − 7i",
+    "55 + 35i"
+   ],
+   "answer": 0,
+   "hint": "Multiply out, then −49i² = +49.",
+   "why": "6 + 14i − 21i − 49i² = 6 − 7i + 49 = 55 − 7i."
+  },
+  {
+   "topic": "8.5 Multiplying and rotations",
+   "q": "(2 + 3i)(2 − 3i) = ?",
+   "options": [
+    "13",
+    "4 − 9i",
+    "−5",
+    "4 + 9"
+   ],
+   "answer": 0,
+   "hint": "(a + bi)(a − bi) = a² + b².",
+   "why": "4 − 9i² = 4 + 9 = 13. A real number."
+  },
+  {
+   "topic": "8.5 Multiplying and rotations",
+   "q": "(1 + 4i)(2 + 5i) = ?",
+   "options": [
+    "−18 + 13i",
+    "22 + 13i",
+    "2 + 20i",
+    "−18 + 3i"
+   ],
+   "answer": 0,
+   "hint": "2 + 5i + 8i + 20i².",
+   "why": "2 + 13i − 20 = −18 + 13i."
+  },
+  {
+   "topic": "8.5 Multiplying and rotations",
+   "q": "z₁ = 3 + 4i and z₂ = 5 + 12i. |z₁||z₂| = 65. What is |z₁z₂|?",
+   "options": [
+    "65",
+    "18",
+    "169",
+    "25"
+   ],
+   "answer": 0,
+   "hint": "The book shows a rule linking them.",
+   "why": "|z₁z₂| = |z₁||z₂| = 5 × 13 = 65."
+  },
+  {
+   "topic": "8.5 Multiplying and rotations",
+   "q": "z₁ = −3 + 4i. Find −iz₁.",
+   "options": [
+    "4 + 3i",
+    "−4 − 3i",
+    "3 − 4i",
+    "4 − 3i"
+   ],
+   "answer": 0,
+   "hint": "3i − 4i².",
+   "why": "−i(−3 + 4i) = 3i − 4i² = 3i + 4 = 4 + 3i: a 90° clockwise rotation."
+  },
+  {
+   "topic": "8.6 Conjugate",
+   "q": "The conjugate of z = −2 + 3i is…",
+   "options": [
+    "−2 − 3i",
+    "2 − 3i",
+    "2 + 3i",
+    "3 − 2i"
+   ],
+   "answer": 0,
+   "hint": "Change the sign of the imaginary part only.",
+   "why": "z̄ = −2 − 3i."
+  },
+  {
+   "topic": "8.6 Conjugate",
+   "q": "The conjugate of −4i is…",
+   "options": [
+    "4i",
+    "−4i",
+    "4",
+    "−4"
+   ],
+   "answer": 0,
+   "hint": "−4i = 0 − 4i.",
+   "why": "Change the imaginary sign: 0 + 4i = 4i."
+  },
+  {
+   "topic": "8.6 Conjugate",
+   "q": "The conjugate of 5 is…",
+   "options": [
+    "5",
+    "−5",
+    "5i",
+    "−5i"
+   ],
+   "answer": 0,
+   "hint": "5 = 5 + 0i.",
+   "why": "5 − 0i = 5. Real numbers are their own conjugates."
+  },
+  {
+   "topic": "8.6 Conjugate",
+   "q": "z̄ is the image of z under…",
+   "options": [
+    "axial symmetry in the real axis",
+    "a 90° rotation",
+    "a translation",
+    "a dilation"
+   ],
+   "answer": 0,
+   "hint": "Plot 2 − 2i and 2 + 2i.",
+   "why": "Changing the sign of the imaginary part reflects z in the real axis."
+  },
+  {
+   "topic": "8.6 Conjugate",
+   "q": "If z = 1 + 2i, then z z̄ = ?",
+   "options": [
+    "5",
+    "1 − 4i",
+    "−3",
+    "2"
+   ],
+   "answer": 0,
+   "hint": "(1 + 2i)(1 − 2i).",
+   "why": "1 − 4i² = 1 + 4 = 5. Always a real number."
+  },
+  {
+   "topic": "8.6 Conjugate",
+   "q": "If z = 1 + 2i, then z + z̄ = ?",
+   "options": [
+    "2",
+    "4i",
+    "2 + 4i",
+    "0"
+   ],
+   "answer": 0,
+   "hint": "The imaginary parts cancel.",
+   "why": "(1 + 2i) + (1 − 2i) = 2."
+  },
+  {
+   "topic": "8.7 Dividing",
+   "q": "(15 + 10i)/5 = ?",
+   "options": [
+    "3 + 2i",
+    "3 + 10i",
+    "15 + 2i",
+    "75 + 50i"
+   ],
+   "answer": 0,
+   "hint": "Divide each part by 5.",
+   "why": "15/5 + (10/5)i = 3 + 2i."
+  },
+  {
+   "topic": "8.7 Dividing",
+   "q": "To divide by a complex number, multiply the top and bottom by…",
+   "options": [
+    "the conjugate of the bottom",
+    "the conjugate of the top",
+    "i",
+    "the modulus of the bottom"
+   ],
+   "answer": 0,
+   "hint": "This makes the bottom a real number.",
+   "why": "Multiplying by the conjugate of the denominator makes it real."
+  },
+  {
+   "topic": "8.7 Dividing",
+   "q": "(2 + 11i)/(2 + i) = ?",
+   "options": [
+    "3 + 4i",
+    "1 + 11i",
+    "4 + 3i",
+    "15 + 20i"
+   ],
+   "answer": 0,
+   "hint": "Multiply above and below by 2 − i. The bottom becomes 5.",
+   "why": "(15 + 20i)/5 = 3 + 4i."
+  },
+  {
+   "topic": "8.7 Dividing",
+   "q": "15/i = ?",
+   "options": [
+    "−15i",
+    "15i",
+    "−15",
+    "15"
+   ],
+   "answer": 0,
+   "hint": "Multiply above and below by −i.",
+   "why": "15(−i)/(i)(−i) = −15i/1 = −15i."
+  },
+  {
+   "topic": "8.7 Dividing",
+   "q": "(5 + 5i)/(1 + 2i) = ?",
+   "options": [
+    "3 − i",
+    "5 + 2.5i",
+    "3 + i",
+    "1 + 3i"
+   ],
+   "answer": 0,
+   "hint": "Multiply by (1 − 2i)/(1 − 2i). The bottom becomes 5.",
+   "why": "(15 − 5i)/5 = 3 − i."
+  },
+  {
+   "topic": "8.7 Dividing",
+   "q": "6/(1 − i) = ?",
+   "options": [
+    "3 + 3i",
+    "6 + 6i",
+    "3 − 3i",
+    "6"
+   ],
+   "answer": 0,
+   "hint": "Multiply by (1 + i). The bottom becomes 2.",
+   "why": "6(1 + i)/2 = 3 + 3i."
+  },
+  {
+   "topic": "8.7 Dividing",
+   "q": "z₁ = 3 − 4i and z₂ = 1 + 2i. Find z₁/z₂.",
+   "options": [
+    "−1 − 2i",
+    "−1 + 2i",
+    "3 − 2i",
+    "1 − 2i"
+   ],
+   "answer": 0,
+   "hint": "Multiply by (1 − 2i). The bottom becomes 5.",
+   "why": "(3 − 4i)(1 − 2i) = −5 − 10i, and ÷ 5 gives −1 − 2i."
+  }
+ ]
+};
+
+function fmt(raw){
+  const S1="\u0001",S2="\u0002",S3="\u0003",P1="\u0004",P2="\u0005";
+  let s=String(raw).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  s=s.replace(/\bm\/s\b/g,"m∕s").replace(/AND\/OR/g,"AND∕OR");
+  const RUN=/[A-Za-z0-9√π.,²³⁴⁵⁶⁷⁸⁹⁰¹ˣᵗⁿ⁻∛]/;
+  const OPEN={"(":")","[":"]"}, CLOSE={")":"(","]":"["};
+  function fwdGroup(t,i){let d=0;for(let k=i;k<t.length;k++){if(OPEN[t[k]])d++;else if(CLOSE[t[k]]){d--;if(!d)return k;}}return -1;}
+  function backGroup(t,i){let d=0;for(let k=i;k>=0;k--){if(CLOSE[t[k]])d++;else if(OPEN[t[k]]){d--;if(!d)return k;}}return -1;}
+  // powers: ^(group) or ^token
+  let out="";
+  for(let i=0;i<s.length;i++){
+    if(s[i]==="^"){
+      if(s[i+1]==="("){const e=fwdGroup(s,i+1);if(e>0){out+=P1+s.slice(i+2,e)+P2;i=e;continue;}}
+      let j=i+1;while(j<s.length&&/[A-Za-z0-9−]/.test(s[j]))j++;
+      if(j>i+1){out+=P1+s.slice(i+1,j)+P2;i=j-1;continue;}
+    }
+    out+=s[i];
+  }
+  s=out;
+  function strip(t){if(OPEN[t[0]]&&fwdGroup(t,0)===t.length-1)return t.slice(1,-1);return t;}
+  // fractions
+  for(let guard=0;guard<50;guard++){
+    let idx=-1;
+    for(let i=0;i<s.length;i++){if(s[i]==="/"){idx=i;break;}}
+    if(idx<0)break;
+    // numerator
+    let a=idx-1;
+    while(a>=0&&/[²³⁴⁵⁶⁷⁸⁹⁰¹]/.test(s[a]))a--;
+    if(a>=0&&s[a]===P2){a=s.lastIndexOf(P1,a)-1;}
+    if(a>=0&&CLOSE[s[a]]){a=backGroup(s,a)-1;}
+    while(a>=0&&RUN.test(s[a]))a--;
+    a++;
+    // denominator
+    let b=idx+1;
+    if(s[b]==="√"&&OPEN[s[b+1]])b++;
+    if(OPEN[s[b]]){const e=fwdGroup(s,b);b=e>0?e+1:b;}
+    else{while(b<s.length&&RUN.test(s[b]))b++;while(b>idx+1&&/[.,]/.test(s[b-1]))b--;}
+    while(b<s.length&&/[²³⁴⁵⁶⁷⁸⁹⁰¹]/.test(s[b]))b++;
+    if(s[b]===P1){b=s.indexOf(P2,b)+1;}
+    const num=s.slice(a,idx),den=s.slice(idx+1,b);
+    if(!num||!den||a<0){s=s.slice(0,idx)+"∕"+s.slice(idx+1);continue;}
+    s=s.slice(0,a)+S1+strip(num)+S2+strip(den)+S3+s.slice(b);
+  }
+  return s.replace(/∕/g,"/").split(S1).join('<span class="fr"><span>').split(S2).join('</span><span>').split(S3).join('</span></span>')
+          .split(P1).join("<sup>").split(P2).join("</sup>");
+}
+const $ = id => document.getElementById(id);
+const LETTERS = ["A","B","C","D","E","F"];
+let round = [], i = 0, score = 0, missed = [], answered = false;
+
+function shuffle(arr){
+  for(let k = arr.length - 1; k > 0; k--){
+    const j = Math.floor(Math.random() * (k + 1));
+    [arr[k], arr[j]] = [arr[j], arr[k]];
+  }
+  return arr;
+}
+function show(id){
+  ["startScreen","quizScreen","endScreen"].forEach(s => $(s).hidden = (s !== id));
+  const inQuiz = id === "quizScreen";
+  $("meta").hidden = !inQuiz;
+  $("barWrap").hidden = !inQuiz;
+}
+function prepare(q){
+  const opts = q.options.map((text, idx) => ({text, correct: idx === q.answer}));
+  return Object.assign({}, q, {opts: q.keepOrder ? opts : shuffle(opts)});
+}
+function start(){
+  round = shuffle(pool()).map(prepare);
+  i = 0; score = 0; missed = [];
+  show("quizScreen");
+  render();
+}
+function render(){
+  answered = false;
+  const q = round[i];
+  $("topic").innerHTML = fmt(q.topic || "Question");
+  $("question").innerHTML = fmt(q.q);
+  $("count").textContent = "Question " + (i + 1) + " of " + round.length;
+  $("tally").textContent = "Score: " + score;
+  $("bar").style.width = (i / round.length * 100) + "%";
+  $("hint").innerHTML = fmt(q.hint || "");
+  $("hint").hidden = true;
+  $("hintBtn").hidden = !q.hint;
+  const fb = $("feedback"); fb.className = "feedback"; fb.textContent = "";
+  $("nextBtn").hidden = true;
+  const box = $("options"); box.textContent = "";
+  q.opts.forEach((o, idx) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    const l = document.createElement("span"); l.className = "letter"; l.textContent = LETTERS[idx];
+    const t = document.createElement("span"); t.innerHTML = fmt(o.text);
+    b.appendChild(l); b.appendChild(t);
+    b.addEventListener("click", () => choose(idx));
+    box.appendChild(b);
+  });
+  window.scrollTo({top:0});
+}
+function choose(idx){
+  if(answered) return;
+  answered = true;
+  const q = round[i];
+  const buttons = Array.from($("options").children);
+  const correct = q.opts[idx].correct;
+  const rightText = q.opts.find(o => o.correct).text;
+  buttons.forEach((b, k) => {
+    b.disabled = true;
+    if(q.opts[k].correct) b.classList.add("right");
+    else if(k === idx) b.classList.add("wrong");
+  });
+  const fb = $("feedback");
+  const head = document.createElement("b");
+  const body = document.createElement("span");
+  if(correct){ score++; fb.className = "feedback good"; head.textContent = "Correct!"; }
+  else { missed.push({q: q.q, a: rightText, why: q.why}); fb.className = "feedback bad"; head.innerHTML = "Not quite. The answer is: " + fmt(rightText); }
+  body.innerHTML = fmt(q.why || "");
+  fb.appendChild(head); fb.appendChild(body);
+  $("tally").textContent = "Score: " + score;
+  $("bar").style.width = ((i + 1) / round.length * 100) + "%";
+  $("hintBtn").hidden = true;
+  const next = $("nextBtn");
+  next.textContent = (i === round.length - 1) ? "See my score" : "Next question";
+  next.hidden = false;
+  next.focus();
+}
+function finish(){
+  show("endScreen");
+  const name = $("nameInput").value.trim();
+  const d = new Date();
+  $("who").textContent = (name ? name + " · " : "") + d.toLocaleDateString("en-IE", {day:"numeric", month:"long", year:"numeric"});
+  $("finalScore").textContent = score + " / " + round.length;
+  const pct = score / round.length;
+  $("finalMsg").textContent =
+    pct === 1 ? "Perfect score. Take a bow." :
+    pct >= 0.75 ? "Great work. You know this well." :
+    pct >= 0.5 ? "Good effort. Check the ones below, then try again." :
+    "Keep going. Read over the pages again, then try again.";
+  const list = $("missedList"); list.textContent = "";
+  missed.forEach(m => {
+    const li = document.createElement("li");
+    const s = document.createElement("strong"); s.innerHTML = fmt(m.q);
+    const a = document.createElement("span"); a.innerHTML = fmt("Answer: " + m.a + (m.why ? ". " + m.why : ""));
+    li.appendChild(s); li.appendChild(a); list.appendChild(li);
+  });
+  $("missedWrap").hidden = missed.length === 0;
+  $("againBtn").focus();
+}
+
+$("title").textContent = QUIZ.title;
+document.title = QUIZ.title;
+$("subtitle").textContent = QUIZ.subtitle || "";
+$("subtitle").hidden = !QUIZ.subtitle;
+$("introText").textContent = QUIZ.intro;
+const SECTIONS = [];
+QUIZ.questions.forEach(q => { if(!SECTIONS.includes(q.topic)) SECTIONS.push(q.topic); });
+const list = $("sectionList");
+SECTIONS.forEach((s, k) => {
+  const lab = document.createElement("label");
+  const box = document.createElement("input");
+  box.type = "checkbox"; box.checked = true; box.value = s; box.id = "sec" + k;
+  box.addEventListener("change", updateCount);
+  const txt = document.createElement("span"); txt.textContent = s;
+  const n = QUIZ.questions.filter(q => q.topic === s).length;
+  const sm = document.createElement("small"); sm.textContent = n + (n === 1 ? " question" : " questions");
+  lab.appendChild(box); lab.appendChild(txt); lab.appendChild(sm);
+  list.appendChild(lab);
+});
+function chosen(){ return Array.from(list.querySelectorAll("input:checked")).map(b => b.value); }
+function pool(){ const c = chosen(); return QUIZ.questions.filter(q => c.includes(q.topic)); }
+function updateCount(){
+  const n = pool().length;
+  $("pickCount").textContent = n ? n + " questions selected" : "No sections selected";
+  if(n) $("pickError").hidden = true;
+}
+$("allBtn").addEventListener("click", () => { list.querySelectorAll("input").forEach(b => b.checked = true); updateCount(); });
+$("noneBtn").addEventListener("click", () => { list.querySelectorAll("input").forEach(b => b.checked = false); updateCount(); });
+try { const want = new URLSearchParams(location.search).get("s"); if (want && SECTIONS.some(s => s.startsWith(want + " "))) list.querySelectorAll("input").forEach(b => b.checked = b.value.startsWith(want + " ")); } catch (e) {}
+updateCount();
+function tryStart(){
+  if(!pool().length){ $("pickError").hidden = false; return; }
+  start();
+}
+$("startBtn").addEventListener("click", tryStart);
+$("nameInput").addEventListener("keydown", e => { if(e.key === "Enter") tryStart(); });
+$("againBtn").addEventListener("click", start);
+$("changeBtn").addEventListener("click", () => { show("startScreen"); window.scrollTo({top:0}); });
+$("nextBtn").addEventListener("click", () => { i++; if(i < round.length) render(); else finish(); });
+$("hintBtn").addEventListener("click", () => { $("hint").hidden = false; $("hintBtn").hidden = true; });
+</script>
+<script data-goatcounter="https://mrgaffeymaths.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
