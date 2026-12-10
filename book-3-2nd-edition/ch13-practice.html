@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 13 Practice: Statistics I</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#1f1b0f; --muted:#5a5547; --band:#ffd84d; --bandInk:#1f1b0f;
+  --card:#fffbea; --line:#e6dfc4;
+  --opt:#ffffff; --optLine:#cfc6a3; --optHover:#fff3c4; --letter:#2f6fdb; --letterInk:#ffffff;
+  --good:#1d7a3e; --goodSoft:#e3f4e8; --bad:#b3261e; --badSoft:#fde7e5;
+  --focus:#1f55b8;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16150f; --ink:#f3efe2; --muted:#c4bda6; --band:#e8c02f;
+    --card:#222017; --line:#3a3726; --opt:#2a2719; --optLine:#4a4630; --optHover:#36321f;
+    --letter:#5b8ff0; --good:#7fd89b; --goodSoft:#17331f; --bad:#ff9a90; --badSoft:#3d1a18;
+    --focus:#9dbdff; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16150f; --ink:#f3efe2; --muted:#c4bda6; --band:#e8c02f;
+  --card:#222017; --line:#3a3726; --opt:#2a2719; --optLine:#4a4630; --optHover:#36321f;
+  --letter:#5b8ff0; --good:#7fd89b; --goodSoft:#17331f; --bad:#ff9a90; --badSoft:#3d1a18;
+  --focus:#9dbdff; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lexend','Segoe UI',Arial,sans-serif;font-size:18px;line-height:1.5}
+header{background:var(--band);color:var(--bandInk);padding:20px 20px 18px}
+.wrap{max-width:760px;margin:0 auto}
+.back{display:inline-block;margin-bottom:10px;color:var(--bandInk);font-size:16px;font-weight:500;text-decoration:none}
+.back:hover{text-decoration:underline}
+.backBtn{display:inline-block;margin:20px 0 0 12px;color:var(--ink);font-size:18px;font-weight:500}
+.nameError{margin:8px 0 0;color:var(--bad);font-weight:500}
+header h1{margin:0;font-size:clamp(24px,5vw,34px);font-weight:700;letter-spacing:-0.3px;line-height:1.2}
+.sub{margin:4px 0 0;font-size:16px;font-weight:500}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:500;font-size:16px}
+.bar{height:12px;background:rgba(31,27,15,.18);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar span{display:block;height:100%;width:0;background:var(--bandInk);border-radius:999px;transition:width .3s ease}
+main{padding:24px 20px 48px}
+[hidden]{display:none!important}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:28px 24px}
+.ask{margin:0;color:var(--muted);font-weight:500;font-size:16px}
+.question{margin:8px 0 0;font-size:clamp(22px,4.6vw,28px);font-weight:700;line-height:1.3}
+.hintBtn{margin-top:16px;background:none;border:2px solid var(--optLine);color:var(--ink);font:inherit;font-size:16px;font-weight:500;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.hint{margin:12px 0 0;font-size:17px;color:var(--muted)}
+.options{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:12px 16px;text-align:left;background:var(--opt);color:var(--ink);border:2px solid var(--optLine);border-radius:16px;font:inherit;font-size:19px;font-weight:500;cursor:pointer}
+.choice:hover:not(:disabled){background:var(--optHover)}
+.choice .letter{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--letter);color:var(--letterInk);font-weight:700;font-size:17px}
+.choice:disabled{cursor:default;opacity:.5}
+.choice.right{opacity:1;border:3px solid var(--good);background:var(--goodSoft)}
+.choice.right .letter{background:var(--good);color:var(--bg)}
+.choice.wrong{opacity:1;border:3px solid var(--bad);background:var(--badSoft)}
+.choice.wrong .letter{background:var(--bad);color:var(--bg)}
+.feedback{margin-top:18px;border-radius:16px;padding:16px 20px;font-size:18px}
+.feedback:empty{display:none}
+.feedback.good{background:var(--goodSoft);border:2px solid var(--good)}
+.feedback.bad{background:var(--badSoft);border:2px solid var(--bad)}
+.feedback b{display:block;font-size:20px;margin-bottom:4px}
+.primary{display:inline-block;margin-top:20px;background:var(--ink);color:var(--bg);border:none;border-radius:16px;font:inherit;font-size:20px;font-weight:700;padding:14px 28px;min-height:56px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.intro p{margin:0 0 12px}
+label{display:block;font-weight:500;margin:16px 0 6px}
+input[type=text]{width:100%;max-width:360px;font:inherit;padding:10px 14px;border:2px solid var(--optLine);border-radius:12px;background:var(--opt);color:var(--ink);min-height:48px}
+.who{margin:0;font-size:18px;font-weight:500}
+.score{font-size:clamp(48px,12vw,80px);font-weight:700;line-height:1;margin:8px 0}
+.missed{list-style:none;padding:0;margin:16px 0 0}
+.missed li{border-top:2px solid var(--line);padding:12px 0}
+.missed li span{display:block;font-size:16px;color:var(--muted)}
+@media (max-width:520px){.panel{padding:22px 18px}.choice{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.home{float:right}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.15}
+.fr>span{display:block;padding:0 .15em}.fr>span:first-child{border-bottom:2px solid currentColor}
+sup{font-size:.68em;line-height:0}sup:has(.fr){vertical-align:.75em}sup .fr{vertical-align:middle;font-size:.95em}sup .fr>span:first-child{border-bottom-width:1.5px}
+
+/* design v2 quiz */
+header{position:relative;overflow:hidden;background-color:#7a3fd1;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+header::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221040%22 height=%22180%22 viewBox=%220 0 1040 180%22%3E%3Ctext x=%2240%22 y=%2250%22 font-size=%2234%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%CF%80%3C/text%3E%3Ctext x=%22150%22 y=%22120%22 font-size=%2226%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%88%9Ax%3C/text%3E%3Ctext x=%22260%22 y=%2240%22 font-size=%2230%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3Ex%C2%B2%3C/text%3E%3Ctext x=%22330%22 y=%22150%22 font-size=%2240%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%88%91%3C/text%3E%3Ctext x=%22430%22 y=%2270%22 font-size=%2228%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%C3%B7%3C/text%3E%3Ctext x=%22520%22 y=%22140%22 font-size=%2232%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%CE%B8%3C/text%3E%3Ctext x=%22600%22 y=%2245%22 font-size=%2236%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%88%9E%3C/text%3E%3Ctext x=%22700%22 y=%22125%22 font-size=%2226%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%C2%BD%3C/text%3E%3Ctext x=%22780%22 y=%2260%22 font-size=%2230%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%89%A0%3C/text%3E%3Ctext x=%22860%22 y=%22140%22 font-size=%2222%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3Ey=mx%2Bc%3C/text%3E%3Ctext x=%22930%22 y=%2255%22 font-size=%2230%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%25%3C/text%3E%3Ctext x=%22990%22 y=%22135%22 font-size=%2228%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%CE%94%3C/text%3E%3C/svg%3E") right center/auto 100% no-repeat;opacity:.14;pointer-events:none}
+header .wrap{position:relative;z-index:1}
+header .back{color:#fff}
+.bar{background:rgba(255,255,255,.3)}.bar span{background:#fff}
+.top::after,header::after{-webkit-mask:linear-gradient(90deg,transparent 35%,#000 75%);mask:linear-gradient(90deg,transparent 35%,#000 75%)}
+@media (max-width:640px){.top::after,header::after{opacity:.07}}
+
+.pick{border:2px solid var(--line);border-radius:16px;padding:12px 16px 14px;margin:8px 0 0;background:var(--opt)}
+.pick legend{font-weight:700;padding:0 6px}
+.pickBtns{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.pickBtns button{background:none;border:2px solid var(--optLine);color:var(--ink);font:inherit;font-size:15px;font-weight:500;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.pick label{display:flex;align-items:center;gap:12px;margin:0;padding:8px 4px;font-weight:500;font-size:17px;cursor:pointer;border-top:1px solid var(--line)}
+.pick label:first-of-type{border-top:none}
+.pick input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--letter)}
+.pick small{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
+.pickCount{margin:10px 0 0;font-weight:500}
+.optional{font-weight:400;color:var(--muted)}
+.ghost{display:inline-block;margin:20px 0 0 12px;background:none;border:2px solid var(--optLine);color:var(--ink);border-radius:16px;font:inherit;font-size:18px;font-weight:500;padding:12px 20px;min-height:52px;cursor:pointer}
+</style>
+</head>
+<body style="--accent:var(--y6)">
+<header>
+  <div class="wrap">
+    <a class="back" href="ch13.html">← Chapter 13</a>
+    <a class="back home" href="../index.html">🏠 Home</a>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <div class="meta" id="meta" hidden>
+      <span id="count"></span>
+      <span id="tally"></span>
+    </div>
+    <div class="bar" id="barWrap" hidden><span id="bar"></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro" id="startScreen">
+    <div class="panel">
+      <p id="introText"></p>
+      <p>Pick the sections you want to practise, then press <strong>Start</strong>. If you’re stuck on a question, press <strong>Show a hint</strong>.</p>
+      <fieldset class="pick">
+        <legend>Choose sections</legend>
+        <div class="pickBtns"><button type="button" id="allBtn">Select all</button><button type="button" id="noneBtn">Clear all</button></div>
+        <div id="sectionList"></div>
+      </fieldset>
+      <p class="pickCount" id="pickCount" aria-live="polite"></p>
+      <p class="nameError" id="pickError" role="alert" hidden>Tick at least one section to start.</p>
+      <label for="nameInput">Your name <span class="optional">(optional)</span></label>
+      <input type="text" id="nameInput" autocomplete="off">
+      <br>
+      <button class="primary" id="startBtn">Start</button>
+    </div>
+  </section>
+
+  <section id="quizScreen" hidden>
+    <div class="panel">
+      <p class="ask" id="topic"></p>
+      <p class="question" id="question"></p>
+      <button class="hintBtn" id="hintBtn">Show a hint</button>
+      <p class="hint" id="hint" hidden></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <button class="primary" id="nextBtn" hidden>Next question</button>
+    </div>
+  </section>
+
+  <section id="endScreen" hidden>
+    <div class="panel">
+      <p class="who" id="who"></p>
+      <p class="ask">Your score</p>
+      <p class="score" id="finalScore"></p>
+      <p id="finalMsg"></p>
+      <div id="missedWrap">
+        <p><strong>Have another look at these:</strong></p>
+        <ul class="missed" id="missedList"></ul>
+      </div>
+      <button class="primary" id="againBtn">Try again</button>
+      <button class="ghost" id="changeBtn">Change sections</button>
+      <a class="backBtn" href="ch13.html">Back to Chapter 13</a>
+    </div>
+  </section>
+</main>
+
+<script>
+const QUIZ = {
+ "title": "Chapter 13 Practice: Statistics I",
+ "subtitle": "Active Maths 3, Chapter 13",
+ "intro": "59 questions based on the exercises in Chapter 13, across 7 sections. Do them all, or pick the sections you’re working on.",
+ "questions": [
+  {
+   "topic": "13.2 Types of data and samples",
+   "q": "The number of aeroplanes flying out of Shannon each day is…",
+   "options": [
+    "discrete numerical data",
+    "continuous numerical data",
+    "nominal categorical data",
+    "ordinal categorical data"
+   ],
+   "answer": 0,
+   "hint": "Can there be 3.5 aeroplanes?",
+   "why": "It can only be 0 or a positive whole number, so it is discrete numerical data."
+  },
+  {
+   "topic": "13.2 Types of data and samples",
+   "q": "The heights of basketball players are…",
+   "options": [
+    "continuous numerical data",
+    "discrete numerical data",
+    "nominal categorical data",
+    "ordinal categorical data"
+   ],
+   "answer": 0,
+   "hint": "Is height counted or measured?",
+   "why": "Height is measured and can take any value in a range, so it is continuous."
+  },
+  {
+   "topic": "13.2 Types of data and samples",
+   "q": "The blood groups of 50 blood donors are…",
+   "options": [
+    "nominal categorical data",
+    "ordinal categorical data",
+    "discrete numerical data",
+    "continuous numerical data"
+   ],
+   "answer": 0,
+   "hint": "Can blood groups be put in a meaningful order?",
+   "why": "Blood groups aren’t numbers and can’t be ordered, so they are nominal categorical."
+  },
+  {
+   "topic": "13.2 Types of data and samples",
+   "q": "Adults classed as heavy, moderate, light or non-smokers are…",
+   "options": [
+    "ordinal categorical data",
+    "nominal categorical data",
+    "discrete numerical data",
+    "continuous numerical data"
+   ],
+   "answer": 0,
+   "hint": "Can these categories be put in order?",
+   "why": "They are categories that can be ordered from heavy to non-smoker, so the data is ordinal."
+  },
+  {
+   "topic": "13.2 Types of data and samples",
+   "q": "Total household income is described as ordinal categorical data. Is that right?",
+   "options": [
+    "No: income is numerical data",
+    "Yes: it can be ordered",
+    "Yes: it is a category",
+    "No: it is nominal data"
+   ],
+   "answer": 0,
+   "hint": "Is income given as a number?",
+   "why": "Income is an amount of money, so it is numerical, not categorical."
+  },
+  {
+   "topic": "13.2 Types of data and samples",
+   "q": "Socioeconomic status coded 1 = low, 2 = middle, 3 = high income is…",
+   "options": [
+    "ordinal categorical data",
+    "nominal categorical data",
+    "discrete numerical data",
+    "continuous numerical data"
+   ],
+   "answer": 0,
+   "hint": "The numbers are just labels. Can the categories be ordered?",
+   "why": "The codes are labels for categories that have an order (low to high), so it is ordinal, not nominal."
+  },
+  {
+   "topic": "13.2 Types of data and samples",
+   "q": "You interview 80 of the 1,000 students in your school about TV habits. The 1,000 students are the…",
+   "options": [
+    "population",
+    "sample",
+    "census",
+    "variable"
+   ],
+   "answer": 0,
+   "hint": "Which is the entire group being studied?",
+   "why": "The population is the whole group. The 80 students are the sample."
+  },
+  {
+   "topic": "13.2 Types of data and samples",
+   "q": "A random sample of size n is a simple random sample if…",
+   "options": [
+    "every possible sample of size n has an equal chance of being selected",
+    "every member is asked the same question",
+    "the sample is bigger than 400",
+    "it includes the same number of boys and girls"
+   ],
+   "answer": 0,
+   "hint": "Think about choosing names from a hat.",
+   "why": "In a simple random sample, every possible group of size n is equally likely to be chosen."
+  },
+  {
+   "topic": "13.2 Types of data and samples",
+   "q": "For a population over 100,000, the book recommends a sample of at least…",
+   "options": [
+    "400",
+    "100",
+    "40",
+    "10,000"
+   ],
+   "answer": 0,
+   "hint": "Many statisticians would choose 1,000.",
+   "why": "A sample of at least 400 should be selected, and many statisticians would choose 1,000."
+  },
+  {
+   "topic": "13.2 Types of data and samples",
+   "q": "Alan collects past Olympic 100 m times from The Guinness Book of Records. This is…",
+   "options": [
+    "secondary data",
+    "primary data",
+    "a designed experiment",
+    "an observational study"
+   ],
+   "answer": 0,
+   "hint": "Did Alan collect the data himself?",
+   "why": "Secondary data is not collected by the person who uses it."
+  },
+  {
+   "topic": "13.2 Types of data and samples",
+   "q": "A drug company tests how different doses affect patients. This is…",
+   "options": [
+    "a designed experiment",
+    "an observational study",
+    "secondary data",
+    "a census"
+   ],
+   "answer": 0,
+   "hint": "Does the researcher influence events?",
+   "why": "The researcher sets up the experiment. The dose is the explanatory variable and its effect is the response variable."
+  },
+  {
+   "topic": "13.2 Types of data and samples",
+   "q": "A questionnaire on teenagers’ TV habits, where the researcher doesn’t influence anything, is…",
+   "options": [
+    "an observational study",
+    "a designed experiment",
+    "secondary data",
+    "a lurking variable"
+   ],
+   "answer": 0,
+   "hint": "Does the researcher change anything?",
+   "why": "In an observational study, the researcher collects information but does not influence events."
+  },
+  {
+   "topic": "13.2 Types of data and samples",
+   "q": "Surveying people outside a computer shop about computer ownership is…",
+   "options": [
+    "biased, because computer owners are over-represented",
+    "a simple random sample",
+    "reliable, because many people pass by",
+    "a census"
+   ],
+   "answer": 0,
+   "hint": "Who is likely to be outside a computer shop?",
+   "why": "People near a computer shop are more likely to own computers, so the sample is biased."
+  },
+  {
+   "topic": "13.2 Types of data and samples",
+   "q": "What is the first step in a statistical investigation?",
+   "options": [
+    "Pose a question",
+    "Collect data",
+    "Draw a graph",
+    "Interpret the results"
+   ],
+   "answer": 0,
+   "hint": "Think of the data handling cycle.",
+   "why": "Pose a question, collect data, present and analyse the data, then interpret the results."
+  },
+  {
+   "topic": "13.3 Collecting data",
+   "q": "Which survey method is very low cost and anonymous, but only reaches people who go online?",
+   "options": [
+    "Online questionnaire",
+    "Face-to-face interview",
+    "Telephone interview",
+    "Observation"
+   ],
+   "answer": 0,
+   "hint": "Anonymity can give more honest answers.",
+   "why": "Online questionnaires are cheap and anonymous, but aren’t representative of the whole population."
+  },
+  {
+   "topic": "13.3 Collecting data",
+   "q": "A disadvantage of a postal questionnaire is…",
+   "options": [
+    "people don’t always reply, and those who do may not be representative",
+    "it is very expensive",
+    "questions can be explained",
+    "it is anonymous"
+   ],
+   "answer": 0,
+   "hint": "Think about response rates.",
+   "why": "Postal surveys are cheap, but many people don’t reply."
+  },
+  {
+   "topic": "13.3 Collecting data",
+   "q": "“Manchester United are losing a lot of games. Do you think their manager should resign?” What’s wrong with this question?",
+   "options": [
+    "It is a leading question",
+    "It asks about two topics",
+    "It is too long",
+    "It can’t be answered"
+   ],
+   "answer": 0,
+   "hint": "Does it hint at the answer it wants?",
+   "why": "It gives a clue about how the person should respond, so it is a leading question."
+  },
+  {
+   "topic": "13.3 Collecting data",
+   "q": "“Does the government spend too much on sport and should it be voted out?” What’s wrong?",
+   "options": [
+    "It asks for a response to more than one topic",
+    "It is a leading question about football",
+    "It uses numbers",
+    "It is too short"
+   ],
+   "answer": 0,
+   "hint": "How many things is it asking?",
+   "why": "A good question asks about only one topic at a time."
+  },
+  {
+   "topic": "13.3 Collecting data",
+   "q": "Which advantage belongs to a face-to-face interview?",
+   "options": [
+    "Questions can be explained to the interviewee",
+    "It is very cheap",
+    "It is completely random",
+    "Answers are anonymous"
+   ],
+   "answer": 0,
+   "hint": "There is a person there to help.",
+   "why": "The interviewer can explain the questions, but face-to-face interviews are expensive and not random."
+  },
+  {
+   "topic": "13.4 Frequency tables",
+   "q": "Maths test marks: 4 (×1), 5 (×2), 6 (×3), 7 (×6), 8 (×7), 9 (×9), 10 (×2). How many students sat the test?",
+   "options": [
+    "30",
+    "7",
+    "49",
+    "10"
+   ],
+   "answer": 0,
+   "hint": "Add up the frequencies.",
+   "why": "1 + 2 + 3 + 6 + 7 + 9 + 2 = 30 students."
+  },
+  {
+   "topic": "13.4 Frequency tables",
+   "q": "In the same test, what percentage scored 9 or better?",
+   "options": [
+    "36⅔%",
+    "30%",
+    "11%",
+    "9%"
+   ],
+   "answer": 0,
+   "hint": "9 + 2 students out of 30.",
+   "why": "11 ÷ 30 × 100 = 36⅔%."
+  },
+  {
+   "topic": "13.4 Frequency tables",
+   "q": "Shauna rolled a die 50 times and got 5 fours. What percentage of the rolls were 4s?",
+   "options": [
+    "10%",
+    "5%",
+    "20%",
+    "4%"
+   ],
+   "answer": 0,
+   "hint": "5 out of 50.",
+   "why": "5 ÷ 50 × 100 = 10%."
+  },
+  {
+   "topic": "13.4 Frequency tables",
+   "q": "35 soccer matches: 7 had 0 goals, 9 had 1, 11 had 2, 3 had 3, 5 had 4. How many scoreless draws were there?",
+   "options": [
+    "7",
+    "0",
+    "11",
+    "35"
+   ],
+   "answer": 0,
+   "hint": "A scoreless draw is 0–0.",
+   "why": "Every match with 0 goals is a 0–0 draw: 7."
+  },
+  {
+   "topic": "13.4 Frequency tables",
+   "q": "Same matches: what is the maximum number that could have been draws?",
+   "options": [
+    "23",
+    "7",
+    "11",
+    "18"
+   ],
+   "answer": 0,
+   "hint": "A draw needs an even total (0–0, 1–1, 2–2).",
+   "why": "Matches with 0, 2 or 4 goals could be draws: 7 + 11 + 5 = 23."
+  },
+  {
+   "topic": "13.4 Frequency tables",
+   "q": "John flips three coins 25 times and gets exactly one head 9 times. What percentage is that?",
+   "options": [
+    "36%",
+    "9%",
+    "25%",
+    "33%"
+   ],
+   "answer": 0,
+   "hint": "9 out of 25.",
+   "why": "9 ÷ 25 × 100 = 36%."
+  },
+  {
+   "topic": "13.4 Frequency tables",
+   "q": "Transport: walk 9, bus 5, car 4, rail 2. What type of data is this?",
+   "options": [
+    "Nominal categorical",
+    "Ordinal categorical",
+    "Discrete numerical",
+    "Continuous numerical"
+   ],
+   "answer": 0,
+   "hint": "Can modes of transport be put in order?",
+   "why": "Transport types are categories with no natural order: nominal."
+  },
+  {
+   "topic": "13.5 Stem-and-leaf diagrams",
+   "q": "In a stem-and-leaf diagram, the leaf is…",
+   "options": [
+    "the final digit of each value",
+    "the first digit of each value",
+    "the frequency",
+    "the key"
+   ],
+   "answer": 0,
+   "hint": "The stem is everything except the last digit.",
+   "why": "Each value is split into a stem and a leaf, and the leaf is the final digit."
+  },
+  {
+   "topic": "13.5 Stem-and-leaf diagrams",
+   "q": "Ages 11, 13, 14, 15, 16, 19 go on the stem 1. With key 1|4 = 14 years, what does 5|7 mean?",
+   "options": [
+    "57 years",
+    "5.7 years",
+    "75 years",
+    "12 years"
+   ],
+   "answer": 0,
+   "hint": "Use the key the same way.",
+   "why": "Stem 5, leaf 7 means 57 years."
+  },
+  {
+   "topic": "13.5 Stem-and-leaf diagrams",
+   "q": "English marks: 16 of 20 students scored above 50. What percentage is that?",
+   "options": [
+    "80%",
+    "16%",
+    "50%",
+    "75%"
+   ],
+   "answer": 0,
+   "hint": "16 out of 20.",
+   "why": "16 ÷ 20 × 100 = 80%."
+  },
+  {
+   "topic": "13.5 Stem-and-leaf diagrams",
+   "q": "Plant heights: 27, 27, 32, 32, 37, 37, 38, 40, 40, 43, 44, 45, 45, 46, 49 cm. What fraction are taller than 43 cm?",
+   "options": [
+    "1/3",
+    "2/5",
+    "1/5",
+    "4/15"
+   ],
+   "answer": 0,
+   "hint": "Count the heights above 43: 44, 45, 45, 46, 49.",
+   "why": "5 out of 15 = 1/3."
+  },
+  {
+   "topic": "13.5 Stem-and-leaf diagrams",
+   "q": "An “ordered” stem-and-leaf for 12 students shows 4 | 1, 4, 3 and has no key. Which is one of its errors?",
+   "options": [
+    "The leaves 1, 4, 3 are not in order",
+    "It has too many stems",
+    "The stems are not numbers",
+    "It should be a pie chart"
+   ],
+   "answer": 0,
+   "hint": "Ordered leaves go up from smallest to biggest.",
+   "why": "The leaves must be in ascending order. It also has no key, and only 11 leaves for 12 students."
+  },
+  {
+   "topic": "13.5 Stem-and-leaf diagrams",
+   "q": "John is 166 cm. In his class of 25, 7 are taller. What fraction of the class is taller than him?",
+   "options": [
+    "7/25",
+    "7/18",
+    "18/25",
+    "1/7"
+   ],
+   "answer": 0,
+   "hint": "Out of the whole class.",
+   "why": "7 of the 25 students are taller: 7/25."
+  },
+  {
+   "topic": "13.5 Stem-and-leaf diagrams",
+   "q": "Why use a back-to-back stem-and-leaf diagram?",
+   "options": [
+    "To compare two sets of data",
+    "To show categorical data",
+    "To find the correlation",
+    "To show percentages"
+   ],
+   "answer": 0,
+   "hint": "There are two sides sharing one stem.",
+   "why": "It puts two groups side by side on a shared stem, so they can be compared."
+  },
+  {
+   "topic": "13.5 Stem-and-leaf diagrams",
+   "q": "Songs on phones for 20 people: 13 had fewer than 450. What percentage is that?",
+   "options": [
+    "65%",
+    "13%",
+    "45%",
+    "35%"
+   ],
+   "answer": 0,
+   "hint": "13 out of 20.",
+   "why": "13 ÷ 20 × 100 = 65%."
+  },
+  {
+   "topic": "13.6 Histograms",
+   "q": "Histograms are used to represent…",
+   "options": [
+    "continuous data",
+    "nominal data",
+    "ordinal data",
+    "paired data"
+   ],
+   "answer": 0,
+   "hint": "Height, foot length, time…",
+   "why": "Histograms show continuous numerical data. Bar charts and pie charts suit discrete data."
+  },
+  {
+   "topic": "13.6 Histograms",
+   "q": "In a histogram, the frequency is shown by the…",
+   "options": [
+    "area of the bar",
+    "colour of the bar",
+    "gap between the bars",
+    "number of bars"
+   ],
+   "answer": 0,
+   "hint": "In our course the bars have width 1, so…",
+   "why": "In a histogram, area shows frequency. With width 1, the area equals the height."
+  },
+  {
+   "topic": "13.6 Histograms",
+   "q": "Sleep: 0–3 h: 4, 3–6 h: 11, 6–9 h: 20, 9–12 h: 15. What is the highest possible number who slept more than 8 hours?",
+   "options": [
+    "35",
+    "15",
+    "20",
+    "50"
+   ],
+   "answer": 0,
+   "hint": "Could everyone in 6–9 have slept more than 8 hours?",
+   "why": "All 15 in 9–12, plus possibly all 20 in 6–9: 35."
+  },
+  {
+   "topic": "13.6 Histograms",
+   "q": "Same sleep data: what is the least possible number who slept more than 8 hours?",
+   "options": [
+    "15",
+    "0",
+    "35",
+    "20"
+   ],
+   "answer": 0,
+   "hint": "Who definitely slept more than 8 hours?",
+   "why": "Only the 9–12 group definitely slept more than 8 hours: 15."
+  },
+  {
+   "topic": "13.6 Histograms",
+   "q": "Teachers’ ages: 20–30: 8, 30–40: 9, 40–50: 15, 50–60: 10, 60–70: 5. How many teachers are there?",
+   "options": [
+    "47",
+    "50",
+    "5",
+    "15"
+   ],
+   "answer": 0,
+   "hint": "Add the frequencies.",
+   "why": "8 + 9 + 15 + 10 + 5 = 47 teachers."
+  },
+  {
+   "topic": "13.6 Histograms",
+   "q": "Water use: WC 30%, baths 21%, showers 12%, clothes washing 13%. What percentage is ‘Other’?",
+   "options": [
+    "24%",
+    "76%",
+    "13%",
+    "100%"
+   ],
+   "answer": 0,
+   "hint": "All the percentages must add to 100.",
+   "why": "100 − (30 + 21 + 12 + 13) = 24%."
+  },
+  {
+   "topic": "13.6 Histograms",
+   "q": "On a pie chart, clothes washing is 13%. What angle is its sector?",
+   "options": [
+    "46.8°",
+    "13°",
+    "36°",
+    "130°"
+   ],
+   "answer": 0,
+   "hint": "1% is 3.6°.",
+   "why": "13 × 3.6 = 46.8°."
+  },
+  {
+   "topic": "13.6 Histograms",
+   "q": "Mock results: 50 students. Marks 90 to 100 get an O1. Four scored 90, 90, 91 and 93. What is the frequency for O1?",
+   "options": [
+    "4",
+    "2",
+    "9",
+    "1"
+   ],
+   "answer": 0,
+   "hint": "Count the marks of 90 or more.",
+   "why": "90, 90, 91 and 93: 4 students got an O1."
+  },
+  {
+   "topic": "13.7 Distribution of data",
+   "q": "In a symmetric distribution…",
+   "options": [
+    "the left half of the histogram is roughly a mirror image of the right half",
+    "most values are on the left",
+    "most values are on the right",
+    "there is no peak"
+   ],
+   "answer": 0,
+   "hint": "Think of folding the histogram in half.",
+   "why": "A symmetric distribution has two halves that roughly mirror each other."
+  },
+  {
+   "topic": "13.7 Distribution of data",
+   "q": "Many students solved a problem quickly, and the histogram tails off to the right. This distribution is…",
+   "options": [
+    "positively skewed (skewed right)",
+    "negatively skewed (skewed left)",
+    "symmetric",
+    "uniform"
+   ],
+   "answer": 0,
+   "hint": "Which way does the tail point?",
+   "why": "A tail towards the higher numbers on the right means positively skewed, or skewed right."
+  },
+  {
+   "topic": "13.7 Distribution of data",
+   "q": "The histogram tails off towards the lower numbers on the left. This distribution is…",
+   "options": [
+    "negatively skewed (skewed left)",
+    "positively skewed (skewed right)",
+    "symmetric",
+    "bimodal"
+   ],
+   "answer": 0,
+   "hint": "Name it after the side with the tail.",
+   "why": "A tail on the left means negatively skewed, or skewed left."
+  },
+  {
+   "topic": "13.7 Distribution of data",
+   "q": "Which data set would you expect to be skewed right?",
+   "options": [
+    "Incomes in Ireland: most are moderate, a few are very high",
+    "Heights of adult women",
+    "Marks on a very easy test",
+    "Shoe sizes of adult men"
+   ],
+   "answer": 0,
+   "hint": "Where would the long tail be?",
+   "why": "A few very high incomes give a long tail to the right."
+  },
+  {
+   "topic": "13.7 Distribution of data",
+   "q": "Which data set would you expect to be skewed left?",
+   "options": [
+    "Marks on a very easy test",
+    "Times to run 5 km for beginners",
+    "House prices",
+    "Heights of adult men"
+   ],
+   "answer": 0,
+   "hint": "If most people score highly, where is the tail?",
+   "why": "Most marks are high, with a few low marks trailing off to the left."
+  },
+  {
+   "topic": "13.8 Scatter graphs and correlation",
+   "q": "Data that can be paired, such as each student’s height and arm span, is called…",
+   "options": [
+    "bivariate data",
+    "univariate data",
+    "nominal data",
+    "secondary data"
+   ],
+   "answer": 0,
+   "hint": "‘Bi’ means two.",
+   "why": "Paired data is called bivariate data."
+  },
+  {
+   "topic": "13.8 Scatter graphs and correlation",
+   "q": "The correlation coefficient r always lies…",
+   "options": [
+    "between −1 and 1",
+    "between 0 and 1",
+    "between 0 and 100",
+    "above 0"
+   ],
+   "answer": 0,
+   "hint": "It can be negative.",
+   "why": "−1 ≤ r ≤ 1."
+  },
+  {
+   "topic": "13.8 Scatter graphs and correlation",
+   "q": "r = 0.92 means…",
+   "options": [
+    "a strong positive correlation",
+    "a strong negative correlation",
+    "no correlation",
+    "a weak positive correlation"
+   ],
+   "answer": 0,
+   "hint": "Close to 1.",
+   "why": "Using the book’s table, 0.8 ≤ r < 1 is a strong positive correlation."
+  },
+  {
+   "topic": "13.8 Scatter graphs and correlation",
+   "q": "r = −0.6 means…",
+   "options": [
+    "a moderate negative correlation",
+    "a strong positive correlation",
+    "a weak negative correlation",
+    "no correlation"
+   ],
+   "answer": 0,
+   "hint": "Check the book’s table for −0.8 to −0.5.",
+   "why": "−0.8 < r ≤ −0.5 is a moderate negative correlation."
+  },
+  {
+   "topic": "13.8 Scatter graphs and correlation",
+   "q": "As marathon runners’ ages rose from 25 to 33, their times fell. This is…",
+   "options": [
+    "a strong negative correlation",
+    "a strong positive correlation",
+    "no correlation",
+    "causality"
+   ],
+   "answer": 0,
+   "hint": "One goes up while the other goes down.",
+   "why": "As age increases, time decreases: negative correlation (r ≈ −0.97)."
+  },
+  {
+   "topic": "13.8 Scatter graphs and correlation",
+   "q": "Why might that marathon correlation not hold for runners aged 54 to 64?",
+   "options": [
+    "It’s risky to predict outside the range of the sample data",
+    "Older runners don’t run marathons",
+    "The correlation coefficient would be 0",
+    "The sample was too big"
+   ],
+   "answer": 0,
+   "hint": "Runners peak in their early thirties.",
+   "why": "Times probably get slower with age after the thirties. Don’t make predictions outside the sample’s range."
+  },
+  {
+   "topic": "13.8 Scatter graphs and correlation",
+   "q": "Calculator and computer sales both rose from 1980 to 1999, because production costs fell. Falling cost is a…",
+   "options": [
+    "lurking variable",
+    "response variable",
+    "explanatory variable",
+    "correlation coefficient"
+   ],
+   "answer": 0,
+   "hint": "It’s a third variable behind both.",
+   "why": "A lurking variable is a third variable responsible for the change in the other two."
+  },
+  {
+   "topic": "13.8 Scatter graphs and correlation",
+   "q": "Ice cream sales and shark attacks are positively correlated. Does one cause the other?",
+   "options": [
+    "No: hot weather increases both",
+    "Yes: ice cream attracts sharks",
+    "Yes: shark attacks increase ice cream sales",
+    "No: they aren’t correlated"
+   ],
+   "answer": 0,
+   "hint": "What happens in summer?",
+   "why": "Correlation does not imply causality. Hot weather is a lurking variable."
+  },
+  {
+   "topic": "13.8 Scatter graphs and correlation",
+   "q": "Which pair of variables has a correlation that does imply causality?",
+   "options": [
+    "Loaves of bread baked and flour used",
+    "Letter boxes and shops in a town",
+    "Shoe size and reading age in children",
+    "Ice cream sales and shark attacks"
+   ],
+   "answer": 0,
+   "hint": "Which one directly causes the other?",
+   "why": "Baking more loaves directly uses more flour. The others are linked by a third variable."
+  },
+  {
+   "topic": "13.8 Scatter graphs and correlation",
+   "q": "Ten students’ TV hours and average marks give one of these correlation coefficients. Which is most likely?",
+   "options": [
+    "−0.92",
+    "0.92",
+    "0",
+    "0.4"
+   ],
+   "answer": 0,
+   "hint": "More TV, lower marks.",
+   "why": "More TV goes with lower marks, and the points lie close to a line: a strong negative correlation, about −0.92."
+  },
+  {
+   "topic": "13.8 Scatter graphs and correlation",
+   "q": "Sales and time spent with customers rise together almost in a straight line. Choose r from: −0.98, −0.4, 0.5, 0.99.",
+   "options": [
+    "0.99",
+    "0.5",
+    "−0.98",
+    "−0.4"
+   ],
+   "answer": 0,
+   "hint": "Both go up together, very closely.",
+   "why": "A strong positive correlation: r ≈ 0.99."
+  },
+  {
+   "topic": "13.8 Scatter graphs and correlation",
+   "q": "Marathon winning times and temperature: choose r from −0.94, −0.12, 0.18, 0.94. The points are scattered.",
+   "options": [
+    "0.18",
+    "0.94",
+    "−0.94",
+    "−0.12"
+   ],
+   "answer": 0,
+   "hint": "Scattered points mean a weak correlation. The book’s answer is positive.",
+   "why": "r ≈ 0.18: a weak positive correlation, so temperature doesn’t seem to affect winning times much."
+  }
+ ]
+};
+
+function fmt(raw){
+  const S1="\u0001",S2="\u0002",S3="\u0003",P1="\u0004",P2="\u0005";
+  let s=String(raw).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  s=s.replace(/\bm\/s\b/g,"m∕s").replace(/AND\/OR/g,"AND∕OR");
+  const RUN=/[A-Za-z0-9√π.,²³⁴⁵⁶⁷⁸⁹⁰¹ˣᵗⁿ⁻∛]/;
+  const OPEN={"(":")","[":"]"}, CLOSE={")":"(","]":"["};
+  function fwdGroup(t,i){let d=0;for(let k=i;k<t.length;k++){if(OPEN[t[k]])d++;else if(CLOSE[t[k]]){d--;if(!d)return k;}}return -1;}
+  function backGroup(t,i){let d=0;for(let k=i;k>=0;k--){if(CLOSE[t[k]])d++;else if(OPEN[t[k]]){d--;if(!d)return k;}}return -1;}
+  // powers: ^(group) or ^token
+  let out="";
+  for(let i=0;i<s.length;i++){
+    if(s[i]==="^"){
+      if(s[i+1]==="("){const e=fwdGroup(s,i+1);if(e>0){out+=P1+s.slice(i+2,e)+P2;i=e;continue;}}
+      let j=i+1;while(j<s.length&&/[A-Za-z0-9−]/.test(s[j]))j++;
+      if(j>i+1){out+=P1+s.slice(i+1,j)+P2;i=j-1;continue;}
+    }
+    out+=s[i];
+  }
+  s=out;
+  function strip(t){if(OPEN[t[0]]&&fwdGroup(t,0)===t.length-1)return t.slice(1,-1);return t;}
+  // fractions
+  for(let guard=0;guard<50;guard++){
+    let idx=-1;
+    for(let i=0;i<s.length;i++){if(s[i]==="/"){idx=i;break;}}
+    if(idx<0)break;
+    // numerator
+    let a=idx-1;
+    while(a>=0&&/[²³⁴⁵⁶⁷⁸⁹⁰¹]/.test(s[a]))a--;
+    if(a>=0&&s[a]===P2){a=s.lastIndexOf(P1,a)-1;}
+    if(a>=0&&CLOSE[s[a]]){a=backGroup(s,a)-1;}
+    while(a>=0&&RUN.test(s[a]))a--;
+    a++;
+    // denominator
+    let b=idx+1;
+    if(s[b]==="√"&&OPEN[s[b+1]])b++;
+    if(OPEN[s[b]]){const e=fwdGroup(s,b);b=e>0?e+1:b;}
+    else{while(b<s.length&&RUN.test(s[b]))b++;while(b>idx+1&&/[.,]/.test(s[b-1]))b--;}
+    while(b<s.length&&/[²³⁴⁵⁶⁷⁸⁹⁰¹]/.test(s[b]))b++;
+    if(s[b]===P1){b=s.indexOf(P2,b)+1;}
+    const num=s.slice(a,idx),den=s.slice(idx+1,b);
+    if(!num||!den||a<0){s=s.slice(0,idx)+"∕"+s.slice(idx+1);continue;}
+    s=s.slice(0,a)+S1+strip(num)+S2+strip(den)+S3+s.slice(b);
+  }
+  return s.replace(/∕/g,"/").split(S1).join('<span class="fr"><span>').split(S2).join('</span><span>').split(S3).join('</span></span>')
+          .split(P1).join("<sup>").split(P2).join("</sup>");
+}
+const $ = id => document.getElementById(id);
+const LETTERS = ["A","B","C","D","E","F"];
+let round = [], i = 0, score = 0, missed = [], answered = false;
+
+function shuffle(arr){
+  for(let k = arr.length - 1; k > 0; k--){
+    const j = Math.floor(Math.random() * (k + 1));
+    [arr[k], arr[j]] = [arr[j], arr[k]];
+  }
+  return arr;
+}
+function show(id){
+  ["startScreen","quizScreen","endScreen"].forEach(s => $(s).hidden = (s !== id));
+  const inQuiz = id === "quizScreen";
+  $("meta").hidden = !inQuiz;
+  $("barWrap").hidden = !inQuiz;
+}
+function prepare(q){
+  const opts = q.options.map((text, idx) => ({text, correct: idx === q.answer}));
+  return Object.assign({}, q, {opts: q.keepOrder ? opts : shuffle(opts)});
+}
+function start(){
+  round = shuffle(pool()).map(prepare);
+  i = 0; score = 0; missed = [];
+  show("quizScreen");
+  render();
+}
+function render(){
+  answered = false;
+  const q = round[i];
+  $("topic").innerHTML = fmt(q.topic || "Question");
+  $("question").innerHTML = fmt(q.q);
+  $("count").textContent = "Question " + (i + 1) + " of " + round.length;
+  $("tally").textContent = "Score: " + score;
+  $("bar").style.width = (i / round.length * 100) + "%";
+  $("hint").innerHTML = fmt(q.hint || "");
+  $("hint").hidden = true;
+  $("hintBtn").hidden = !q.hint;
+  const fb = $("feedback"); fb.className = "feedback"; fb.textContent = "";
+  $("nextBtn").hidden = true;
+  const box = $("options"); box.textContent = "";
+  q.opts.forEach((o, idx) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    const l = document.createElement("span"); l.className = "letter"; l.textContent = LETTERS[idx];
+    const t = document.createElement("span"); t.innerHTML = fmt(o.text);
+    b.appendChild(l); b.appendChild(t);
+    b.addEventListener("click", () => choose(idx));
+    box.appendChild(b);
+  });
+  window.scrollTo({top:0});
+}
+function choose(idx){
+  if(answered) return;
+  answered = true;
+  const q = round[i];
+  const buttons = Array.from($("options").children);
+  const correct = q.opts[idx].correct;
+  const rightText = q.opts.find(o => o.correct).text;
+  buttons.forEach((b, k) => {
+    b.disabled = true;
+    if(q.opts[k].correct) b.classList.add("right");
+    else if(k === idx) b.classList.add("wrong");
+  });
+  const fb = $("feedback");
+  const head = document.createElement("b");
+  const body = document.createElement("span");
+  if(correct){ score++; fb.className = "feedback good"; head.textContent = "Correct!"; }
+  else { missed.push({q: q.q, a: rightText, why: q.why}); fb.className = "feedback bad"; head.innerHTML = "Not quite. The answer is: " + fmt(rightText); }
+  body.innerHTML = fmt(q.why || "");
+  fb.appendChild(head); fb.appendChild(body);
+  $("tally").textContent = "Score: " + score;
+  $("bar").style.width = ((i + 1) / round.length * 100) + "%";
+  $("hintBtn").hidden = true;
+  const next = $("nextBtn");
+  next.textContent = (i === round.length - 1) ? "See my score" : "Next question";
+  next.hidden = false;
+  next.focus();
+}
+function finish(){
+  show("endScreen");
+  const name = $("nameInput").value.trim();
+  const d = new Date();
+  $("who").textContent = (name ? name + " · " : "") + d.toLocaleDateString("en-IE", {day:"numeric", month:"long", year:"numeric"});
+  $("finalScore").textContent = score + " / " + round.length;
+  const pct = score / round.length;
+  $("finalMsg").textContent =
+    pct === 1 ? "Perfect score. Take a bow." :
+    pct >= 0.75 ? "Great work. You know this well." :
+    pct >= 0.5 ? "Good effort. Check the ones below, then try again." :
+    "Keep going. Read over the pages again, then try again.";
+  const list = $("missedList"); list.textContent = "";
+  missed.forEach(m => {
+    const li = document.createElement("li");
+    const s = document.createElement("strong"); s.innerHTML = fmt(m.q);
+    const a = document.createElement("span"); a.innerHTML = fmt("Answer: " + m.a + (m.why ? ". " + m.why : ""));
+    li.appendChild(s); li.appendChild(a); list.appendChild(li);
+  });
+  $("missedWrap").hidden = missed.length === 0;
+  $("againBtn").focus();
+}
+
+$("title").textContent = QUIZ.title;
+document.title = QUIZ.title;
+$("subtitle").textContent = QUIZ.subtitle || "";
+$("subtitle").hidden = !QUIZ.subtitle;
+$("introText").textContent = QUIZ.intro;
+const SECTIONS = [];
+QUIZ.questions.forEach(q => { if(!SECTIONS.includes(q.topic)) SECTIONS.push(q.topic); });
+const list = $("sectionList");
+SECTIONS.forEach((s, k) => {
+  const lab = document.createElement("label");
+  const box = document.createElement("input");
+  box.type = "checkbox"; box.checked = true; box.value = s; box.id = "sec" + k;
+  box.addEventListener("change", updateCount);
+  const txt = document.createElement("span"); txt.textContent = s;
+  const n = QUIZ.questions.filter(q => q.topic === s).length;
+  const sm = document.createElement("small"); sm.textContent = n + (n === 1 ? " question" : " questions");
+  lab.appendChild(box); lab.appendChild(txt); lab.appendChild(sm);
+  list.appendChild(lab);
+});
+function chosen(){ return Array.from(list.querySelectorAll("input:checked")).map(b => b.value); }
+function pool(){ const c = chosen(); return QUIZ.questions.filter(q => c.includes(q.topic)); }
+function updateCount(){
+  const n = pool().length;
+  $("pickCount").textContent = n ? n + " questions selected" : "No sections selected";
+  if(n) $("pickError").hidden = true;
+}
+$("allBtn").addEventListener("click", () => { list.querySelectorAll("input").forEach(b => b.checked = true); updateCount(); });
+$("noneBtn").addEventListener("click", () => { list.querySelectorAll("input").forEach(b => b.checked = false); updateCount(); });
+try { const want = new URLSearchParams(location.search).get("s"); if (want && SECTIONS.some(s => s.startsWith(want + " "))) list.querySelectorAll("input").forEach(b => b.checked = b.value.startsWith(want + " ")); } catch (e) {}
+updateCount();
+function tryStart(){
+  if(!pool().length){ $("pickError").hidden = false; return; }
+  start();
+}
+$("startBtn").addEventListener("click", tryStart);
+$("nameInput").addEventListener("keydown", e => { if(e.key === "Enter") tryStart(); });
+$("againBtn").addEventListener("click", start);
+$("changeBtn").addEventListener("click", () => { show("startScreen"); window.scrollTo({top:0}); });
+$("nextBtn").addEventListener("click", () => { i++; if(i < round.length) render(); else finish(); });
+$("hintBtn").addEventListener("click", () => { $("hint").hidden = false; $("hintBtn").hidden = true; });
+</script>
+<script data-goatcounter="https://mrgaffeymaths.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
