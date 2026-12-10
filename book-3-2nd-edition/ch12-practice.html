@@ -1,0 +1,1268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 12 Practice: Probability</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --ink:#1f1b0f; --muted:#5a5547; --band:#ffd84d; --bandInk:#1f1b0f;
+  --card:#fffbea; --line:#e6dfc4;
+  --opt:#ffffff; --optLine:#cfc6a3; --optHover:#fff3c4; --letter:#2f6fdb; --letterInk:#ffffff;
+  --good:#1d7a3e; --goodSoft:#e3f4e8; --bad:#b3261e; --badSoft:#fde7e5;
+  --focus:#1f55b8;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16150f; --ink:#f3efe2; --muted:#c4bda6; --band:#e8c02f;
+    --card:#222017; --line:#3a3726; --opt:#2a2719; --optLine:#4a4630; --optHover:#36321f;
+    --letter:#5b8ff0; --good:#7fd89b; --goodSoft:#17331f; --bad:#ff9a90; --badSoft:#3d1a18;
+    --focus:#9dbdff; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16150f; --ink:#f3efe2; --muted:#c4bda6; --band:#e8c02f;
+  --card:#222017; --line:#3a3726; --opt:#2a2719; --optLine:#4a4630; --optHover:#36321f;
+  --letter:#5b8ff0; --good:#7fd89b; --goodSoft:#17331f; --bad:#ff9a90; --badSoft:#3d1a18;
+  --focus:#9dbdff; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lexend','Segoe UI',Arial,sans-serif;font-size:18px;line-height:1.5}
+header{background:var(--band);color:var(--bandInk);padding:20px 20px 18px}
+.wrap{max-width:760px;margin:0 auto}
+.back{display:inline-block;margin-bottom:10px;color:var(--bandInk);font-size:16px;font-weight:500;text-decoration:none}
+.back:hover{text-decoration:underline}
+.backBtn{display:inline-block;margin:20px 0 0 12px;color:var(--ink);font-size:18px;font-weight:500}
+.nameError{margin:8px 0 0;color:var(--bad);font-weight:500}
+header h1{margin:0;font-size:clamp(24px,5vw,34px);font-weight:700;letter-spacing:-0.3px;line-height:1.2}
+.sub{margin:4px 0 0;font-size:16px;font-weight:500}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:500;font-size:16px}
+.bar{height:12px;background:rgba(31,27,15,.18);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar span{display:block;height:100%;width:0;background:var(--bandInk);border-radius:999px;transition:width .3s ease}
+main{padding:24px 20px 48px}
+[hidden]{display:none!important}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:28px 24px}
+.ask{margin:0;color:var(--muted);font-weight:500;font-size:16px}
+.question{margin:8px 0 0;font-size:clamp(22px,4.6vw,28px);font-weight:700;line-height:1.3}
+.hintBtn{margin-top:16px;background:none;border:2px solid var(--optLine);color:var(--ink);font:inherit;font-size:16px;font-weight:500;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.hint{margin:12px 0 0;font-size:17px;color:var(--muted)}
+.options{display:flex;flex-direction:column;gap:12px;margin-top:22px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:12px 16px;text-align:left;background:var(--opt);color:var(--ink);border:2px solid var(--optLine);border-radius:16px;font:inherit;font-size:19px;font-weight:500;cursor:pointer}
+.choice:hover:not(:disabled){background:var(--optHover)}
+.choice .letter{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--letter);color:var(--letterInk);font-weight:700;font-size:17px}
+.choice:disabled{cursor:default;opacity:.5}
+.choice.right{opacity:1;border:3px solid var(--good);background:var(--goodSoft)}
+.choice.right .letter{background:var(--good);color:var(--bg)}
+.choice.wrong{opacity:1;border:3px solid var(--bad);background:var(--badSoft)}
+.choice.wrong .letter{background:var(--bad);color:var(--bg)}
+.feedback{margin-top:18px;border-radius:16px;padding:16px 20px;font-size:18px}
+.feedback:empty{display:none}
+.feedback.good{background:var(--goodSoft);border:2px solid var(--good)}
+.feedback.bad{background:var(--badSoft);border:2px solid var(--bad)}
+.feedback b{display:block;font-size:20px;margin-bottom:4px}
+.primary{display:inline-block;margin-top:20px;background:var(--ink);color:var(--bg);border:none;border-radius:16px;font:inherit;font-size:20px;font-weight:700;padding:14px 28px;min-height:56px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.intro p{margin:0 0 12px}
+label{display:block;font-weight:500;margin:16px 0 6px}
+input[type=text]{width:100%;max-width:360px;font:inherit;padding:10px 14px;border:2px solid var(--optLine);border-radius:12px;background:var(--opt);color:var(--ink);min-height:48px}
+.who{margin:0;font-size:18px;font-weight:500}
+.score{font-size:clamp(48px,12vw,80px);font-weight:700;line-height:1;margin:8px 0}
+.missed{list-style:none;padding:0;margin:16px 0 0}
+.missed li{border-top:2px solid var(--line);padding:12px 0}
+.missed li span{display:block;font-size:16px;color:var(--muted)}
+@media (max-width:520px){.panel{padding:22px 18px}.choice{font-size:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.home{float:right}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;line-height:1.15}
+.fr>span{display:block;padding:0 .15em}.fr>span:first-child{border-bottom:2px solid currentColor}
+sup{font-size:.68em;line-height:0}sup:has(.fr){vertical-align:.75em}sup .fr{vertical-align:middle;font-size:.95em}sup .fr>span:first-child{border-bottom-width:1.5px}
+
+/* design v2 quiz */
+header{position:relative;overflow:hidden;background-color:#7a3fd1;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+header::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221040%22 height=%22180%22 viewBox=%220 0 1040 180%22%3E%3Ctext x=%2240%22 y=%2250%22 font-size=%2234%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%CF%80%3C/text%3E%3Ctext x=%22150%22 y=%22120%22 font-size=%2226%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%88%9Ax%3C/text%3E%3Ctext x=%22260%22 y=%2240%22 font-size=%2230%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3Ex%C2%B2%3C/text%3E%3Ctext x=%22330%22 y=%22150%22 font-size=%2240%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%88%91%3C/text%3E%3Ctext x=%22430%22 y=%2270%22 font-size=%2228%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%C3%B7%3C/text%3E%3Ctext x=%22520%22 y=%22140%22 font-size=%2232%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%CE%B8%3C/text%3E%3Ctext x=%22600%22 y=%2245%22 font-size=%2236%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%88%9E%3C/text%3E%3Ctext x=%22700%22 y=%22125%22 font-size=%2226%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%C2%BD%3C/text%3E%3Ctext x=%22780%22 y=%2260%22 font-size=%2230%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%E2%89%A0%3C/text%3E%3Ctext x=%22860%22 y=%22140%22 font-size=%2222%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3Ey=mx%2Bc%3C/text%3E%3Ctext x=%22930%22 y=%2255%22 font-size=%2230%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%25%3C/text%3E%3Ctext x=%22990%22 y=%22135%22 font-size=%2228%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 fill=%22white%22%3E%CE%94%3C/text%3E%3C/svg%3E") right center/auto 100% no-repeat;opacity:.14;pointer-events:none}
+header .wrap{position:relative;z-index:1}
+header .back{color:#fff}
+.bar{background:rgba(255,255,255,.3)}.bar span{background:#fff}
+.top::after,header::after{-webkit-mask:linear-gradient(90deg,transparent 35%,#000 75%);mask:linear-gradient(90deg,transparent 35%,#000 75%)}
+@media (max-width:640px){.top::after,header::after{opacity:.07}}
+
+.pick{border:2px solid var(--line);border-radius:16px;padding:12px 16px 14px;margin:8px 0 0;background:var(--opt)}
+.pick legend{font-weight:700;padding:0 6px}
+.pickBtns{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 8px}
+.pickBtns button{background:none;border:2px solid var(--optLine);color:var(--ink);font:inherit;font-size:15px;font-weight:500;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.pick label{display:flex;align-items:center;gap:12px;margin:0;padding:8px 4px;font-weight:500;font-size:17px;cursor:pointer;border-top:1px solid var(--line)}
+.pick label:first-of-type{border-top:none}
+.pick input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--letter)}
+.pick small{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
+.pickCount{margin:10px 0 0;font-weight:500}
+.optional{font-weight:400;color:var(--muted)}
+.ghost{display:inline-block;margin:20px 0 0 12px;background:none;border:2px solid var(--optLine);color:var(--ink);border-radius:16px;font:inherit;font-size:18px;font-weight:500;padding:12px 20px;min-height:52px;cursor:pointer}
+</style>
+</head>
+<body style="--accent:var(--y6)">
+<header>
+  <div class="wrap">
+    <a class="back" href="ch12.html">← Chapter 12</a>
+    <a class="back home" href="../index.html">🏠 Home</a>
+    <h1 id="title"></h1>
+    <p class="sub" id="subtitle"></p>
+    <div class="meta" id="meta" hidden>
+      <span id="count"></span>
+      <span id="tally"></span>
+    </div>
+    <div class="bar" id="barWrap" hidden><span id="bar"></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro" id="startScreen">
+    <div class="panel">
+      <p id="introText"></p>
+      <p>Pick the sections you want to practise, then press <strong>Start</strong>. If you’re stuck on a question, press <strong>Show a hint</strong>.</p>
+      <fieldset class="pick">
+        <legend>Choose sections</legend>
+        <div class="pickBtns"><button type="button" id="allBtn">Select all</button><button type="button" id="noneBtn">Clear all</button></div>
+        <div id="sectionList"></div>
+      </fieldset>
+      <p class="pickCount" id="pickCount" aria-live="polite"></p>
+      <p class="nameError" id="pickError" role="alert" hidden>Tick at least one section to start.</p>
+      <label for="nameInput">Your name <span class="optional">(optional)</span></label>
+      <input type="text" id="nameInput" autocomplete="off">
+      <br>
+      <button class="primary" id="startBtn">Start</button>
+    </div>
+  </section>
+
+  <section id="quizScreen" hidden>
+    <div class="panel">
+      <p class="ask" id="topic"></p>
+      <p class="question" id="question"></p>
+      <button class="hintBtn" id="hintBtn">Show a hint</button>
+      <p class="hint" id="hint" hidden></p>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <button class="primary" id="nextBtn" hidden>Next question</button>
+    </div>
+  </section>
+
+  <section id="endScreen" hidden>
+    <div class="panel">
+      <p class="who" id="who"></p>
+      <p class="ask">Your score</p>
+      <p class="score" id="finalScore"></p>
+      <p id="finalMsg"></p>
+      <div id="missedWrap">
+        <p><strong>Have another look at these:</strong></p>
+        <ul class="missed" id="missedList"></ul>
+      </div>
+      <button class="primary" id="againBtn">Try again</button>
+      <button class="ghost" id="changeBtn">Change sections</button>
+      <a class="backBtn" href="ch12.html">Back to Chapter 12</a>
+    </div>
+  </section>
+</main>
+
+<script>
+const QUIZ = {
+ "title": "Chapter 12 Practice: Probability",
+ "subtitle": "Active Maths 3, Chapter 12",
+ "intro": "69 questions based on the exercises in Chapter 12, across 8 sections. Do them all, or pick the sections you’re working on.",
+ "questions": [
+  {
+   "topic": "12.1 Introducing probability",
+   "q": "Flipping a coin once is an example of a…",
+   "options": [
+    "trial",
+    "sample space",
+    "event",
+    "outcome"
+   ],
+   "answer": 0,
+   "hint": "It’s the act of doing the experiment.",
+   "why": "A trial is the act of doing an experiment in probability."
+  },
+  {
+   "topic": "12.1 Introducing probability",
+   "q": "The sample space for rolling a die is…",
+   "options": [
+    "{1, 2, 3, 4, 5, 6}",
+    "{6}",
+    "{1, 6}",
+    "{even, odd}"
+   ],
+   "answer": 0,
+   "hint": "It lists every possible outcome.",
+   "why": "The sample space is the set of all possible outcomes."
+  },
+  {
+   "topic": "12.1 Introducing probability",
+   "q": "Rolling a 7 on a single throw of a normal die is…",
+   "options": [
+    "impossible",
+    "unlikely",
+    "evens",
+    "certain"
+   ],
+   "answer": 0,
+   "hint": "Which numbers are on a die?",
+   "why": "A normal die only goes up to 6, so a 7 is impossible: probability 0."
+  },
+  {
+   "topic": "12.1 Introducing probability",
+   "q": "A card from a standard pack will be red. How likely is that?",
+   "options": [
+    "Evens",
+    "Unlikely",
+    "Likely",
+    "Certain"
+   ],
+   "answer": 0,
+   "hint": "Half the cards are red.",
+   "why": "26 of the 52 cards are red: an even chance, ½."
+  },
+  {
+   "topic": "12.1 Introducing probability",
+   "q": "“The probability of rain today is 1.5.” What’s wrong with this?",
+   "options": [
+    "Probabilities can’t be greater than 1",
+    "It should be a percentage",
+    "Rain can’t be predicted",
+    "It should be 0.15"
+   ],
+   "answer": 0,
+   "hint": "What is the biggest value a probability can be?",
+   "why": "Probabilities go from 0 (impossible) to 1 (certain)."
+  },
+  {
+   "topic": "12.1 Introducing probability",
+   "q": "The probabilities of all the outcomes of an experiment always add up to…",
+   "options": [
+    "1",
+    "0",
+    "100",
+    "½"
+   ],
+   "answer": 0,
+   "hint": "Something must happen.",
+   "why": "All the outcomes together are certain, so their probabilities add to 1."
+  },
+  {
+   "topic": "12.2 Relative frequency and fairness",
+   "q": "A coin is flipped 1,000 times and lands on tails 450 times. What is the relative frequency of a tail?",
+   "options": [
+    "0.45",
+    "0.5",
+    "450",
+    "0.55"
+   ],
+   "answer": 0,
+   "hint": "Times it happened ÷ total trials.",
+   "why": "450 ÷ 1,000 = 0.45, or 45%."
+  },
+  {
+   "topic": "12.2 Relative frequency and fairness",
+   "q": "A deli sells 75 lunches, 10 of them vegetarian. What is the relative frequency of a non-vegetarian lunch?",
+   "options": [
+    "13/15",
+    "2/15",
+    "10/75",
+    "65"
+   ],
+   "answer": 0,
+   "hint": "How many were not vegetarian?",
+   "why": "65 ÷ 75 = 13/15."
+  },
+  {
+   "topic": "12.2 Relative frequency and fairness",
+   "q": "As the number of trials increases, the relative frequency…",
+   "options": [
+    "gets closer to the theoretical probability",
+    "gets further from the theoretical probability",
+    "always equals ½",
+    "stays exactly the same"
+   ],
+   "answer": 0,
+   "hint": "Think of Mick rolling his die 60 times.",
+   "why": "With more trials, relative frequency tends towards the theoretical probability."
+  },
+  {
+   "topic": "12.2 Relative frequency and fairness",
+   "q": "A fair die is rolled 900 times. How many 1s would you expect?",
+   "options": [
+    "150",
+    "900",
+    "6",
+    "100"
+   ],
+   "answer": 0,
+   "hint": "Expected frequency = trials × probability.",
+   "why": "900 × 1/6 = 150."
+  },
+  {
+   "topic": "12.2 Relative frequency and fairness",
+   "q": "A spinner showed red 75 times in 500 spins. How many reds would you expect in 1,000 spins?",
+   "options": [
+    "150",
+    "75",
+    "500",
+    "250"
+   ],
+   "answer": 0,
+   "hint": "Twice as many spins…",
+   "why": "The relative frequency is 75/500 = 0.15, and 0.15 × 1,000 = 150."
+  },
+  {
+   "topic": "12.2 Relative frequency and fairness",
+   "q": "A card is drawn and replaced 260 times. How many picture cards would you expect?",
+   "options": [
+    "60",
+    "12",
+    "20",
+    "130"
+   ],
+   "answer": 0,
+   "hint": "There are 12 picture cards in 52.",
+   "why": "260 × 12/52 = 60."
+  },
+  {
+   "topic": "12.2 Relative frequency and fairness",
+   "q": "A game is won by rolling 1, 3, 5 or 6 on a die. Is it fair?",
+   "options": [
+    "No: you win 4 out of 6 times",
+    "Yes: it uses a fair die",
+    "Yes: there are two outcomes, win or lose",
+    "No: you can never win"
+   ],
+   "answer": 0,
+   "hint": "Is winning as likely as losing?",
+   "why": "P(win) = 4/6, which is not ½, so it isn’t a fair game."
+  },
+  {
+   "topic": "12.2 Relative frequency and fairness",
+   "q": "A spinner with sectors 1 to 5 lands on 2 forty-five times in 120 spins. Is it fair?",
+   "options": [
+    "No: 0.375 is far from 1/5 = 0.2",
+    "Yes: 45 is less than 120",
+    "Yes: every sector was landed on",
+    "You can’t tell from 120 spins"
+   ],
+   "answer": 0,
+   "hint": "Compare the relative frequency with 1/5.",
+   "why": "45 ÷ 120 = 0.375, much higher than the 0.2 a fair spinner would give."
+  },
+  {
+   "topic": "12.2 Relative frequency and fairness",
+   "q": "Phone model B: 367 returned out of 7,320 sold. The shop drops any model over 5%. Is B dropped?",
+   "options": [
+    "Yes: 5.01% is over 5%",
+    "No: 367 is a small number",
+    "No: it’s under 5%",
+    "Yes: more than 300 were returned"
+   ],
+   "answer": 0,
+   "hint": "367 ÷ 7,320 × 100.",
+   "why": "367 ÷ 7,320 ≈ 5.01%, which is just over 5%."
+  },
+  {
+   "topic": "12.2 Relative frequency and fairness",
+   "q": "Mark picked 120 discs and Gayle picked 37. Whose relative frequencies are more reliable?",
+   "options": [
+    "Mark’s, because he did more trials",
+    "Gayle’s, because she did fewer",
+    "Both are equally reliable",
+    "Neither, because the discs were replaced"
+   ],
+   "answer": 0,
+   "hint": "More trials…",
+   "why": "More trials give a better estimate of the theoretical probability."
+  },
+  {
+   "topic": "12.3 Theoretical probability",
+   "q": "A bag has 5 red and 10 blue marbles. What is P(blue)?",
+   "options": [
+    "2/3",
+    "1/3",
+    "10/5",
+    "1/2"
+   ],
+   "answer": 0,
+   "hint": "10 blue out of 15 marbles.",
+   "why": "10/15 = 2/3. Always simplify."
+  },
+  {
+   "topic": "12.3 Theoretical probability",
+   "q": "A card is drawn from a standard pack. What is P(picture card)?",
+   "options": [
+    "3/13",
+    "1/13",
+    "12/13",
+    "1/4"
+   ],
+   "answer": 0,
+   "hint": "Jack, Queen and King in each of 4 suits.",
+   "why": "12/52 = 3/13."
+  },
+  {
+   "topic": "12.3 Theoretical probability",
+   "q": "A card is picked from the red cards only. What is P(King)?",
+   "options": [
+    "1/13",
+    "1/26",
+    "2/52",
+    "1/4"
+   ],
+   "answer": 0,
+   "hint": "The sample space is just the 26 red cards.",
+   "why": "There are 2 red Kings out of 26 red cards: 2/26 = 1/13."
+  },
+  {
+   "topic": "12.3 Theoretical probability",
+   "q": "P(rain tomorrow in Athlone) = 0.75. What is P(no rain)?",
+   "options": [
+    "0.25",
+    "0.75",
+    "1.75",
+    "0.5"
+   ],
+   "answer": 0,
+   "hint": "P(not event) = 1 − P(event).",
+   "why": "1 − 0.75 = 0.25."
+  },
+  {
+   "topic": "12.3 Theoretical probability",
+   "q": "15 white, 6 black and 4 blue marbles. What is P(not blue), as a percentage?",
+   "options": [
+    "84%",
+    "16%",
+    "60%",
+    "40%"
+   ],
+   "answer": 0,
+   "hint": "21 of the 25 marbles are not blue.",
+   "why": "21 ÷ 25 = 84%."
+  },
+  {
+   "topic": "12.3 Theoretical probability",
+   "q": "A spinner has 20 equal sectors numbered 1 to 20. What is P(prime number)?",
+   "options": [
+    "2/5",
+    "1/2",
+    "9/20",
+    "1/4"
+   ],
+   "answer": 0,
+   "hint": "The primes are 2, 3, 5, 7, 11, 13, 17 and 19.",
+   "why": "8 primes out of 20: 8/20 = 2/5. (1 is not prime.)"
+  },
+  {
+   "topic": "12.3 Theoretical probability",
+   "q": "Scrabble tiles P, A, R, A, L, L, E, L. What is P(vowel)?",
+   "options": [
+    "3/8",
+    "1/4",
+    "1/2",
+    "2/8"
+   ],
+   "answer": 0,
+   "hint": "Count the A, A, E.",
+   "why": "3 vowels out of 8 tiles: 3/8."
+  },
+  {
+   "topic": "12.3 Theoretical probability",
+   "q": "A drop of water lands on a 0.5 m × 1 m counter with a bowl of radius 10 cm. What is P(lands in the bowl)?",
+   "options": [
+    "0.06",
+    "0.6",
+    "0.1",
+    "0.02"
+   ],
+   "answer": 0,
+   "hint": "Area of the bowl ÷ area of the counter, in the same units.",
+   "why": "π(10)² ≈ 314 cm² and the counter is 5,000 cm², so 314 ÷ 5,000 ≈ 0.06."
+  },
+  {
+   "topic": "12.4 Set theory and probability",
+   "q": "Mutually exclusive events are events that…",
+   "options": [
+    "cannot happen at the same time",
+    "always happen together",
+    "are independent",
+    "have a probability of 1"
+   ],
+   "answer": 0,
+   "hint": "Their intersection is empty.",
+   "why": "Mutually exclusive events have no outcomes in common."
+  },
+  {
+   "topic": "12.4 Set theory and probability",
+   "q": "Which pair of events is mutually exclusive?",
+   "options": [
+    "Picking a Spade and picking a Heart",
+    "Picking a King and picking a Diamond",
+    "Rolling an odd number and rolling a prime",
+    "Picking a red top and a cotton top"
+   ],
+   "answer": 0,
+   "hint": "Can one card be both?",
+   "why": "No card is both a Spade and a Heart. The King of Diamonds is both a King and a Diamond."
+  },
+  {
+   "topic": "12.4 Set theory and probability",
+   "q": "For mutually exclusive events, P(A or B) =…",
+   "options": [
+    "P(A) + P(B)",
+    "P(A) × P(B)",
+    "P(A) − P(B)",
+    "1 − P(A)"
+   ],
+   "answer": 0,
+   "hint": "OR means add.",
+   "why": "With no overlap, just add the probabilities."
+  },
+  {
+   "topic": "12.4 Set theory and probability",
+   "q": "What is P(King or Queen) from a standard pack?",
+   "options": [
+    "2/13",
+    "1/13",
+    "8/13",
+    "1/169"
+   ],
+   "answer": 0,
+   "hint": "4 Kings + 4 Queens.",
+   "why": "8/52 = 2/13. They are mutually exclusive, so just add."
+  },
+  {
+   "topic": "12.4 Set theory and probability",
+   "q": "What is P(King or Club) from a standard pack?",
+   "options": [
+    "4/13",
+    "17/52",
+    "1/52",
+    "5/13"
+   ],
+   "answer": 0,
+   "hint": "Don’t count the King of Clubs twice.",
+   "why": "4/52 + 13/52 − 1/52 = 16/52 = 4/13."
+  },
+  {
+   "topic": "12.4 Set theory and probability",
+   "q": "For events that are not mutually exclusive, P(A or B) =…",
+   "options": [
+    "P(A) + P(B) − P(A and B)",
+    "P(A) + P(B)",
+    "P(A) × P(B)",
+    "P(A) + P(B) + P(A and B)"
+   ],
+   "answer": 0,
+   "hint": "Avoid double counting.",
+   "why": "Subtract the overlap so it isn’t counted twice."
+  },
+  {
+   "topic": "12.4 Set theory and probability",
+   "q": "P(dog) = 0.6, P(cat) = 0.3, P(neither) = 0.35. What is P(cat and dog)?",
+   "options": [
+    "0.25",
+    "0.18",
+    "0.05",
+    "0.9"
+   ],
+   "answer": 0,
+   "hint": "0.6 + 0.3 + 0.35 is more than 1. The extra is the overlap.",
+   "why": "0.6 + 0.3 + 0.35 = 1.25, and 1.25 − 1 = 0.25."
+  },
+  {
+   "topic": "12.4 Set theory and probability",
+   "q": "Of 30 students, 16 watched a film, 10 a documentary and 3 both. What is P(film or documentary)?",
+   "options": [
+    "23/30",
+    "26/30",
+    "29/30",
+    "3/30"
+   ],
+   "answer": 0,
+   "hint": "16 + 10 − 3.",
+   "why": "23 watched at least one: 23/30."
+  },
+  {
+   "topic": "12.4 Set theory and probability",
+   "q": "Of 100 students, 60 own a Casio, 45 a Sharp and 20 both. How many own neither?",
+   "options": [
+    "15",
+    "35",
+    "5",
+    "20"
+   ],
+   "answer": 0,
+   "hint": "First find how many own at least one: 60 + 45 − 20.",
+   "why": "85 own at least one, so 100 − 85 = 15 own neither."
+  },
+  {
+   "topic": "12.4 Set theory and probability",
+   "q": "Of 40 students, 14 take Music, 29 take Chemistry and 5 take both. What is P(Chemistry only)?",
+   "options": [
+    "3/5",
+    "29/40",
+    "1/8",
+    "19/20"
+   ],
+   "answer": 0,
+   "hint": "Chemistry only = 29 − 5.",
+   "why": "24 out of 40 = 3/5."
+  },
+  {
+   "topic": "12.5 Combined events",
+   "q": "Two dice are thrown and the scores added. What is P(total of 7)?",
+   "options": [
+    "1/6",
+    "1/12",
+    "7/36",
+    "1/36"
+   ],
+   "answer": 0,
+   "hint": "Count the 7s in the two-way table.",
+   "why": "There are 6 ways to make 7 out of 36: 6/36 = 1/6."
+  },
+  {
+   "topic": "12.5 Combined events",
+   "q": "Two dice: what is P(total less than 5)?",
+   "options": [
+    "1/6",
+    "1/9",
+    "5/36",
+    "1/4"
+   ],
+   "answer": 0,
+   "hint": "Totals of 2, 3 or 4.",
+   "why": "1 + 2 + 3 = 6 outcomes, and 6/36 = 1/6."
+  },
+  {
+   "topic": "12.5 Combined events",
+   "q": "Two dice: what is P(total is 5)?",
+   "options": [
+    "1/9",
+    "1/6",
+    "5/36",
+    "1/12"
+   ],
+   "answer": 0,
+   "hint": "1+4, 2+3, 3+2, 4+1.",
+   "why": "4 outcomes out of 36 = 1/9."
+  },
+  {
+   "topic": "12.5 Combined events",
+   "q": "A spinner (half red, half green) is spun three times. What is P(red and two greens in any order)?",
+   "options": [
+    "3/8",
+    "1/8",
+    "1/2",
+    "7/8"
+   ],
+   "answer": 0,
+   "hint": "RGG, GRG, GGR.",
+   "why": "3 of the 8 equally likely outcomes: 3/8."
+  },
+  {
+   "topic": "12.5 Combined events",
+   "q": "Same spinner, three spins: what is P(at least one green)?",
+   "options": [
+    "7/8",
+    "1/8",
+    "3/8",
+    "1/2"
+   ],
+   "answer": 0,
+   "hint": "P(at least one) = 1 − P(none).",
+   "why": "1 − P(all red) = 1 − 1/8 = 7/8."
+  },
+  {
+   "topic": "12.5 Combined events",
+   "q": "A coin is flipped and a die is rolled. What is P(tail and even number)?",
+   "options": [
+    "1/4",
+    "1/2",
+    "1/12",
+    "3/12"
+   ],
+   "answer": 0,
+   "hint": "Use a two-way table: 12 outcomes.",
+   "why": "T2, T4, T6 = 3 outcomes out of 12 = 1/4."
+  },
+  {
+   "topic": "12.5 Combined events",
+   "q": "Two dice: second score subtracted from the first. What is P(negative answer)?",
+   "options": [
+    "5/12",
+    "1/2",
+    "1/6",
+    "7/12"
+   ],
+   "answer": 0,
+   "hint": "The first die must be smaller.",
+   "why": "15 of the 36 outcomes are negative: 15/36 = 5/12."
+  },
+  {
+   "topic": "12.5 Combined events",
+   "q": "A 4-sided die and a 6-sided die are rolled and the scores multiplied. What is P(even product)?",
+   "options": [
+    "3/4",
+    "1/2",
+    "1/4",
+    "2/3"
+   ],
+   "answer": 0,
+   "hint": "It’s odd only if both are odd.",
+   "why": "P(odd) = 2/4 × 3/6 = 1/4, so P(even) = 3/4."
+  },
+  {
+   "topic": "12.6 AND/OR: multiple events",
+   "q": "For independent events, P(A and B) =…",
+   "options": [
+    "P(A) × P(B)",
+    "P(A) + P(B)",
+    "P(A) − P(B)",
+    "P(A) ÷ P(B)"
+   ],
+   "answer": 0,
+   "hint": "AND means multiply.",
+   "why": "If A doesn’t affect B, multiply the probabilities."
+  },
+  {
+   "topic": "12.6 AND/OR: multiple events",
+   "q": "A die is rolled twice. What is P(1 both times)?",
+   "options": [
+    "1/36",
+    "1/6",
+    "1/3",
+    "2/6"
+   ],
+   "answer": 0,
+   "hint": "1/6 AND 1/6.",
+   "why": "1/6 × 1/6 = 1/36."
+  },
+  {
+   "topic": "12.6 AND/OR: multiple events",
+   "q": "6 blue, 9 yellow marbles, picked twice with replacement. What is P(blue then yellow)?",
+   "options": [
+    "0.24",
+    "0.48",
+    "0.16",
+    "0.6"
+   ],
+   "answer": 0,
+   "hint": "0.4 × 0.6.",
+   "why": "P(B) = 0.4 and P(Y) = 0.6, so 0.4 × 0.6 = 0.24."
+  },
+  {
+   "topic": "12.6 AND/OR: multiple events",
+   "q": "Same marbles: what is P(one blue and one yellow, in any order)?",
+   "options": [
+    "0.48",
+    "0.24",
+    "0.52",
+    "1"
+   ],
+   "answer": 0,
+   "hint": "BY or YB: add them.",
+   "why": "0.24 + 0.24 = 0.48."
+  },
+  {
+   "topic": "12.6 AND/OR: multiple events",
+   "q": "Same marbles: what is P(at least one blue)?",
+   "options": [
+    "0.64",
+    "0.16",
+    "0.4",
+    "0.36"
+   ],
+   "answer": 0,
+   "hint": "1 − P(no blue).",
+   "why": "1 − 0.6 × 0.6 = 1 − 0.36 = 0.64."
+  },
+  {
+   "topic": "12.6 AND/OR: multiple events",
+   "q": "Two cards, with replacement. What is P(King and a Club, in any order)?",
+   "options": [
+    "1/26",
+    "1/52",
+    "17/52",
+    "1/169"
+   ],
+   "answer": 0,
+   "hint": "King then Club, OR Club then King.",
+   "why": "(4/52 × 13/52) + (13/52 × 4/52) = 1/52 + 1/52 = 1/26."
+  },
+  {
+   "topic": "12.6 AND/OR: multiple events",
+   "q": "A snooker player wins match 1 with probability 0.35 and match 2 with 0.25. What is P(wins at least one)?",
+   "options": [
+    "0.5125",
+    "0.6",
+    "0.0875",
+    "0.4875"
+   ],
+   "answer": 0,
+   "hint": "1 − P(loses both) = 1 − 0.65 × 0.75.",
+   "why": "1 − 0.4875 = 0.5125."
+  },
+  {
+   "topic": "12.6 AND/OR: multiple events",
+   "q": "Zoe passes exam 1 with probability 0.8, then exam 2 with 0.9 if she passed. What is P(passes both)?",
+   "options": [
+    "0.72",
+    "0.8",
+    "0.9",
+    "1.7"
+   ],
+   "answer": 0,
+   "hint": "Follow the tree: 0.8 AND 0.9.",
+   "why": "0.8 × 0.9 = 0.72."
+  },
+  {
+   "topic": "12.6 AND/OR: multiple events",
+   "q": "Two people: what is P(born in the same month)?",
+   "options": [
+    "1/12",
+    "1/144",
+    "11/12",
+    "2/12"
+   ],
+   "answer": 0,
+   "hint": "The first person can be any month. Then the second must match.",
+   "why": "Whatever month the first person has, the second matches with probability 1/12."
+  },
+  {
+   "topic": "12.6 AND/OR: multiple events",
+   "q": "Chloe is on time with 0.9, Siobhan 0.8, Ayesha 0.7. What is P(all three on time)?",
+   "options": [
+    "50.4%",
+    "80%",
+    "2.4%",
+    "0.6%"
+   ],
+   "answer": 0,
+   "hint": "Multiply the three.",
+   "why": "0.9 × 0.8 × 0.7 = 0.504 = 50.4%."
+  },
+  {
+   "topic": "12.7 Bernoulli trials",
+   "q": "Which of these is a Bernoulli trial?",
+   "options": [
+    "Rolling a die 100 times and counting the 5s",
+    "Asking if people like, dislike or have no opinion on a tea",
+    "Penalties where the chance of missing increases each kick",
+    "Surveying people’s favourite colour"
+   ],
+   "answer": 0,
+   "hint": "Two outcomes, fixed probability, independent trials.",
+   "why": "Each roll is a 5 (success) or not, with the same 1/6 each time."
+  },
+  {
+   "topic": "12.7 Bernoulli trials",
+   "q": "7 blue and 3 yellow marbles, replaced after each go. A yellow wins. What is P(win on the second go)?",
+   "options": [
+    "21%",
+    "30%",
+    "9%",
+    "14.7%"
+   ],
+   "answer": 0,
+   "hint": "Blue first, then yellow.",
+   "why": "0.7 × 0.3 = 0.21 = 21%."
+  },
+  {
+   "topic": "12.7 Bernoulli trials",
+   "q": "Same game: what is P(win on the third go)?",
+   "options": [
+    "14.7%",
+    "21%",
+    "2.7%",
+    "30%"
+   ],
+   "answer": 0,
+   "hint": "Blue, blue, yellow.",
+   "why": "0.7 × 0.7 × 0.3 = 0.147 = 14.7%."
+  },
+  {
+   "topic": "12.7 Bernoulli trials",
+   "q": "A red light has probability 1/5. What is P(first red at the second set of lights)?",
+   "options": [
+    "4/25",
+    "1/25",
+    "1/5",
+    "2/5"
+   ],
+   "answer": 0,
+   "hint": "Not red, then red.",
+   "why": "4/5 × 1/5 = 4/25."
+  },
+  {
+   "topic": "12.7 Bernoulli trials",
+   "q": "Same lights, three sets: what is P(exactly two reds)?",
+   "options": [
+    "12/125",
+    "4/125",
+    "1/125",
+    "8/125"
+   ],
+   "answer": 0,
+   "hint": "RRF, RFR or FRR.",
+   "why": "Each has probability 4/125, and there are three ways: 12/125."
+  },
+  {
+   "topic": "12.7 Bernoulli trials",
+   "q": "A die is rolled up to three times, and a 5 wins. What is P(no win)?",
+   "options": [
+    "125/216",
+    "1/216",
+    "25/216",
+    "5/6"
+   ],
+   "answer": 0,
+   "hint": "Not 5, not 5, not 5.",
+   "why": "(5/6)³ = 125/216."
+  },
+  {
+   "topic": "12.7 Bernoulli trials",
+   "q": "A die is rolled three times. What is P(exactly one six)?",
+   "options": [
+    "25/72",
+    "1/6",
+    "1/216",
+    "75/72"
+   ],
+   "answer": 0,
+   "hint": "Three positions for the six.",
+   "why": "3 × 1/6 × 5/6 × 5/6 = 75/216 = 25/72."
+  },
+  {
+   "topic": "12.7 Bernoulli trials",
+   "q": "Kevin scores a penalty with probability 3/4. What is P(scores exactly twice in three)?",
+   "options": [
+    "27/64",
+    "9/16",
+    "9/64",
+    "3/4"
+   ],
+   "answer": 0,
+   "hint": "Three orders: SSM, SMS, MSS.",
+   "why": "3 × (3/4)² × 1/4 = 27/64."
+  },
+  {
+   "topic": "12.7 Bernoulli trials",
+   "q": "An archer hits with probability 0.6. What is P(first hit on her third arrow)?",
+   "options": [
+    "0.096",
+    "0.216",
+    "0.064",
+    "0.144"
+   ],
+   "answer": 0,
+   "hint": "Miss, miss, hit.",
+   "why": "0.4 × 0.4 × 0.6 = 0.096."
+  },
+  {
+   "topic": "12.8 Expected value",
+   "q": "The expected value E(x) is found by…",
+   "options": [
+    "adding each outcome × its probability",
+    "adding all the outcomes",
+    "picking the most likely outcome",
+    "multiplying all the probabilities"
+   ],
+   "answer": 0,
+   "hint": "E(x) = Σ x·P(x).",
+   "why": "Multiply each outcome by its probability, then add."
+  },
+  {
+   "topic": "12.8 Expected value",
+   "q": "A spinner pays €2 (½), €4 (¼) or €6 (¼). It costs €5 to play. What is the expected value?",
+   "options": [
+    "−€1.50",
+    "€3.50",
+    "€1.50",
+    "−€3.50"
+   ],
+   "answer": 0,
+   "hint": "Expected return is €3.50. Then subtract the cost.",
+   "why": "2(½) + 4(¼) + 6(¼) = 3.50, and 3.50 − 5 = −€1.50. A bad bet."
+  },
+  {
+   "topic": "12.8 Expected value",
+   "q": "What is the expected value of rolling a fair die?",
+   "options": [
+    "3.5",
+    "3",
+    "6",
+    "21"
+   ],
+   "answer": 0,
+   "hint": "(1 + 2 + 3 + 4 + 5 + 6) ÷ 6.",
+   "why": "21 ÷ 6 = 3.5. The expected value doesn’t have to be an actual outcome."
+  },
+  {
+   "topic": "12.8 Expected value",
+   "q": "A bet is fair if its expected value is…",
+   "options": [
+    "0",
+    "positive",
+    "negative",
+    "1"
+   ],
+   "answer": 0,
+   "hint": "Fair means you neither win nor lose on average.",
+   "why": "E(x) = 0: fair. Positive: good bet. Negative: bad bet."
+  },
+  {
+   "topic": "12.8 Expected value",
+   "q": "A spinner with three equal sectors pays €6, €3 or €12. What is the expected value?",
+   "options": [
+    "€7",
+    "€21",
+    "€6",
+    "€12"
+   ],
+   "answer": 0,
+   "hint": "Each has probability 1/3.",
+   "why": "(6 + 3 + 12) ÷ 3 = €7."
+  },
+  {
+   "topic": "12.8 Expected value",
+   "q": "Roll a die: lose the amount if odd, gain it if even. What is the expected value?",
+   "options": [
+    "€0.50",
+    "€0",
+    "€3.50",
+    "−€0.50"
+   ],
+   "answer": 0,
+   "hint": "(−1 + 2 − 3 + 4 − 5 + 6) ÷ 6.",
+   "why": "3 ÷ 6 = €0.50, so it is a good bet, not a fair one."
+  },
+  {
+   "topic": "12.8 Expected value",
+   "q": "A biased die has expected value 2.9. It costs €3 to play and you win the number shown. Average result?",
+   "options": [
+    "Lose €0.10 per game",
+    "Win €0.50 per game",
+    "Win €0.10 per game",
+    "Break even"
+   ],
+   "answer": 0,
+   "hint": "2.9 − 3.",
+   "why": "You expect to lose 10 cent a game. With a fair die (3.5), you’d win 50 cent."
+  },
+  {
+   "topic": "12.8 Expected value",
+   "q": "A 40-year-old has P(claim) = 0.07 at €3,900 a claim. What premium gives a surplus of €175?",
+   "options": [
+    "€448",
+    "€273",
+    "€175",
+    "€4,075"
+   ],
+   "answer": 0,
+   "hint": "Expected cost of claims, plus €175.",
+   "why": "0.07 × 3,900 = €273, and 273 + 175 = €448."
+  }
+ ]
+};
+
+function fmt(raw){
+  const S1="\u0001",S2="\u0002",S3="\u0003",P1="\u0004",P2="\u0005";
+  let s=String(raw).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  s=s.replace(/\bm\/s\b/g,"m∕s").replace(/AND\/OR/g,"AND∕OR");
+  const RUN=/[A-Za-z0-9√π.,²³⁴⁵⁶⁷⁸⁹⁰¹ˣᵗⁿ⁻∛]/;
+  const OPEN={"(":")","[":"]"}, CLOSE={")":"(","]":"["};
+  function fwdGroup(t,i){let d=0;for(let k=i;k<t.length;k++){if(OPEN[t[k]])d++;else if(CLOSE[t[k]]){d--;if(!d)return k;}}return -1;}
+  function backGroup(t,i){let d=0;for(let k=i;k>=0;k--){if(CLOSE[t[k]])d++;else if(OPEN[t[k]]){d--;if(!d)return k;}}return -1;}
+  // powers: ^(group) or ^token
+  let out="";
+  for(let i=0;i<s.length;i++){
+    if(s[i]==="^"){
+      if(s[i+1]==="("){const e=fwdGroup(s,i+1);if(e>0){out+=P1+s.slice(i+2,e)+P2;i=e;continue;}}
+      let j=i+1;while(j<s.length&&/[A-Za-z0-9−]/.test(s[j]))j++;
+      if(j>i+1){out+=P1+s.slice(i+1,j)+P2;i=j-1;continue;}
+    }
+    out+=s[i];
+  }
+  s=out;
+  function strip(t){if(OPEN[t[0]]&&fwdGroup(t,0)===t.length-1)return t.slice(1,-1);return t;}
+  // fractions
+  for(let guard=0;guard<50;guard++){
+    let idx=-1;
+    for(let i=0;i<s.length;i++){if(s[i]==="/"){idx=i;break;}}
+    if(idx<0)break;
+    // numerator
+    let a=idx-1;
+    while(a>=0&&/[²³⁴⁵⁶⁷⁸⁹⁰¹]/.test(s[a]))a--;
+    if(a>=0&&s[a]===P2){a=s.lastIndexOf(P1,a)-1;}
+    if(a>=0&&CLOSE[s[a]]){a=backGroup(s,a)-1;}
+    while(a>=0&&RUN.test(s[a]))a--;
+    a++;
+    // denominator
+    let b=idx+1;
+    if(s[b]==="√"&&OPEN[s[b+1]])b++;
+    if(OPEN[s[b]]){const e=fwdGroup(s,b);b=e>0?e+1:b;}
+    else{while(b<s.length&&RUN.test(s[b]))b++;while(b>idx+1&&/[.,]/.test(s[b-1]))b--;}
+    while(b<s.length&&/[²³⁴⁵⁶⁷⁸⁹⁰¹]/.test(s[b]))b++;
+    if(s[b]===P1){b=s.indexOf(P2,b)+1;}
+    const num=s.slice(a,idx),den=s.slice(idx+1,b);
+    if(!num||!den||a<0){s=s.slice(0,idx)+"∕"+s.slice(idx+1);continue;}
+    s=s.slice(0,a)+S1+strip(num)+S2+strip(den)+S3+s.slice(b);
+  }
+  return s.replace(/∕/g,"/").split(S1).join('<span class="fr"><span>').split(S2).join('</span><span>').split(S3).join('</span></span>')
+          .split(P1).join("<sup>").split(P2).join("</sup>");
+}
+const $ = id => document.getElementById(id);
+const LETTERS = ["A","B","C","D","E","F"];
+let round = [], i = 0, score = 0, missed = [], answered = false;
+
+function shuffle(arr){
+  for(let k = arr.length - 1; k > 0; k--){
+    const j = Math.floor(Math.random() * (k + 1));
+    [arr[k], arr[j]] = [arr[j], arr[k]];
+  }
+  return arr;
+}
+function show(id){
+  ["startScreen","quizScreen","endScreen"].forEach(s => $(s).hidden = (s !== id));
+  const inQuiz = id === "quizScreen";
+  $("meta").hidden = !inQuiz;
+  $("barWrap").hidden = !inQuiz;
+}
+function prepare(q){
+  const opts = q.options.map((text, idx) => ({text, correct: idx === q.answer}));
+  return Object.assign({}, q, {opts: q.keepOrder ? opts : shuffle(opts)});
+}
+function start(){
+  round = shuffle(pool()).map(prepare);
+  i = 0; score = 0; missed = [];
+  show("quizScreen");
+  render();
+}
+function render(){
+  answered = false;
+  const q = round[i];
+  $("topic").innerHTML = fmt(q.topic || "Question");
+  $("question").innerHTML = fmt(q.q);
+  $("count").textContent = "Question " + (i + 1) + " of " + round.length;
+  $("tally").textContent = "Score: " + score;
+  $("bar").style.width = (i / round.length * 100) + "%";
+  $("hint").innerHTML = fmt(q.hint || "");
+  $("hint").hidden = true;
+  $("hintBtn").hidden = !q.hint;
+  const fb = $("feedback"); fb.className = "feedback"; fb.textContent = "";
+  $("nextBtn").hidden = true;
+  const box = $("options"); box.textContent = "";
+  q.opts.forEach((o, idx) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    const l = document.createElement("span"); l.className = "letter"; l.textContent = LETTERS[idx];
+    const t = document.createElement("span"); t.innerHTML = fmt(o.text);
+    b.appendChild(l); b.appendChild(t);
+    b.addEventListener("click", () => choose(idx));
+    box.appendChild(b);
+  });
+  window.scrollTo({top:0});
+}
+function choose(idx){
+  if(answered) return;
+  answered = true;
+  const q = round[i];
+  const buttons = Array.from($("options").children);
+  const correct = q.opts[idx].correct;
+  const rightText = q.opts.find(o => o.correct).text;
+  buttons.forEach((b, k) => {
+    b.disabled = true;
+    if(q.opts[k].correct) b.classList.add("right");
+    else if(k === idx) b.classList.add("wrong");
+  });
+  const fb = $("feedback");
+  const head = document.createElement("b");
+  const body = document.createElement("span");
+  if(correct){ score++; fb.className = "feedback good"; head.textContent = "Correct!"; }
+  else { missed.push({q: q.q, a: rightText, why: q.why}); fb.className = "feedback bad"; head.innerHTML = "Not quite. The answer is: " + fmt(rightText); }
+  body.innerHTML = fmt(q.why || "");
+  fb.appendChild(head); fb.appendChild(body);
+  $("tally").textContent = "Score: " + score;
+  $("bar").style.width = ((i + 1) / round.length * 100) + "%";
+  $("hintBtn").hidden = true;
+  const next = $("nextBtn");
+  next.textContent = (i === round.length - 1) ? "See my score" : "Next question";
+  next.hidden = false;
+  next.focus();
+}
+function finish(){
+  show("endScreen");
+  const name = $("nameInput").value.trim();
+  const d = new Date();
+  $("who").textContent = (name ? name + " · " : "") + d.toLocaleDateString("en-IE", {day:"numeric", month:"long", year:"numeric"});
+  $("finalScore").textContent = score + " / " + round.length;
+  const pct = score / round.length;
+  $("finalMsg").textContent =
+    pct === 1 ? "Perfect score. Take a bow." :
+    pct >= 0.75 ? "Great work. You know this well." :
+    pct >= 0.5 ? "Good effort. Check the ones below, then try again." :
+    "Keep going. Read over the pages again, then try again.";
+  const list = $("missedList"); list.textContent = "";
+  missed.forEach(m => {
+    const li = document.createElement("li");
+    const s = document.createElement("strong"); s.innerHTML = fmt(m.q);
+    const a = document.createElement("span"); a.innerHTML = fmt("Answer: " + m.a + (m.why ? ". " + m.why : ""));
+    li.appendChild(s); li.appendChild(a); list.appendChild(li);
+  });
+  $("missedWrap").hidden = missed.length === 0;
+  $("againBtn").focus();
+}
+
+$("title").textContent = QUIZ.title;
+document.title = QUIZ.title;
+$("subtitle").textContent = QUIZ.subtitle || "";
+$("subtitle").hidden = !QUIZ.subtitle;
+$("introText").textContent = QUIZ.intro;
+const SECTIONS = [];
+QUIZ.questions.forEach(q => { if(!SECTIONS.includes(q.topic)) SECTIONS.push(q.topic); });
+const list = $("sectionList");
+SECTIONS.forEach((s, k) => {
+  const lab = document.createElement("label");
+  const box = document.createElement("input");
+  box.type = "checkbox"; box.checked = true; box.value = s; box.id = "sec" + k;
+  box.addEventListener("change", updateCount);
+  const txt = document.createElement("span"); txt.textContent = s;
+  const n = QUIZ.questions.filter(q => q.topic === s).length;
+  const sm = document.createElement("small"); sm.textContent = n + (n === 1 ? " question" : " questions");
+  lab.appendChild(box); lab.appendChild(txt); lab.appendChild(sm);
+  list.appendChild(lab);
+});
+function chosen(){ return Array.from(list.querySelectorAll("input:checked")).map(b => b.value); }
+function pool(){ const c = chosen(); return QUIZ.questions.filter(q => c.includes(q.topic)); }
+function updateCount(){
+  const n = pool().length;
+  $("pickCount").textContent = n ? n + " questions selected" : "No sections selected";
+  if(n) $("pickError").hidden = true;
+}
+$("allBtn").addEventListener("click", () => { list.querySelectorAll("input").forEach(b => b.checked = true); updateCount(); });
+$("noneBtn").addEventListener("click", () => { list.querySelectorAll("input").forEach(b => b.checked = false); updateCount(); });
+try { const want = new URLSearchParams(location.search).get("s"); if (want && SECTIONS.some(s => s.startsWith(want + " "))) list.querySelectorAll("input").forEach(b => b.checked = b.value.startsWith(want + " ")); } catch (e) {}
+updateCount();
+function tryStart(){
+  if(!pool().length){ $("pickError").hidden = false; return; }
+  start();
+}
+$("startBtn").addEventListener("click", tryStart);
+$("nameInput").addEventListener("keydown", e => { if(e.key === "Enter") tryStart(); });
+$("againBtn").addEventListener("click", start);
+$("changeBtn").addEventListener("click", () => { show("startScreen"); window.scrollTo({top:0}); });
+$("nextBtn").addEventListener("click", () => { i++; if(i < round.length) render(); else finish(); });
+$("hintBtn").addEventListener("click", () => { $("hint").hidden = false; $("hintBtn").hidden = true; });
+</script>
+<script data-goatcounter="https://mrgaffeymaths.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
