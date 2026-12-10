@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 11 Notes: Counting and Permutations</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f1edf7}
+a{color:#5f2fa6}a:hover{color:#45207a}
+sup{font-size:.68em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
+sup:has(.fr){vertical-align:.75em}sup .fr{vertical-align:middle;font-size:.95em}
+.sec{background:#fff;border-radius:18px;border-top:6px solid #7a3fd1;padding:28px;display:flex;flex-direction:column;gap:16px}
+.lab{font-size:13px;font-weight:600;color:#5f2fa6;text-transform:uppercase;letter-spacing:.06em}
+.fact{background:#f5f0fb;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.box{border:2px solid #ddd2ee;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.try{background:#faf7fe;border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.q{border-top:1px solid #e6ddf2;padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.btn{min-height:44px;padding:9px 16px;border-radius:12px;border:2px solid #7a3fd1;background:#fff;color:#5f2fa6;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.opt{min-height:48px;padding:10px 16px;border-radius:12px;border:2px solid #d8cbec;background:#fff;color:#1d2731;font:inherit;font-size:17px;cursor:pointer;text-align:left}
+.ok{background:#e4f3ea;color:#14532d;border-radius:10px;padding:12px 14px;font-size:16px;line-height:1.5}
+.no{background:#fbe7e4;color:#7f1d1d;border-radius:10px;padding:12px 14px;font-size:16px;line-height:1.5}
+.hint{background:#fff;border-left:4px solid #b9a0e0;border-radius:6px;padding:10px 14px;font-size:16px;color:#4a5560}
+.end{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid #e6ddf2;padding-top:16px}
+.go{min-height:44px;display:inline-flex;align-items:center;padding:9px 16px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px}
+</style>
+<style>[hidden]{display:none!important} html{scroll-behavior:smooth} section{scroll-margin-top:16px} .opt:hover,.btn:hover{filter:brightness(.97)}</style>
+</head>
+<body>
+<div style="font-family: Lexend, system-ui, sans-serif; color: #1d2731; background: #f1edf7; min-height: 100%">
+
+<header style="background: #7a3fd1; color: #ffffff; padding: 40px 24px 36px">
+<div style="max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 15px; font-weight: 500"><a href="ch11.html" style="color: #ffffff; text-decoration: none">← Chapter 11</a><a href="../index.html" style="color: #ffffff; text-decoration: none">🏠 Home</a></div>
+<p style="margin: 8px 0 0; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase">6th Year · Active Maths 3 · Chapter 11</p>
+<h1 style="margin: 0; font-size: 40px; line-height: 1.15">Counting and Permutations: Notes</h1>
+<p style="margin: 0; font-size: 17px; max-width: 640px">Read the key facts, work through each example one step at a time, then try the questions. Use a hint if you’re stuck.</p>
+</div>
+</header>
+
+<nav aria-label="Sections" style="max-width: 860px; margin: 0 auto; padding: 20px 24px 0; display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#s1" class="go" style="background: #ffffff; border: 2px solid #ddd2ee; color: #1d2731; font-weight: 500">11.1 Listing outcomes</a><a href="#s2" class="go" style="background: #ffffff; border: 2px solid #ddd2ee; color: #1d2731; font-weight: 500">11.2 Counting principle</a><a href="#s3" class="go" style="background: #ffffff; border: 2px solid #ddd2ee; color: #1d2731; font-weight: 500">11.3 Permutations</a>
+</nav>
+
+<main style="max-width: 860px; margin: 0 auto; padding: 24px 24px 56px; display: flex; flex-direction: column; gap: 24px">
+<section id="s1" class="sec">
+<h2 style="margin: 0; font-size: 26px">11.1 Listing outcomes</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px"><div class="fact"><span class="lab">Systematic listing</span><span style="font-size: 19px">Write out every outcome</span><span style="font-size: 15px; color: #4a5560">Rolling a die: {1, 2, 3, 4, 5, 6}</span></div><div class="fact"><span class="lab">Two-way table</span><span style="font-size: 19px">Two sets of options</span><span style="font-size: 15px; color: #4a5560">One down the side, one along the top</span></div><div class="fact"><span class="lab">Tree diagram</span><span style="font-size: 19px">Two or more sets of options</span><span style="font-size: 15px; color: #4a5560">Follow each branch to an outcome</span></div></div>
+<div class="box"><span class="lab">Worked example 11.1 · one step at a time</span><p style="margin: 0; font-size: 19px; line-height: 1.6">Harry chooses pitta, rye or white bread, and beef, chicken, ham or turkey. How many sandwiches?</p><ol style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.9"><li>Bread down the side (P, R, W), fillings across the top (B, C, H, T)</li><li data-if="e1s2" hidden>Fill in each box: PB, PC, PH, PT, RB, RC…</li><li data-if="e1s3" hidden>3 rows × 4 columns = <b>12 sandwiches</b></li></ol><button data-if="e1more" type="button" class="btn" style="align-self: flex-start" data-next="e1">Show next step</button></div>
+<div class="box"><span class="lab">Worked example 11.2 · one step at a time</span><p style="margin: 0; font-size: 19px; line-height: 1.6">A motorist passes two sets of lights (red, amber, green). List the sequences.</p><ol style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.9"><li>First lights: 3 branches (R, A, G)</li><li data-if="e2s2" hidden>From each, 3 more branches for the second lights</li><li data-if="e2s3" hidden>Outcomes: RR, RA, RG, AR, AA, AG, GR, GA, GG = <b>9</b></li></ol><button data-if="e2more" type="button" class="btn" style="align-self: flex-start" data-next="e2">Show next step</button></div>
+<div class="box"><span class="lab">Quick check</span><p style="margin: 0; font-size: 18px; line-height: 1.6">A coin is flipped three times. How many outcomes have exactly two tails?</p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px"><button type="button" class="opt" data-pick="c1" data-ans="w">2</button><button type="button" class="opt" data-pick="c1" data-ans="r">3</button><button type="button" class="opt" data-pick="c1" data-ans="w">4</button></div><div data-if="c1ok" hidden class="ok"><b>Correct!</b> TTH, THT, HTT.</div><div data-if="c1no" hidden class="no"><b>Not quite.</b> List them: TTH, THT, HTT. That’s 3.</div></div>
+<div class="try"><span class="lab">Try it</span><div style="display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 18px; line-height: 1.6"><b>1.</b> Medium or large; chicken, burger or veggie. How many meals?</p><div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn" data-toggle="h11">Hint</button><button type="button" class="btn" data-toggle="a11">Show answer</button></div><div data-if="h11" hidden class="hint">Two-way table: 2 × 3.</div><div data-if="a11" hidden class="ok"><b>6.</b></div></div><div class="q"><p style="margin: 0; font-size: 18px; line-height: 1.6"><b>2.</b> A spinner 1 to 3 and a spinner 10, 11 are spun and added. How many totals are even?</p><div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn" data-toggle="h12">Hint</button><button type="button" class="btn" data-toggle="a12">Show answer</button></div><div data-if="h12" hidden class="hint">11, 12, 12, 13, 13, 14.</div><div data-if="a12" hidden class="ok"><b>3.</b> 12, 12 and 14.</div></div></div>
+<div class="end"><span style="font-size: 16px; font-weight: 600">How did that go?</span><a href="#s2" class="go" style="background: #7a3fd1; color: #ffffff">Got it, next section</a><a href="ch11-practice.html?s=11.1" class="go" style="border: 2px solid #7a3fd1; color: #5f2fa6">Need more practice</a></div>
+</section>
+<section id="s2" class="sec">
+<h2 style="margin: 0; font-size: 26px">11.2 The Fundamental Principle of Counting</h2>
+<div class="fact" style="font-size: 19px; text-align: center">If one experiment has <b>m</b> outcomes and another has <b>n</b>, together they have <b>m × n</b></div>
+<div class="box"><span class="lab">Worked example 11.5 · one step at a time</span><p style="margin: 0; font-size: 19px; line-height: 1.6">A pizzeria offers 4 starters, 3 pizzas, 3 drinks and 2 desserts. How many meals?</p><ol style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.9"><li>Draw a box for each choice: starter, pizza, drink, dessert</li><li data-if="e3s2" hidden>Fill in the number of choices: 4, 3, 3, 2</li><li data-if="e3s3" hidden>Multiply: 4 × 3 × 3 × 2 = <b>72 meals</b></li></ol><button data-if="e3more" type="button" class="btn" style="align-self: flex-start" data-next="e3">Show next step</button></div>
+<div class="box" style="border-color: #d6c2f0"><span class="lab">Repeats or not?</span><p style="margin: 0; font-size: 17px; line-height: 1.6">Read carefully. “No letter may be used more than once” means the choices go down: 26 × 25 × 24. If repeats are allowed, it stays at 26 × 26 × 26.</p></div>
+<div class="box"><span class="lab">Quick check</span><p style="margin: 0; font-size: 18px; line-height: 1.6">An online test has 12 questions, each with 4 choices. How many ways to fill it in?</p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px"><button type="button" class="opt" data-pick="c2" data-ans="w">12 × 4</button><button type="button" class="opt" data-pick="c2" data-ans="w">12⁴</button><button type="button" class="opt" data-pick="c2" data-ans="r">4¹²</button></div><div data-if="c2ok" hidden class="ok"><b>Correct!</b> 4 choices, 12 times.</div><div data-if="c2no" hidden class="no"><b>Not quite.</b> Each question has 4 options: 4 × 4 × … twelve times = 4¹² = 16,777,216.</div></div>
+<div class="try"><span class="lab">Try it · getting harder</span><div style="display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 18px; line-height: 1.6"><b>1.</b> 8 runners: in how many ways can gold, silver and bronze be awarded?</p><div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn" data-toggle="h21">Hint</button><button type="button" class="btn" data-toggle="a21">Show answer</button></div><div data-if="h21" hidden class="hint">8 × 7 × 6.</div><div data-if="a21" hidden class="ok"><b>336.</b></div></div><div class="q"><p style="margin: 0; font-size: 18px; line-height: 1.6"><b>2.</b> An ID badge is four capital letters, none repeated. How many badges?</p><div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn" data-toggle="h22">Hint</button><button type="button" class="btn" data-toggle="a22">Show answer</button></div><div data-if="h22" hidden class="hint">26 × 25 × 24 × 23.</div><div data-if="a22" hidden class="ok"><b>358,800.</b></div></div><div class="q"><p style="margin: 0; font-size: 18px; line-height: 1.6"><b>3.</b> Two different lower-case letters then three different digits. How many codes?</p><div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn" data-toggle="h23">Hint</button><button type="button" class="btn" data-toggle="a23">Show answer</button></div><div data-if="h23" hidden class="hint">26 × 25 × 10 × 9 × 8.</div><div data-if="a23" hidden class="ok"><b>468,000.</b></div></div></div>
+<div class="end"><span style="font-size: 16px; font-weight: 600">How did that go?</span><a href="#s3" class="go" style="background: #7a3fd1; color: #ffffff">Got it, next section</a><a href="ch11-practice.html?s=11.2" class="go" style="border: 2px solid #7a3fd1; color: #5f2fa6">Need more practice</a></div>
+</section>
+<section id="s3" class="sec">
+<h2 style="margin: 0; font-size: 26px">11.3 Permutations</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px"><div class="fact"><span class="lab">Factorial</span><span style="font-size: 19px">n!</span><span style="font-size: 15px; color: #4a5560">5! = 5 × 4 × 3 × 2 × 1 = 120</span></div><div class="fact"><span class="lab">Permutations</span><span style="font-size: 19px">ⁿPᵣ: arrange r from n</span><span style="font-size: 15px; color: #4a5560"><span class="fr"><span>n!</span><span>(n − r)!</span></span> &nbsp; e.g. ⁷P₃ = 7 × 6 × 5 = 210</span></div></div>
+<div class="box" style="border-color: #d6c2f0"><span class="lab">The golden rule</span><p style="margin: 0; font-size: 17px; line-height: 1.6">Fill in the <b>restricted</b> places first (first letter must be a vowel, last digit must be even…), then fill the rest.</p></div>
+<div class="box"><span class="lab">Worked example 11.7 · one step at a time</span><p style="margin: 0; font-size: 19px; line-height: 1.6">Arrange the letters of LEAVING.</p><ol style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.9"><li>No restrictions: 7! = <b>5,040</b></li><li data-if="e4s2" hidden>Begin with V: 1 × 6! = <b>720</b></li><li data-if="e4s3" hidden>Not beginning with V: 5,040 − 720 = <b>4,320</b></li><li data-if="e4s4" hidden>Begin and end with a vowel: 3 × 5 × 4 × 3 × 2 × 1 × 2 = <b>720</b></li><li data-if="e4s5" hidden>Three vowels together: treat AEI as one block. 3! × 5! = <b>720</b></li></ol><button data-if="e4more" type="button" class="btn" style="align-self: flex-start" data-next="e4">Show next step</button></div>
+<div class="box"><span class="lab">Worked example 11.9 · one step at a time</span><p style="margin: 0; font-size: 19px; line-height: 1.6">Four-digit numbers from 1, 2, 4, 6, 7, 8 (no repeats). How many are even?</p><ol style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.9"><li>The last digit must be even: 2, 4, 6 or 8, so 4 choices. Fill it first</li><li data-if="e5s2" hidden>The first digit: 5 choices left. Then 4, then 3</li><li data-if="e5s3" hidden>5 × 4 × 3 × 4 = <b>240</b></li></ol><button data-if="e5more" type="button" class="btn" style="align-self: flex-start" data-next="e5">Show next step</button></div>
+<div class="box"><span class="lab">Quick check</span><p style="margin: 0; font-size: 18px; line-height: 1.6">How many ways can 5 people sit in a row?</p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px"><button type="button" class="opt" data-pick="c3" data-ans="r">120</button><button type="button" class="opt" data-pick="c3" data-ans="w">25</button><button type="button" class="opt" data-pick="c3" data-ans="w">5</button></div><div data-if="c3ok" hidden class="ok"><b>Correct!</b> 5!.</div><div data-if="c3no" hidden class="no"><b>Not quite.</b> 5 × 4 × 3 × 2 × 1 = 120.</div></div>
+<div class="try"><span class="lab">Try it · getting harder</span><div style="display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 18px; line-height: 1.6"><b>1.</b> How many ways can a winner and runner-up be chosen from 5 finalists?</p><div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn" data-toggle="h31">Hint</button><button type="button" class="btn" data-toggle="a31">Show answer</button></div><div data-if="h31" hidden class="hint">⁵P₂.</div><div data-if="a31" hidden class="ok"><b>20.</b> 5 × 4.</div></div><div class="q"><p style="margin: 0; font-size: 18px; line-height: 1.6"><b>2.</b> TRIANGLE: how many arrangements begin with a vowel?</p><div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn" data-toggle="h32">Hint</button><button type="button" class="btn" data-toggle="a32">Show answer</button></div><div data-if="h32" hidden class="hint">3 vowels for the first letter, then 7!.</div><div data-if="a32" hidden class="ok"><b>15,120.</b> 3 × 5,040.</div></div><div class="q"><p style="margin: 0; font-size: 18px; line-height: 1.6"><b>3.</b> A family of 2 adults and 3 children sit in a row. The adults must sit together. How many ways?</p><div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn" data-toggle="h33">Hint</button><button type="button" class="btn" data-toggle="a33">Show answer</button></div><div data-if="h33" hidden class="hint">Treat the adults as one block that can swap.</div><div data-if="a33" hidden class="ok"><b>48.</b> 2 × 4!.</div></div></div>
+<div class="end"><span style="font-size: 16px; font-weight: 600">How did that go?</span><a href="ch11-practice.html" class="go" style="background: #7a3fd1; color: #ffffff">Got it, on to the practice quiz</a><a href="ch11-practice.html?s=11.3" class="go" style="border: 2px solid #7a3fd1; color: #5f2fa6">Need more practice</a></div>
+</section>
+
+</main>
+</div>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.toggle){var el=document.querySelector('[data-if="'+b.dataset.toggle+'"]'); el.hidden=!el.hidden; b.setAttribute('aria-expanded',!el.hidden);}
+  if(b.dataset.next){var n=b.dataset.next, hid=[].slice.call(document.querySelectorAll('[data-if^="'+n+'s"][hidden]')); if(hid.length){hid[0].hidden=false;} if(hid.length<=1){b.hidden=true;}}
+  if(b.dataset.pick){var c=b.dataset.pick, r=b.dataset.ans==='r';
+    document.querySelector('[data-if="'+c+'ok"]').hidden=!r; document.querySelector('[data-if="'+c+'no"]').hidden=r;
+    [].forEach.call(document.querySelectorAll('[data-pick="'+c+'"]'),function(x){x.style.borderColor=''; x.style.background='';});
+    b.style.borderColor=r?'#15803d':'#b91c1c'; b.style.background=r?'#e4f3ea':'#fbe7e4';}
+});
+</script>
+<script data-goatcounter="https://mrgaffeymaths.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
